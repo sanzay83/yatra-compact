@@ -10,4 +10,16 @@ body{overscroll-behavior:none}
 #webGuide button{background:#215350;color:white;padding:.6em .9em;border-radius:8px}
 #webGuide .guideKeys{display:grid;grid-template-columns:auto 1fr;gap:.45em 1em}
 #webGuide b{color:#ffca76}
-@media(orientation:portrait){body:after{z-index:1200}}
+.webFull{display:inline-flex;align-items:center;justify-content:center;gap:.26em;white-space:nowrap}
+.webFullIcon{font-family:Arial,sans-serif;font-size:1.28em;line-height:1;font-weight:700}
+#opts #webFullMenu{flex:0 0 auto;color:#c2f7e9;background:#1b524f;border-color:#8bd9c05c;padding:0 .76vw!important}
+#hud #webFullDrive{margin-left:.25vw;min-width:clamp(30px,5.5vh,46px);padding:.55em .63em;color:#bcf7e8;background:#143d40e8}
+#webFullDrive .webFullText{display:none}
+#webFullMenu[data-full="1"],#webFullDrive[data-full="1"]{color:#ffcf81}
+#webPortraitFull{display:none}
+#webFullNotice{position:fixed;z-index:1300;left:50%;top:max(12vh,env(safe-area-inset-top));transform:translateX(-50%);width:max-content;max-width:min(88vw,560px);background:#0d2834f5;border:1px solid #e2b765;color:#fff5da;border-radius:9px;padding:.75em 1em;text-align:center;font:600 clamp(12px,2.7vh,16px)/1.4 system-ui;pointer-events:none}
+@media(max-width:780px){#opts #webFullMenu{padding:0 .48vw!important}#opts #webFullMenu .webFullIcon{display:none}#hud #webFullDrive{padding:.55em .4em;min-width:29px}}
+@media(orientation:portrait){
+ body:after{z-index:1200}
+ #webPortraitFull{display:inline-flex;position:fixed;z-index:1201;top:calc(50% + 42px);left:50%;transform:translateX(-50%);background:#1b5a55;border-color:#87d2b9;font:700 16px system-ui;padding:.8em 1.2em}
+}
