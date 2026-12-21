@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="preload" as="script" href="three.min.js"><link rel="preload" as="script" href="maps18.js"><title>Yatra — यात्रा</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#10242b;color:#fff;font:500 clamp(12px,2.35vh,20px) Arial,sans-serif;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+button{cursor:pointer;font:inherit;font-weight:bold;background:#10282fee;color:inherit;border:1px solid #ffffff36;border-radius:12px;padding:.8em 1.1em;box-shadow:0 3px 10px #10282f19}
+button:active,.on{background:#ffbc52!important;color:#10252b}
+.gold{background:#ffb640;color:#14252b;border-color:transparent}
+#shade{position:absolute;inset:0;background:linear-gradient(90deg,#081f28fa 0%,#0c222be0 25%,transparent 57%),linear-gradient(0deg,#0b1b2777,transparent 27%);z-index:-1}
+#menu{position:absolute;left:5vw;top:6vh;bottom:6vh;width:34vw;display:flex;flex-direction:column;justify-content:space-between}
+small{font-size:.83em;font-weight:700;letter-spacing:.14em;color:#ffd07e}
+h1{font-size:12vh;letter-spacing:-.065em;margin:0;line-height:1.05}h1 span{color:#ffbb4b;font-size:.58em;letter-spacing:0}
+h2{font-size:4.7vh;margin:1vh 0;letter-spacing:-.035em}p{margin:.6em 0;line-height:1.45;color:#dde8e8}
+.row{display:flex;gap:.6em;align-items:center}.row button{flex:1}
+#go{width:100%;font-size:1.19em;margin-top:1.4vh}
+#opts button{white-space:nowrap;flex:auto}#opts{position:absolute;right:3vw;top:4vh}
+#pager{position:absolute;bottom:6vh;right:20vw;display:flex;align-items:center;gap:1em;text-shadow:0 1px 4px #000}
+#pager button{font-size:1.6em;padding:.25em .7em}
+#hud{position:absolute;inset:0}
+#info,#nav,#tools{position:absolute;top:4vh}
+#info,#nav{padding:.7em 1em;background:#0b232edd;border-radius:14px}
+#info{left:2vw}#info b{font-size:2em}#gear{margin-left:.8em;color:#ffbf54}
+#nav{left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1em;padding:.4em .9em;white-space:nowrap}
+#map{position:static;width:10vh;height:10vh;z-index:auto}
+#tools{right:2vw}#tools button{padding:.8em}
+#drive,#steer{position:absolute;bottom:5vh;display:flex;gap:1vw;align-items:end}
+#drive{right:3vw}#steer{left:3vw}
+#drive button,#steer button{background:#0c222bd4;border:1.6px solid #ffffff80;width:clamp(56px,11vw,23vh);height:20vh;font-size:1.15em;padding:0;border-radius:4vh}
+#steer button{font-size:2.3em}#drive #gas{height:26vh;background:#126957df}#drive #rev{height:12vh;width:12vh}
+#action,#notice{position:absolute;bottom:7vh;left:50%;transform:translateX(-50%);white-space:nowrap}
+#notice{bottom:34vh;background:#0b222ce6;border-radius:1em;padding:.6em 1em;pointer-events:none}
+#dialog{position:absolute;inset:0;background:#06192192;display:grid;place-items:center}
+#panel{background:#102a34;padding:4vh 3vw;border-radius:18px;width:min(480px,72vw);box-shadow:0 15px 65px #0005}
+#panel button{margin-top:.6em;width:100%}
+[hidden]{display:none!important}
+@media(orientation:portrait){body:after{content:'Rotate to landscape  ↻';position:absolute;inset:0;display:grid;place-items:center;background:#0c2732;font-size:6vw}}
+#panel{max-height:96vh;overflow:auto;padding:2vh 3vw;touch-action:pan-y}
+#panel button{padding:.72em}
+#rain{position:absolute;pointer-events:none;z-index:-1}
+#dial{background:#0b1e29ac;border:.9vh solid #ffffffaa;position:absolute;left:4vw;bottom:4vh;width:33vh;height:33vh;border-radius:50%;padding:0}
+#dial:before,#dial:after{content:'';display:block;position:absolute;background:#a5b6b9;top:46%;left:0;width:100%;height:9%}
+#dial:after{width:10%;height:49%;left:45%;top:51%}
+#dial b{position:absolute;left:31%;top:31%;width:38%;height:38%;border-radius:50%;background:#192e37;z-index:2;display:grid;place-items:center;color:#ffbf53}
+#dial i{position:absolute;top:-1vh;left:46%;height:3vh;width:8%;background:#ffc358}
+#route{padding:.55em .9em;background:#133941df;border:1px solid #88b7b6;border-radius:8px;font-size:.95em}
+#job p{margin:.4em 0}
+@media(max-height:420px){#menu{top:3vh;bottom:3vh}#menu button{padding:.62em}#panel button{padding:.53em}}
+#tuner13{position:absolute;top:26vh;right:2vw;width:clamp(265px,35vw,440px);max-height:45vh;overflow:auto;padding:.65em;background:#081f2df7;border:1px solid #528887;z-index:12;border-radius:1em;pointer-events:auto;font-size:.96em}
+#tuner13,#tuner13 *{touch-action:pan-y}
+#tuner13 div{display:flex;align-items:center;gap:.31em;margin-bottom:.18em}
+#tuner13 b{color:#ffcd77;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#tuner13 button{padding:.39em .6em;flex:1;font-size:.92em;white-space:nowrap}
+#tuner13 .sel14{background:#176c68;color:#d0fff5;border-color:#54cbb5}
+#tuner13 input{width:40%;min-width:0;flex:2;accent-color:#53cebb;touch-action:auto}
+#tuner13 #tracks14{display:grid;grid-template-columns:1fr;max-height:20vh;overflow:auto}
+#tracks14 button{text-align:left;overflow:hidden;text-overflow:ellipsis}
+#tuner13 #files14{flex-wrap:wrap}#tuner13 #yt14{flex-wrap:wrap}
+#tuner13 #yt14 small{width:100%;color:#c0d9e0}#tuner13 #query14{user-select:text;-webkit-user-select:text;background:#fff;color:#123;padding:.48em;border-radius:.5em}
+#status14{font-size:.78em;color:#91ded1}
+#tuner13 #close14{flex:0}
+#aux{position:absolute;top:17vh;right:2vw;display:flex;gap:.36em}
+#aux button{padding:.62em .84em}
+#aux .active{background:#e6a22c;color:#132332}
+#service{position:absolute;bottom:30vh;left:50%;transform:translateX(-50%)}
+#condition{font-size:.85em;color:#ffd078}
+#shade{cursor:grab}
+#panel button{touch-action:pan-y}
+#career{color:#ffd487;border-color:#ffce7580}
+.entry,.ledgerHead,.paints,.tabs{display:flex;align-items:center;justify-content:space-between;gap:.65em}
+.entry{padding:.45em 0;border-bottom:1px solid #ffffff18}
+.total{color:#ffce79}
+#panel.ledger{width:min(660px,85vw);padding:2.8vh 2.7vw}
+.ledger *{touch-action:pan-y}
+.ledgerHead b{margin-left:auto;color:#b1ead8}
+#panel.ledger .ledgerHead button{padding:.2em .5em;width:auto;font-size:1.5em;margin:0}
+.tabs{gap:0;border-bottom:1px solid #65808a;margin-bottom:1em}
+#panel .tabs button{border:none;border-radius:0;background:none;box-shadow:none;color:#a3b7c1}
+#panel .tabs .selected{border-bottom:3px solid #ffbc52;color:white}
+.market{display:grid;grid-template-columns:36% 1fr;gap:1.45em}
+#panel .fleetList button{display:block;text-align:left;margin:0 0 .56em;padding:.85em}
+.fleetList small{letter-spacing:.035em;line-height:1.75}
+#panel .picked{border-color:#62d6ba;background:#194950}
+.detail{align-self:center}
+button:disabled{opacity:.55;cursor:default}
+.paints button{padding:0!important;height:2.6em;text-shadow:0 1px 3px #000}
+details{border-top:1px solid #ffffff2a;padding:.86em}
+summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:1em}
+@media(max-width:770px){#opts button{padding:.65em}#opts{gap:.27em}#panel.ledger{font-size:12px}.market{gap:1em}}
+#shifts{position:absolute;bottom:3vh;left:50%;transform:translateX(-50%);display:flex;gap:1vh}
+#shifts button{padding:1em;min-width:10vh}
+#shifts:not([hidden])~#action{bottom:17vh}
+#shifts:not([hidden])~#notice{bottom:34vh}
+#panel.setup{width:min(740px,92vw);display:grid;grid-template-columns:1fr 1fr;column-gap:.7em}
+.setup small,.setup h2,.setup p,.setup button:last-child{grid-column:1/-1}
+.setup p{margin:.35em 0}
+#panel.setup button{padding:.75em .35em}
+</style><link rel="stylesheet" href="v6.css"><link rel="stylesheet" href="v9.css"><link rel="stylesheet" href="v19.css">
+<canvas id="rain" hidden></canvas><div id="shade"></div>
+<div id="tour9" hidden><b id="tourName"></b><button onclick="zoom9=Math.max(.68,zoom9-.1)">＋</button><button onclick="zoom9=Math.min(1.48,zoom9+.1)">−</button><button id="back9" onclick="showroom9(false)">Back</button></div><div id="extras"><button id="quick33" onclick="display33()"></button><button id="showroom9" onclick="showroom9(true)">Showroom</button><button id="school" onclick="schoolMenu()">Driving school</button><button id="shop" onclick="workshop()">Workshop</button></div><div id="menu"><div><small>NEPAL &nbsp; / &nbsp; 08 &nbsp; • &nbsp; HIMALAYA</small><h1>Yatra <span>यात्रा</span></h1></div><div id="job"></div><div><div class="row"><button onclick="toggleLang()" id="lang">नेपाली</button><button id="help" onclick="guide()"></button></div><button id="transfer33" onclick="pick31()"></button><button id="find33" onclick="map33()"></button><button id="contracts9" onclick="board9()">Terminal jobs</button><button id="rides21" onclick="rides21()">Yatra Taxi</button><button id="open8" onclick="launch8()"></button><button class="gold" id="go" onclick="preflight()"></button></div></div>
+<div id="opts" class="row"><button id="hub10" onclick="hub10()">My Yatra</button><button class="gold" id="dispatch" onclick="dispatch()">Routes</button><button id="career" onclick="career()"></button><button id="settings" onclick="options()"></button><button id="wallet" onclick="career(2)"></button><button onclick="sound()" id="sound">♪ ON</button></div>
+<div id="pager"><button onclick="choose(-1)">‹</button><b id="page"></b><button onclick="choose(1)">›</button></div>
+<div id="bolt"></div><div id="photoTools" hidden><button onclick="radius=Math.max(3,radius-2)">＋</button><button onclick="radius=Math.min(45,radius+2)">−</button><button onclick="pan+=.5">↑</button><button onclick="pan-=.5">↓</button><button onclick="this.parentElement.classList.toggle('invisible')">◉</button><button onclick="resume()">×</button></div>
+<div id="hud" hidden><output id="grip33" hidden></output><button id="job22" hidden onclick="phone22()">Ride</button><div id="foot22" hidden><button onclick="run22=!run22;this.textContent=run22?'Walk':'Run'">Run</button><button onclick="life22()">Driver</button></div><div id="flash22" hidden></div><button id="utility"></button><div id="routeHint" hidden></div>
+<div id="info"><b id="speed">0</b> <span id="speedUnit">km/h</span> <strong id="gear">D</strong><div id="fuel"></div><div id="condition"></div></div>
+<div id="nav"><canvas id="map" width=120 height=120></canvas><div id="dest"></div></div>
+<div id="glass" hidden></div><div id="schoolHud" hidden></div><div id="walkPad" hidden><button data-a="t" value="1">↶</button><button data-a="t" value="-1">↷</button><button value="-1">↓</button><button value="1">↑</button></div><div id="tools"><button id="exitCab" onclick="leaveCab()">Exit</button> <button id="extra" onclick="if($('cabTools').hidden)cabPanel();else show('cabTools',false)">Cab</button> <button onclick="view()" id="cam">CAM</button> <button onclick="pause()">Ⅱ</button></div>
+<div id="tuner13" hidden>
+<div><b id="station13"></b><span id="status14"></span><button id="close14" onclick="open13()">×</button></div>
+<div id="tabs14"><button data-page="fm" onclick="tabs14('fm')">Live FM</button><button data-page="local" onclick="tabs14('local')">My music</button><button data-page="offline" onclick="tabs14('offline')">Offline</button><button data-page="yt" onclick="tabs14('yt')">YouTube ↗</button></div>
+<div><button onclick="step14(-1)">◀</button><button id="power13" class="gold" onclick="if(channel13)radio13(0);else step14(0)">Play</button><button onclick="step14(1)">▶</button>
+<input id="vol13" aria-label="Radio volume" type="range" min="0" max="100" oninput="state.volume13=+this.value;levels14()" onchange="save()"></div>
+<div id="files14" hidden><button onclick="pick14(false)">+ Songs</button><button onclick="pick14(true)">+ Folder</button><button id="shuffle14" onclick="state.shuffle14=!state.shuffle14;save();tabs14('local')">Shuffle</button><button id="repeat14" onclick="state.repeat14=!state.repeat14;save();tabs14('local')">Repeat</button><button id="clear14" onclick="clear14()">Clear list</button></div>
+<div id="fm19" hidden><button id="favorite19" onclick="favorite19()"></button><button id="recall19" onclick="radio13(state.star19)"></button><button id="fallback19" onclick="state.switch19=!state.switch19;save();fmControls19()"></button></div><div id="tracks14"></div>
+<div id="yt14" hidden><input type="text" id="query14" maxlength="600" placeholder="Song, artist or YouTube link"><button onclick="youtube14()">Open ↗</button><small>Opens YouTube separately and pauses the drive. Background music depends on your YouTube plan.</small></div>
+</div><div id="aux"><button id="radio13" onclick="open13()">♫ Radio</button><button id="turnL" onclick="flash('L')">←</button><button onclick="honk()" id="horn">Horn</button><button onclick="lamps()" id="lamp">Lights</button><button id="turnR" onclick="flash('R')">→</button></div><button class="gold" hidden id="service" onclick="isWorld()?amenities9():service()">Fuel + Repair</button><div id="dial" hidden><i></i><b>Y</b></div><div id="steer"><button id="left">‹</button><button id="right">›</button></div>
+<div id="shifts" hidden><button onclick="shiftGear(-1)">−</button><button id="clutch">CLUTCH</button><button onclick="shiftGear(1)">+</button></div><div id="drive"><button id="rev" onclick="reverse()">R</button><button id="brake"></button><button id="gas"></button></div>
+<button id="action" hidden class="gold" onclick="board()"></button><div id="notice" hidden></div></div>
+<div id="dash32" hidden><button id="key32" onclick="ignition()">⏻</button><button id="light32" onclick="lamps()">AUTO</button><button id="wipe32" onclick="wipe=(wipe+1)%3">WIPER</button><button id="vent32" onclick="windowDown=!windowDown">VENT</button></div><div id="startFlash" hidden>IGNITION •••</div><div id="fps" hidden></div><div id="cabTools" hidden></div>
+<div id="layoutBar" hidden>Drag • <span id="selected">drive</span> <button id="smaller">−</button> <button id="bigger">+</button> <button id="resetLayout">Reset</button> <button id="layoutDone" class="gold">Done</button></div>
+<div id="atlas" hidden><canvas id="chart" width="1000" height="450"></canvas><div class="row"><span><b style="color:#32cee4">● You</b> &nbsp; <b style="color:#ffbd53">● Stop</b> &nbsp; F Fuel &nbsp; ! Detour &nbsp; • Tap to zoom</span><button id="here19">◎ GPS</button><button id="zoom19">1×</button><button id="zoom">1×</button><button class="gold" id="mapBack">Resume</button></div></div>
+<section id="yard32" hidden>
+<header><button onclick="exitYard32()">‹ &nbsp; Depot</button><strong id="yardName32"></strong><button id="yardMove32" onclick="turnPage32()">Next row ›</button></header>
+<div id="yardMessage32" role="status"></div>
+<div class="yardTurns32"><button data-yard="left" aria-label="Left">◀</button><button data-yard="right" aria-label="Right">▶</button></div>
+<div class="yardGo32"><button data-yard="down" id="down32">Back</button><button data-yard="up" id="up32">Walk</button></div>
+<button id="yardSelect32" class="gold" onclick="chooseYard32()">Choose vehicle</button>
+</section><div id="dialog" hidden><button id="back32" aria-label="Back" onclick="return32()">‹</button><div id="panel"></div></div>
+<style>
+#boot10{position:fixed;inset:0;background:linear-gradient(140deg,#071726,#155052);color:white;display:grid;place-content:center;z-index:999;text-align:center;letter-spacing:.1em}
+#boot10[hidden]{display:none}#boot10 b{font-size:10vh;color:#ffc455}#boot10 p{max-width:70vw}
+#panel input{user-select:text}#panel button{white-space:normal}
+#panel .record10{font-variant-numeric:tabular-nums;color:#9fead7}
+#hub10{color:#8df7db;border-color:#63b3a3}
+@media(max-aspect-ratio: 17/10){#opts button{padding:.55em}}
+</style><div id="boot10"><b>Yatra यात्रा</b><p id="step10">Preparing the garage…</p><button id="again10" hidden onclick="location.reload()">Retry</button></div>
+<script>window.addEventListener('error',function(){if(!document.getElementById('boot10').hidden){document.getElementById('step10').textContent='Startup failed. Enable WebGL and browser storage, then reload.';document.getElementById('again10').hidden=false}})</script>
+<style>
+#cabTools{top:15vh;max-height:80vh;width:49vw}#cabTools button{padding:.62em .24em}
+#drive,#steer,#dial,#aux,#shifts{opacity:var(--keys11,1)}
+#panel button,#panel summary{touch-action:pan-y}
+#panel input{user-select:text}
+#startFlash{animation:crank11 .25s alternate infinite}
+@keyframes crank11{to{color:#ffbb45;letter-spacing:.14em}}
+#panel .entry{gap:.6em}
+#panel.tools31 button{border-radius:9px;background:#193740;color:#e8f3f1;border:1px solid #476a70}
+#panel.tools31 button:first-child{color:#082525;background:#70dfbc}
+.intro31{color:#8be7cb;letter-spacing:.12em;display:block;margin-bottom:6px}
+</style>
+<script>try{window.safe11=localStorage.yatraSafe11==='1'}catch{};</script>
+<script src="three.min.js"></script><script src="chassis.js"></script><script src="terrain23.js"></script><script src="world.js"></script><script src="maps18.js"></script><script src="textures19.js"></script><script src="update.js"></script><script src="valley.js"></script><script src="career.js"></script><script src="drive.js"></script><script src="corridor.js"></script><script src="driver.js"></script><script src="dispatch.js"></script><script src="roads.js"></script><script src="systems.js"></script><script src="network.js"></script><script src="finish.js"></script><script src="fleet9.js"></script><script src="jobs9.js"></script><script src="traffic9.js"></script><script src="play9.js"></script><script src="tour10.js"></script><script src="life10.js"></script><script src="upgrade11.js"></script><script src="scene11.js"></script><script src="graphics12.js"></script><script src="radio14.js"></script><script src="update13.js"></script><script src="nepal15.js"></script><script src="body20.js"></script><script src="fleet16.js"></script><script src="summit17.js"></script><script src="valley18.js"></script><script src="coach18.js"></script><script src="fleet19.js"></script><script src="district19.js"></script><script src="climate19.js"></script><script src="life19.js"></script><script src="road19.js"></script><script src="journey19.js"></script><script src="speech20.js"></script><script src="maps21.js"></script><script src="cabin21.js"></script><script src="walk21.js"></script><script src="metal21.js"></script><script src="taxi21.js"></script><script src="fleet22.js"></script><script src="city22.js"></script><script src="shift22.js"></script><script src="design23.js"></script><script src="services24.js"></script><script src="traffic24.js"></script><script src="cabin24.js"></script><script src="town24.js"></script><script src="maps25.js"></script><script src="trucks25.js"></script><script src="features26.js"></script><script src="mapChoice30.js"></script><script src="balanced31.js"></script><script src="balancedLots31.js"></script><script src="compact30.js"></script><script src="compactLots30.js"></script><script src="osm28.js"></script><script src="elevation28.js"></script><script src="geo28.js"></script><script src="levels29.js"></script><script src="footprints29.js"></script><script src="walls32.js"></script><script src="buildings29.js"></script><script src="surface29.js"></script><script src="maps28.js"></script><script src="maps30.js"></script><script src="city28.js"></script><script src="streets30.js"></script><script src="service28.js"></script><script src="valley27.js"></script><script src="crossings29.js"></script><script src="settings31.js"></script><script src="places31.js"></script><script src="driving31.js"></script><script src="fleet31.js"></script><script src="simulation31.js"></script><script src="menu32.js"></script><script src="streets32.js"></script><script src="engine32.js"></script><script src="cab32.js"></script><script src="jobs32.js"></script><script src="yard32.js"></script><link rel="stylesheet" href="ui32.css"><link rel="stylesheet" href="ui33.css"><script src="view33.js"></script><script src="valley33.js"></script><script src="menu33.js"></script><script src="drive33.js"></script><script src="city33.js"></script><script src="coach33.js"></script><script src="game.js"></script><link rel="stylesheet" href="browser.css"><script src="browser.js"></script></html>

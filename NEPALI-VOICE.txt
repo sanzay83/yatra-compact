@@ -1,0 +1,21 @@
+Yatra 1.9.0 • नेपाली आवाज
+
+These offline clips use original Nepali dialogue for Yatra. Generated speech was
+trimmed, sequenced, filtered and volume-balanced for the vehicle cabin.
+The speech clips and the companion voice preview are shared under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Credits
+Ampixa Labs, Kala v0.2, CC BY-SA 4.0
+https://huggingface.co/ampixa/real-nepali-v0.2-kala
+Revision 45b7d3052a0ad01d5741213ff041e65db0829f5a
+kala-tts 0.1.4 with the real_nepali frontend
+https://pypi.org/project/kala-tts/
+Voice 0 (Sajilo) uses slr143_F. Voice 1 uses kala.
+Background exchanges use barsha, slr143_F and kala.
+Training material credited by the model publisher includes OpenSLR 143 & 43
+https://www.openslr.org/143/
+https://www.openslr.org/43/
+Google's Nepali lexicon served as a seed for the frontend (CC BY 4.0).
+https://github.com/google/language-resources/tree/master/ne
+No voice model is distributed with the game. These credits apply to the voice audio.

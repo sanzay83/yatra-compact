@@ -1,0 +1,13 @@
+body{overscroll-behavior:none}
+#menu>div:first-child{position:relative}
+#menu>div:first-child h1{font-size:min(9.5vh,4.9vw)}
+#menu #webHelp{position:absolute;right:0;top:0;background:#123f43;color:#baf7e9;border:1px solid #63a797;border-radius:8px;padding:.63em;font-size:clamp(11px,1.25vw,17px)}
+#webGuide{width:min(470px,80vw);max-height:78vh;overflow:auto;border:1px solid #427274;border-radius:18px;background:#0c222b;color:#f6fbfb;padding:1.5em;font:500 clamp(13px,2.6vh,17px)/1.45 system-ui;touch-action:pan-y}
+#webGuide::backdrop{background:#07171dbb}
+#webGuide form{float:right}
+#webGuide small,#webGuide a{color:#9ae5cf}
+#webGuide h2{margin:.24em 0}
+#webGuide button{background:#215350;color:white;padding:.6em .9em;border-radius:8px}
+#webGuide .guideKeys{display:grid;grid-template-columns:auto 1fr;gap:.45em 1em}
+#webGuide b{color:#ffca76}
+@media(orientation:portrait){body:after{z-index:1200}}

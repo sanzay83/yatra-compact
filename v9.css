@@ -1,0 +1,61 @@
+#shade{background:linear-gradient(90deg,#071b25 0%,#09212bec 23%,#0a233020 56%,transparent 78%),linear-gradient(0deg,#041018dc,transparent 26%)}
+#menu{left:3.4vw;top:4.6vh;bottom:4.6vh;width:31vw}
+#menu small{letter-spacing:.15em;color:#75dfc0}
+#menu h1{font-size:10.8vh;line-height:1.03;font-weight:800}
+#menu h1 span{color:#f6b955}
+#job{border-left:3px solid #f5b755;padding-left:1.1em}
+#menu #job h2{font-size:clamp(16px,4.3vh,34px)}
+#menu #job p{font-size:.97em;color:#d6e3e4}
+#menu button,#opts button,#extras button,#pager button{border-radius:9px;font-weight:600}
+#menu>div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:1.05vh}
+#menu .row,#menu #contracts9{grid-column:1/-1}
+#menu #go,#menu #open8,#menu #contracts9{font-size:1em;margin:0;padding:.85em .24em}
+#menu #contracts9{background:#ffbd52;color:#122331;font-size:1.13em}
+#menu #go{background:#173544;color:white}
+#menu .row button,#menu #route{padding:.58em}
+#opts{top:4.5vh;right:3vw}
+#pager{right:auto;left:39vw;bottom:5vh}
+#extras{bottom:5vh;right:2.5vw}
+#extras button{padding:.75em}
+#showroom9{background:#176451}
+#tour9{position:absolute;left:4vw;right:4vw;top:4vh;display:flex;align-items:center;gap:.7em}
+#tourName{margin-right:auto;background:#0e2934df;padding:.8em;border-radius:9px}
+.tour9 #menu,.tour9 #opts,.tour9 #extras{display:none}
+.tour9 #shade{background:linear-gradient(0deg,#061921ae,transparent 21%)}
+.tour9 #pager{left:50%;transform:translateX(-50%)}
+#drive #gas.on,#drive #brake.on{background:linear-gradient(to top,#ffbd52 var(--pressure,100%),#b98d46 var(--pressure,100%))!important}
+#hud.minimal9 :is(#condition,#fuel,#aux,#fps){display:none}
+#hud.minimal9 #nav{background:#0b232eab}
+#panel.setup{max-height:94vh}
+#panel.setup button{padding:.56em .34em}
+@media(max-width:790px){#extras button{padding:.56em .42em}#pager{gap:.3em;left:36vw}#pager button{padding:.2em .5em}#opts button{padding:.58em .49em}#menu #job p{font-size:.86em}#menu #go,#menu #open8{font-size:.91em}#menu #contracts9{font-size:1em}}
+#panel.ledger .fleetList{max-height:49vh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+#panel.ledger .market{align-items:start}
+#panel.ledger .detail{align-self:start}
+#panel.ledger .fleetList button{padding:.51em}
+#panel.ledger .picked{border-left:4px solid #ffc366}
+#panel #search9{margin-bottom:.2em;width:100%}
+#panel.sheet h2{font-size:4vh}
+
+/* Summit road controls. Preserve custom touch rectangles and movement. */
+#hud #info,#hud #nav,#hud #tools button,#hud #aux button,#hud #utility,#hud #routeHint {
+ background:linear-gradient(180deg,rgba(19,29,35,.94),rgba(11,20,24,.85));
+ border:1px solid #ecf6fa38;box-shadow:0 .42vh 1.4vh #08111230, inset 0 1px #ffffff0e;
+ border-radius:2vh;font-variant-numeric:tabular-nums
+}
+#hud #info b{letter-spacing:-.04em}
+#hud #speedUnit{color:#c8d8dd}
+#hud #gear{color:#ffd175}
+#hud #nav canvas{border-radius:1.25vh}
+#hud #aux button.active,#hud #tools button.active{background:#16705a}
+#hud #drive button,#hud #steer button{
+ box-shadow:inset 0 1px 1px #ffffff47,inset 0 -3px 5px #050a0d44,0 3px 7px #0002;
+ background:linear-gradient(#18252bb8,#0d191fd9);border:1.4px solid #d8e6e991;
+ border-radius:3.3vh;letter-spacing:.025em;text-shadow:0 1px 3px #0009
+}
+#hud #drive #brake,#hud #drive #gas{
+ background:repeating-linear-gradient(0deg,#ffffff08 0 2px,transparent 2px 5px),linear-gradient(#253239c4,#131e24ed);
+ border-top:3px solid #f6b06a
+}
+#hud #drive #gas{background:repeating-linear-gradient(0deg,#ffffff08 0 2px,transparent 2px 5px),linear-gradient(#136258cc,#093836e0);border-top-color:#6cd5b2}
+#hud #steer button.on,#hud #steer button:active,#hud #drive #rev.on{background:#ffbd52;color:#1f2528}

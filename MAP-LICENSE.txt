@@ -1,0 +1,65 @@
+Yatra 3.2.0 · Kathmandu Valley
+
+© OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+The adapted road, place and waterway database in assets/osm28.js and the
+adapted building outlines in assets/footprints29.js, including the shorter
+versions in assets/compact30.js, assets/compactLots30.js, assets/balanced31.js
+and assets/balancedLots31.js, are
+provided under the Open Database License (ODbL) 1.0.
+https://opendatacommons.org/licenses/odbl/1-0/
+The full game database is distributed in those files in the APK and source
+archive. It uses arrays of vertices, edges, street names, river paths,
+destinations and Ring Road vertex IDs. It is an adaptation of the Geofabrik
+Nepal extract with game-specific filtering, generalisation, stop matching
+and additions. The extract timestamp is 2026-12-18T21:21:19Z.
+https://download.geofabrik.de/asia/nepal.html
+https://download.geofabrik.de/asia/nepal-latest.osm.pbf
+
+Building records retain metre-scale mapped shapes and selected attributes.
+Where measurements or appearance data are missing, the game uses estimated
+storeys, procedural windows, colour, roof and shopfront details.
+The street data includes hand-corrected Kalanki and Gwarko grade separation.
+
+The district lookup used geoJSON-Nepal, by mesaugat and contributors.
+https://github.com/mesaugat/geoJSON-Nepal
+
+Elevation field in assets/elevation28.js
+Mapzen Terrain Tiles, Skadi N27E085. Global ETOPO1 terrain data from the
+U.S. National Oceanic and Atmospheric Administration. Global GMTED2010 and
+SRTM terrain data courtesy of the U.S. Geological Survey.
+https://registry.opendata.aws/terrain-tiles/
+https://s3.amazonaws.com/elevation-tiles-prod/skadi/N27/N27E085.hgt.gz
+The game samples and smooths heights and reduces vertical relief.
+
+Photographic materials embedded in assets/maps28.js
+Asphalt 02 by Rob Tuytel and Brick Wall 02 by Dimitrios Savva, Poly Haven,
+CC0 1.0 Universal. https://creativecommons.org/publicdomain/zero/1.0/
+https://polyhaven.com/a/asphalt_02
+https://polyhaven.com/a/brick_wall_02
+
+Roads, access and transit in the game are fictionalized. This is a driving
+simulator. Use dedicated navigation for travel.
+
+The compact map is a game-specific generalisation at approximately one
+fifth the original length. It preserves stop identifiers, merges junctions,
+reshapes connectors, adjusts two interchanges, resamples hydrography and
+selects a smaller set of full-size building outlines. Positions, façades,
+use, height and colour can differ from the physical sites.
+
+Additional photographic materials embedded in assets/maps30.js
+Poly Haven, CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+Worn Asphalt by Amal Kumar
+https://polyhaven.com/a/worn_asphalt
+Concrete Pavement 02 by Charlotte Baglioni
+https://polyhaven.com/a/concrete_pavement_02
+Red Bricks 04 by Rob Tuytel
+https://polyhaven.com/a/red_bricks_04
+Worn Plaster Wall by Dimitrios Savva
+https://polyhaven.com/a/worn_plaster_wall
+
+Kathmandu Valley panorama, Mike from Vancouver, Canada, used for the 3.2 garage.
+https://commons.wikimedia.org/wiki/File:Kathmandu_Valley_panorama.jpg
+Creative Commons Attribution 2.0 https://creativecommons.org/licenses/by/2.0/
+Resized and converted to WebP. The game crops this image to fit a viewport.

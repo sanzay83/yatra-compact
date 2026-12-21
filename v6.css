@@ -1,0 +1,62 @@
+#extras{position:absolute;bottom:6vh;right:3vw;display:flex;gap:.5em}
+#pager{right:34vw}
+#tools button{padding:.68em}
+#cabTools{position:absolute;top:30vh;right:2vw;display:grid;grid-template-columns:repeat(3,1fr);gap:.35em;padding:.6em;background:#0b2532ee;border-radius:14px;width:43vw}
+#cabTools button{font-size:.94em;padding:.72em .25em}
+#walkPad{position:absolute;bottom:5vh;width:92%;left:4%;display:flex;gap:1em}
+#walkPad button{height:15vh;min-width:18vh;font-size:1.5em}
+#walkPad button:nth-child(3){margin-left:auto}
+#fps{position:absolute;bottom:1vh;left:2vw;color:#beffd0;background:#082b38;padding:.2em;pointer-events:none}
+#schoolHud{position:absolute;top:19vh;left:35%;background:#152b34de;padding:.56em}
+#glass,#startFlash{position:absolute;inset:0;pointer-events:none}
+#glass{background:linear-gradient(90deg,#b2ecff39,transparent 12%,transparent 88%,#bcf5ff44)}
+#startFlash{display:grid;place-items:center;background:#0717246b;font-size:1.9em;font-weight:700;color:#ffd687;animation:pulse .25s infinite alternate}
+@keyframes pulse{to{opacity:.42}}
+#atlas{position:absolute;inset:0;background:#0c2b34;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#atlas canvas{position:static;z-index:1;height:75vh;width:95vw;cursor:zoom-in}
+#atlas .row{width:92%}
+#atlas .row button{flex:0 0 auto}
+#atlas span{flex:1}
+#layoutBar{position:absolute;left:50%;transform:translateX(-50%);top:1vh;white-space:nowrap;background:#14343e;padding:.6em;border-radius:12px;z-index:10}
+.editing>*{pointer-events:none}
+.editing #steer,.editing #drive,.editing #dial,.editing #shifts{pointer-events:auto!important;outline:2px dashed #ffd456;z-index:6}
+.editing button{pointer-events:none}
+#panel input{font:inherit;border:1px solid #447578;padding:.55em;background:#08212c;color:white;border-radius:8px;user-select:text;-webkit-user-select:text}
+@media(max-width:760px){#pager{right:36vw}#extras button{padding:.5em}#tools button{padding:.56em}#panel.setup button{padding:.47em}}
+#glass{transition:transform .58s ease}
+#panel.sheet{width:min(680px,88vw);display:grid;grid-template-columns:1fr 1fr;gap:.42em .65em;padding:4vh 3vw}
+#panel.sheet>small,#panel.sheet>h2,#panel.sheet>p{grid-column:1/-1}
+#panel.sheet button{margin:0;padding:.86em .4em}
+#panel,#panel *{touch-action:pan-y}
+#opts button{padding:.72em .8em}
+#utility,#routeHint,#photoTools{position:absolute;left:50%;transform:translateX(-50%);border-radius:12px;background:#112832ed}
+#utility{bottom:4vh;left:37%;padding:.64em .8em}
+#routeHint{top:19vh;color:#ffd795;padding:.48em}
+#photoTools{bottom:3vh;padding:.4em}
+#photoTools.invisible{opacity:0}
+#bolt{position:absolute;inset:0;pointer-events:none;opacity:0;background:#d5eeff;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+#cabTools{top:22vh;max-height:75vh;overflow:auto;touch-action:pan-y}
+#cabTools button{touch-action:pan-y}
+#hud.editing>:is(#info,#nav,#tools,#aux,#routeHint,#utility,#action,#service,#notice){pointer-events:auto!important;outline:2px dashed #ffd456;z-index:6}
+.editing #tools button,.editing #aux button{pointer-events:none!important}
+@media(max-width:770px){#opts{gap:.3em}#opts button{padding:.53em}#pager{gap:.4em}#info{font-size:.85em}#panel.sheet button{padding:.62em .4em}}
+#hud:has(#shifts:not([hidden])) #utility{bottom:18vh;left:31%}
+#hud:has(#action:not([hidden])) #utility{left:32%}
+#hud:has(#drive:not([hidden])) #utility{min-height:8vh}
+#panel.sheet>p:empty{display:none}
+#panel.sheet>p{line-height:1.4}
+#info{font-variant-numeric:tabular-nums}
+#hud.editing #tools{top:13vh}
+html[lang=ne] #opts button{padding:.58em}
+html[lang=ne] #menu small{letter-spacing:.04em}
+html[lang=ne] #info{font-size:.91em}
+html[lang=ne] #cabTools button{padding:.51em .25em}
+@media(max-width:760px){#opts{font-size:.91em}#info{padding:.55em .6em}#aux button{padding:.56em}#routeHint{top:20vh}#panel.setup{font-size:.9em}}
+#open8{width:100%;background:#135d59;color:#cefff1;border:1px solid #6fc0a1;padding:.76em;margin-top:1.25vh;font-size:1.05em}
+#menu{top:4vh;bottom:4vh}
+#menu h1{font-size:10vh}
+#menu #job p{margin:.34em 0}
+#menu #job h2{font-size:4.24vh}
+#menu #go{padding:.7em}
+#service{bottom:25vh}
+@media(max-height:380px){#menu button{padding:.52em!important}#menu #job{font-size:.92em}}
