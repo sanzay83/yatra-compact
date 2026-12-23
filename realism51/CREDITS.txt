@@ -1,0 +1,11 @@
+Yatra 4.3.1: photographic material inputs from Poly Haven, CC0 (https://polyhaven.com/license).
+- Asphalt 02 by Rob Tuytel: https://polyhaven.com/a/asphalt_02
+- Brick Wall 02 by Dimitrios Savva: https://polyhaven.com/a/brick_wall_02
+- Concrete Wall 004: https://polyhaven.com/a/concrete_wall_004
+- Forest Ground 01: https://polyhaven.com/a/forrest_ground_01
+- Rocks Ground 08: https://polyhaven.com/a/rocks_ground_08
+- Ticknock 04 by Savva Zakharov: https://polyhaven.com/a/ticknock_04
+Photographs are resized into texture atlas and normal map; sky HDRI is tone-mapped
+to a small JPEG. The sky photograph is generic lighting/sky reference from outside
+Nepal, not a depiction of Kathmandu. Existing stylized Himalayan scenery remains.
+SOURCES.json records the exact download URLs and hashes of the original inputs.

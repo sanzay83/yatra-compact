@@ -132,6 +132,16 @@ function fuelKiosk31(c,l){
    B(0xd8ddd5,0,1.09,k,1.16,1.86,.94)
    B(k<0?0xbc3a2d:0x258263,0,.66,k,1.18,.87,.98)
    B(0x233534,-.6*b,1.61,k,.09,.43,.66)
+   // Pump display, card reader, protective bumper and hose inside the existing island.
+   B(0x102628,-.66*b,1.66,k,.025,.20,.46)
+   B(0xa7cc9a,-.685*b,1.69,k,.015,.10,.32)
+   B(0x6b777a,-.654*b,1.41,k+.20,.03,.19,.17)
+   for(let n=0;n<3;n++)B(0xd5d8c8,-.674*b,1.40+n*.047,k+.20,.012,.014,.083)
+   B(0x181c20,-.65*b,1.26,k-.30,.12,.36,.11)
+   const hose=[];for(let n=0;n<=8;n++){const t=n/8;hose.push(at(-.64*b,1.28-1.03*Math.sin(t*pi),k-.33+.61*t))}
+   for(let n=0;n<8;n++)line16(0x151b1e,hose[n],hose[n+1],.037)
+   B(0x8e9696,-.68*b,.285,k,.10,.09,.87)
+   B(0x394247,0,4.56,k*2,4.95,.075,.12)
    c.glow.push([0xfdf4d4,...at(0,4.54,k*2),3.06,.07,.76,0,a])
   }
   c.blocks.push({x,z,w:abs(cos(a))*.84+abs(sin(a))*2.7,d:abs(sin(a))*.84+abs(cos(a))*2.7,special29:true,poly29:[[-.84,-2.7],[.84,-2.7],[.84,2.7],[-.84,2.7]].map(([u,v])=>{let [X,,Z]=at(u,0,v);return [X,Z]})})

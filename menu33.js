@@ -2,7 +2,7 @@
 const serviceNames33=['स्थानीय माइक्रोबस','लामो दूरीको बस','बजार ढुवानी','टिपर','इन्धन ढुवानी','कन्टेनर ढुवानी','कृषि पिकअप','स्लीपर बस','विद्युतीय नगर बस','विद्यालय सेवा','पार्सल सेवा','ट्याक्सी सेवा','सानो ट्याक्सी','विद्युतीय ट्याक्सी','यात्रु शटल','क्षेत्रीय मिनिबस','जीप सेवा','कृषि ढुवानी','रात्रि बस','निर्माण ढुवानी','बिरामी सेवा','विद्यालय शटल','लामो दूरी ढुवानी','विद्युतीय माइक्रोबस']
 function home33(){
  const i=modelID()
- $('menu').querySelector('small').textContent=L('KATHMANDU VALLEY   /   4.3.0','काठमाडौं उपत्यका   /   ४.३.०')
+ $('menu').querySelector('small').textContent=L('KATHMANDU VALLEY   /   4.3.1','काठमाडौं उपत्यका   /   ४.३.१')
  $('menu').querySelector('h1').innerHTML='YATRA <span>यात्रा</span>'
  $('find33').textContent=L('Valley map','उपत्यका')
  $('transfer33').textContent=L('Import driver','चालक सार्नुहोस्')
@@ -33,13 +33,14 @@ function display33(){
  grid(L('Display','डिस्प्ले'),L('Choose a preset or adjust individual settings. Frame rates are targets.','विवरण र फ्रेम दर मिलाउनुहोस्।'),[
  ...rows.map(([n,f,d,q,k],i)=>[n+' · '+[30,45,60][f]+' FPS'+(state.visual33===i?' ✓':''),'preset33('+i+')']),
  [L('Graphics & mirrors','ग्राफिक्स र ऐना'),'renderMenu31()'],
+  ...(typeof realismMenu51==='function'?[[L('Visual realism','यथार्थ दृश्य'),'realismMenu51()']]:[]),
  [L('Driving feel','सवारीको चाल'),'handling33()'],
  [L('Performance monitor','गति सूचक')+' · '+(state.monitor?'ON':'OFF'),"state.monitor=state.monitor?0:1;save();display33()"],
  [L('Back','फर्कनुहोस्'),'return32()']])
 }
 function preset33(n){
  if(window.safe11&&n>0)return notice(L('Switch off Compatibility first','पहिले अनुकूलता बन्द गर्नुहोस्'))
- state.visual33=n;state.flag19=false;state.eco=+(n===0);state.fps=n;state.range31=n;state.quality=[0,2,3][n];state.texture31=n;state.adapt=1
+ state.visual33=n;state.realism51=n;state.flag19=false;state.eco=+(n===0);state.fps=n;state.range31=n;state.quality=[0,2,3][n];state.texture31=n;state.adapt=1
  quality();save();display33()
 }
 function handling33(){

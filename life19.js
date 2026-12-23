@@ -1,19 +1,23 @@
 // Reuse figures, animation pivots and materials. Animate only actors within walking distance.
-const people19=[],animals19=[],work19=[]
+const people19=[],animals19=[],work19=[];
+const humanRound51=new T.SphereGeometry(.5,12,8),humanLimb51=new T.CylinderGeometry(.5,.37,1,10);
+const humanMat51=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,flatShading:false});humanMat51.userData.shared18=true;
+function humanMesh51(parent,detailed){const m=mesh16(parent);if(detailed&&m){soften18(m.geometry);m.material=humanMat51}return m}
 function person19(style){
  let police=style===4,worker=style===5,woman=style===1||style===3
  const skin=[0xab6945,0xc28d68,0x824d36,0xb7754a,0xa26e50,0xab7343][style]
  const shirt=[0x428499,0xb23c39,0x73513b,0x108575,0x3265a0,0xf78116][style],dark=0x27202a
- const body=new T.Group()
- part(rock,shirt,0,1.072,0,.441,.681,.318)
+ const body=new T.Group(),detailed=typeof state!=='undefined'&&!state.eco&&state.quality>0&&!window.safe11;
+ const round=detailed?humanRound51:rock,limb=detailed?humanLimb51:cyl;
+ part(round,shirt,0,1.072,0,.441,.681,.318)
  part(cyl,skin,0,1.406,0,.125,.152,.132)
- part(rock,skin,0,1.536,0,.248,.315,.264)
- part(rock,0x271f1a,0,1.633,-.024,.272,.187,.274)
- part(rock,skin,0,1.529,.132,.044,.058,.055)
+ part(round,skin,0,1.536,0,.248,.315,.264)
+ part(round,0x271f1a,0,1.633,-.024,.272,.187,.274)
+ part(round,skin,0,1.529,.132,.044,.058,.055)
  for(let a of [-1,1]){
   box(dark,a*.044,1.562,.118,.032,.011,.012)
-  part(rock,skin,a*.117,1.517,0,.05,.072,.045)
-  box(shirt,a*.102,1.274,0,.218,.149,.232)
+  part(round,skin,a*.117,1.517,0,.05,.072,.045)
+  if(detailed){part(round,shirt,a*.133,1.274,0,.20,.174,.239);box(0x524139,a*.044,1.582,.116,.034,.009,.014)}else box(shirt,a*.102,1.274,0,.218,.149,.232)
   if(worker||police)box(0xeaf4a5,a*.11,1.196,.12,.055,.341,.057)
  }
  if(police||worker){
@@ -21,7 +25,7 @@ function person19(style){
   box(police?dark:0xffb12f,0,1.63,.117,.313,.022,.204)
   part(cyl,police?0x2c3c4a:0xf1ffac,0,.988,0,.445,.056,.324)
  }else if(woman){
-  part(rock,dark,0,1.573,-.139,.126,.133,.112)
+  part(round,dark,0,1.573,-.139,.126,.133,.112)
   part(cyl,shirt,0,.858,0,.476,.289,.336)
   box(0xffbe5e,0,1.139,.144,.076,.577,.047,-.486)
   box(0xffc675,-.156,1.096,-.13,.076,.824,.085)
@@ -30,19 +34,21 @@ function person19(style){
   box(0x574539,0,1.053,-.163,.305,.482,.176)
   box(0xb88451,0,1.076,-.263,.271,.049,.039)
  }
- mesh16(body)
+ if(detailed){box(0x312b28,0,1.468,.123,.055,.013,.013);box(0x4b3c33,.102,1.112,.152,.077,.092,.012);box(0x9e886c,0,.861,.158,.11,.037,.012);part(round,shirt,0,.951,0,.376,.19,.306)}
+ humanMesh51(body,detailed)
  for(let a of [-1,1]){
   const leg=group16(body,.096*a,.843,0)
-  part(cyl,woman?0x663038:0x243140,0,-.355,0,.155,.763,.151)
-  part(rock,dark,0,-.775,.044,.156,.146,.285)
-  mesh16(leg)
+  part(limb,woman?0x663038:0x243140,0,-.355,0,.155,.763,.151)
+  part(round,dark,0,-.775,.044,.156,.146,.285)
+  if(detailed){box(0x383c3c,0,-.37,.077,.11,.019,.014);box(0x6b665e,0,-.826,.062,.152,.024,.254)}
+  humanMesh51(leg,detailed)
  }
  for(let a of [-1,1]){
   const arm=group16(body,.233*a,1.277,0)
-  part(cyl,shirt,0,-.155,0,.115,.333,.13,-.07*a)
+  part(limb,shirt,0,-.155,0,.115,.333,.13,-.07*a)
   line16(skin,[0,-.29,0],[0,-.54,.127],.088)
-  part(rock,skin,0,-.553,.135,.091,.121,.103)
-  mesh16(arm)
+  part(round,skin,0,-.553,.135,.091,.121,.103)
+  humanMesh51(arm,detailed)
  }
  body.scale.setScalar([.983,.951,1.032,.924,1.021,1][style])
  return body

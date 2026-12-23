@@ -1,7 +1,7 @@
 // Camera feeds, instrument clusters, transmission and tire motion.
 const qualityWidths=[840,1120,1440,1920]
 function quality(){
- scale19=1;slow19=good19=0;resize19();textureQuality31()
+ scale19=1;slow19=good19=0;resize19();textureQuality31();if(typeof realismTier51==="function")realismTier51()
  for(let m of mirrors){let w=state.eco?72:state.flag19&&state.quality===3?304:[72,96,160,256][state.quality];m.rt.setSize(w,Math.round(w*1.25))}
 }
 function driveGear(){

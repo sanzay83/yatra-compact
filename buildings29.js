@@ -125,7 +125,7 @@ function facadeBook29(refresh=false){
  }
  const image=new T.CanvasTexture(atlas),emit=new T.CanvasTexture(lit)
  image.colorSpace=T.SRGBColorSpace;image.anisotropy=4
- faces29=new T.MeshLambertMaterial({map:image,emissiveMap:emit,emissive:0xffd7a0,emissiveIntensity:0,side:T.DoubleSide,vertexColors:true})
+ faces29=new T.MeshLambertMaterial({map:image,emissiveMap:emit,emissive:0xffd7a0,emissiveIntensity:0,side:T.DoubleSide,vertexColors:true});if(typeof realismFacade51==="function")realismFacade51(faces29)
  return faces29
 }
 function buildLots29(c,raw){
