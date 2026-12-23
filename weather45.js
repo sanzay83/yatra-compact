@@ -27,6 +27,7 @@ function stepWeather45(r,dt){
  const rain=rainFront45(state.weather,r.clock,r.s,isWorld())
  r.pool28=advancePools45(r.pool28,rain,dt,state.weather===4)
  r.wetClock28=weatherNumber45(r.clock)
+ if(typeof stepRoadCondition49==="function")stepRoadCondition49(r,dt,rain)
 }
 function roadGripWater45(at=tr?.s,r=tr){
  const rain=wet(at)
@@ -47,10 +48,11 @@ function weatherVisibility45(choice,rain,pool,clock){
  return .00285+haze*.0105+(choice===4?rain*.0029:0)
 }
 function renderWeather45(r,t){
+ if(typeof mountainFrame50==='function')mountainFrame50(r,t);
  if(!r||lesson)return
  if(state.weather===2){
   const winter=winterFog46(activeSeason46(),scheduleHour39(r),state.weather)
-  if(winter!==null)scene.fog.density=winter
+  if(winter!==null)scene.fog.density=Math.max(winter,r.mountainFog50||0)
   return
  }
  const rain=wet(),pool=weatherClamp45(weatherNumber45(r.pool28))

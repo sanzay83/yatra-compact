@@ -43,7 +43,8 @@ function staffQuote38(s,id,v,type,sequence=1,r=null){
  if(typeof staffAdjust48==='function')({gross,wages,reserve,wear}=staffAdjust48(s,type,condition,km,gross,wages,reserve));
  const margin=gross-fuel-wages-reserve;
  const loan=Math.min(Math.max(0,whole38(v.due)),Math.max(0,Math.floor(margin*.25)));
- return {id,km,gross,fuel,wages,reserve,loan,net:margin-loan,wear};
+ const q={id,km,gross,fuel,wages,reserve,loan,net:margin-loan,wear};
+ return typeof staffMarket50==='function'?staffMarket50(s,id,v,type,q):q;
 }
 function getPassengerRun38(r){return r.passenger38&&typeof r.passenger38==='object'&&!Array.isArray(r.passenger38)?r.passenger38:(r.passenger38={})}
 function settleFleet38(s,r,current,models){
@@ -58,6 +59,7 @@ function settleFleet38(s,r,current,models){
   if(!v?.driver||v.off10||id===current||!models?.[id])return;
   const duty=typeof rosterDuty46==='function'?rosterDuty46(v,s,r,scheduleHour39(r)):null;
   if(duty&&!duty.eligible){row.offDuty++;return;}
+  if(typeof staffReady50==='function'&&!staffReady50(s,v,r)){row.held++;return;}
   const work=staffQuote38(s,id,v,models[id][2],sequence,r);
   if(n38(v.condition32,v.used?73:100)<35||cash<staffReserve38||cash+work.net<staffReserve38){row.held++;return;}
   cash+=work.net;v.due=Math.max(0,n38(v.due)-work.loan);
@@ -136,7 +138,7 @@ function company38(page=0){
  (a.jobs?line(L('Average passenger rating','औसत यात्रु मूल्याङ्कन'),(a.stars/a.jobs).toFixed(1)+'/5 · '+a.jobs+' '+L('trips','यात्रा')):'')+
  (!state.firm?'<p>'+L('Register your company to hire fleet drivers.','चालक राख्न कम्पनी दर्ता गर्नुहोस्।')+'</p>':state.trip?'<p>'+L('Finish this trip before changing staff assignments.','चालकको काम बदल्न यात्रा सक्नुहोस्।')+'</p>':'');
  grid(L('Company & fleet','कम्पनी र सवारी'),desc,[
- ...(!state.firm?[[L('Register company','कम्पनी दर्ता'),'company()']]:[[L('Fleet expansion','सवारी विस्तार'),'expansion45()'],[L('Facilities & crew','सुविधा र कर्मचारी'),'facilities48()'],...(typeof livingEconomy46==='function'?[[L('Duty schedules & market','कार्यतालिका र बजार'),'livingEconomy46()']]:[])]),
+ ...(!state.firm?[[L('Register company','कम्पनी दर्ता'),'company()']]:[[L('Fleet expansion','सवारी विस्तार'),'expansion45()'],...(typeof businessMenu50==='function'?[[L('Transport empire','यातायात साम्राज्य'),'businessMenu50()']]:[]),[L('Facilities & crew','सुविधा र कर्मचारी'),'facilities48()'],...(typeof companyFacility49==='function'?[[L('Company service base','कम्पनी सेवा आधार'),'companyFacility49()']]:[]),...(typeof livingEconomy46==='function'?[[L('Duty schedules & market','कार्यतालिका र बजार'),'livingEconomy46()']]:[])]),
  ...list.slice(page*5,page*5+5).map(i=>[modelName(i)+' · '+(state.owned[i].driver?(state.owned[i].off10?L('Resting','विश्राम'):L('Assigned','काममा')):L('Unstaffed','चालक छैन')),'companyVehicle38('+i+','+page+')']),
  ...(page>0?[[L('Previous vehicles','अघिल्ला सवारी'),'company38('+(page-1)+')']]:[]),
  ...((page+1)*5<list.length?[[L('More vehicles','थप सवारी'),'company38('+(page+1)+')']]:[]),

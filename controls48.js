@@ -61,6 +61,7 @@ function releasePad48(){
  webPad48=false;padPrevious48=[];padIndex48=-1;awaitNeutral48=true;
 }
 function browserPad48(t){
+ if(typeof wheelFrame50==="function"&&wheelFrame50(t))return;
  // Android uses its native hardware-event bridge; no duplicate browser polling.
  if(window.YatraFiles||!navigator.getGamepads)return;
  if(document.hidden||(!['drive','pause'].includes(mode))||lesson){releasePad48();return}
@@ -82,6 +83,7 @@ function controlFrame48(t){browserPad48(t);if(clip48.active&&mode!=='drive')clip
 function controlSetup48(){
  grid('Controls & cameras','Customize touch, steering and camera settings. Browser gamepads use standard mapping: left stick/D-pad; RT/A gas, LT/B brake, X board, Y view, LB reverse, RB horn, L3 parking brake, Start pause. Android retains its native controller bridge.',[
   ['Steering calibration & response','controlMenu31()'],
+ ...(typeof wheelMenu50==='function'&&!window.YatraFiles?[['Steering wheel / pedals','wheelMenu50()']]:[]),
   ...(mode==='pause'?[['Drag, resize pedals & wheel','editor()']]:[]),
   ['Standard controls','controlLayout48(0)'],['Larger pedals','controlLayout48(1)'],['Compact controls','controlLayout48(2)'],
   ['Browser gamepad dead zone · '+[7,13,21][state.padDead48??1]+'%',"cycleControl48('padDead48')"],
@@ -123,6 +125,7 @@ function modMenu48(note=''){
  const mods=routeMods48();
  grid('Community route presets',(note?note+'<br>':'')+'Local JSON route mods use existing Valley stops (up to 16 per route). No executable scripts. Example: <code>{"application":"Yatra Route Mod","schema":1,"name":"City tour","via":[27,36,120,155]}</code>.<br>Start with no active shift.',[
    ...mods.map((m,i)=>[m.name+' · '+m.via.length+' stops'+(state.trip?' (end shift first)':''),'launchMod48('+i+')']),
+   ...(mode==='menu'&&typeof beginRouteBuilder49==='function'?[[L('Build new route','नयाँ मार्ग बनाउनुहोस्'),'beginRouteBuilder49()'],...mods.flatMap((m,i)=>[[L('Edit · ','सम्पादन · ')+m.name,'beginRouteBuilder49('+i+')'],[L('Export · ','सार्नुहोस् · ')+m.name,'exportMod49('+i+')']])]:[]),
    ['Import route JSON','pickMod48()'],...mods.map((m,i)=>['Remove · '+m.name,'removeMod48('+i+')']),
    ['Back','main35()']
  ]);

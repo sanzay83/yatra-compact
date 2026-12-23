@@ -24,6 +24,7 @@ function finishContract(){
  let distance=tr.contract?.distance||endpoint();let {fuel,repair}=expenses(tr),gross=tr.gross,margin=gross-fuel-repair
  let instalment=tr.owner?min(owned().due,Math.floor(max(0,margin)*.25)):0
  let detail=accounts(tr,repair),net=margin-instalment+detail.extra
+ if(typeof settleTolls49==='function')net+=settleTolls49(tr,detail);
  if(tr.owner){
   let van=owned();van.due-=instalment;van.meters+=distance;van.jobs++
  }
@@ -36,7 +37,7 @@ function finishContract(){
  }
  book26(row);state.log.unshift(row);state.log.length=min(20,state.log.length)
  settleRental41(state,modelID(),tr);
- state.trip=null;mode='result';mute();keys={};save()
+ if(typeof capturePanels50==='function')capturePanels50(tr);state.trip=null;mode='result';mute();keys={};save()
  panel(row.taxi21?L('Ride complete','यात्रा पूरा भयो'):L('Shift complete','यात्रा पूरा भयो'),receipt(row),[...(row.taxi21&&(!row.rental||rentalFor41(state,row.model))?[[L('Next ride','अर्को यात्रा'),'menu();rides21()']]:[]),[L('Return to garage','ग्यारेज फर्कनुहोस्'),'menu()']])
 }
 function line(key,value){return '<div class="entry"><span>'+key+'</span><b>'+value+'</b></div>'}
@@ -46,7 +47,7 @@ function receipt(row){
  if(row.owner)s+=line([8,13,23].includes(row.model)?L('Charging','चार्ज'):L('Diesel','डिजेल'),'− '+amt(row.fuel))+line(L('Repairs','मर्मत'),'− '+amt(row.repair))+line(L('Loan repayment','किस्ता'),'− '+amt(row.instalment))
  else s+=line(L('Operating costs','सञ्चालन खर्च'),L('Employer paid','रोजगारदाता'))
  if(row.rental)s+=line(L('Rental','भाडा'),L('Rental fee paid separately','भाडा अलग तिरेको'));
- return s+(row.pay22?line('Payment',row.pay22):'')+statement(row.detail)+(typeof careerStatement45==='function'?careerStatement45(row.detail):'')+(typeof careerDetail48==='function'?careerDetail48(row.detail):'')+'<div class="total">'+line(L('Take-home pay','खुद आय'),money(row.net))+'</div>'+line(L('Balance','मौज्दात'),money(row.cash))+savings35()
+ return s+(row.pay22?line('Payment',row.pay22):'')+statement(row.detail)+(typeof careerStatement45==='function'?careerStatement45(row.detail):'')+(typeof careerDetail48==='function'?careerDetail48(row.detail):'')+(typeof tollStatement49==='function'?tollStatement49(row.detail):'')+'<div class="total">'+line(L('Take-home pay','खुद आय'),money(row.net))+'</div>'+line(L('Balance','मौज्दात'),money(row.cash))+savings35()
 }
 function ownToggle(){
  if(!owned()||state.trip)return

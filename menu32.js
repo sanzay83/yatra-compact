@@ -42,6 +42,7 @@ function reopenPause32(){
 }
 function androidBack32(){
  if(typeof mode==='undefined')return false
+ if(mode==='trailer49'&&typeof exitTrailer49==='function'){exitTrailer49();return true}
  if(mode==='yard'){exitYard32();return true}
  if(!$('dialog').hidden){return32();return true}
  if(showroom){showroom9(false);return true}
@@ -50,7 +51,7 @@ function androidBack32(){
 }
 let activePanel32=null
 function setupBack32(){
- for(const name of ('expansionMenu48 parkingMenu48 businessMenu48 driveSetup48 cabinMenu48 convoyMenu48 controlSetup48 replayMenu48 modMenu48 sandboxMenu48 licenceMenu42 premiumBoard42 premiumOffer42 maintenance42 maintenanceConfirm42 planMenu41 rentalHistory41 chooseClock42 corridorMenu44 corridorGuide44 company38 companyVehicle38 companyBook38 incidentMenu38 history35 main35 work35 garage35 market35 vehicle35 rentalAsk41 driver35 settings35 job35 roadbook34 papers34 inspection34 report34 journeys34 parking34 conditions34 tiltMenu34 display33 handling33 map33 hub10 busMenu28 lineMenu28 crossings29 plan27 sights28 credits28 settings11 voiceMenu20 advanced9 brief10 base9 ledger22 centre31 renderMenu31 controlMenu31 transfer31 office31 livery31 company career fleetMenu22 workshop studio11 dispatch dispatch24 console22 scaleMenu30 valleyMenu27 list21 board9 duty22 emergency31 profiles history10 records10 fleet10 backups10 ledger26 toursMenu10 tours19 schoolMenu options guide pick27 preflight busy32 cabMenu32 depot32 used32 custom32 licences32 reports32 schedule32 yardInfo32').split(' ')){
+ for(const name of ('expansionMenu48 businessMenu50 convoyMenu50 wheelMenu50 serviceHome50 parkingMenu48 businessMenu48 routeBuilder49 roadConditionMenu49 driveSetup48 cabinMenu48 convoyMenu48 controlSetup48 replayMenu48 modMenu48 sandboxMenu48 licenceMenu42 premiumBoard42 premiumOffer42 maintenance42 maintenanceConfirm42 planMenu41 rentalHistory41 chooseClock42 corridorMenu44 corridorGuide44 company38 companyVehicle38 companyBook38 incidentMenu38 history35 main35 work35 garage35 market35 vehicle35 rentalAsk41 driver35 settings35 job35 roadbook34 papers34 inspection34 report34 journeys34 parking34 conditions34 tiltMenu34 display33 handling33 map33 hub10 busMenu28 lineMenu28 crossings29 plan27 sights28 credits28 settings11 voiceMenu20 advanced9 brief10 base9 ledger22 centre31 renderMenu31 controlMenu31 transfer31 office31 livery31 company career fleetMenu22 workshop studio11 dispatch dispatch24 console22 scaleMenu30 valleyMenu27 list21 board9 duty22 emergency31 profiles history10 records10 fleet10 backups10 ledger26 toursMenu10 tours19 schoolMenu options guide pick27 preflight busy32 cabMenu32 depot32 used32 custom32 licences32 reports32 schedule32 yardInfo32').split(' ')){
   const f=window[name];if(typeof f!=='function')continue
   const enter=function(...args){
    const parent=activePanel32

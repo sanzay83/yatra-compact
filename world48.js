@@ -12,7 +12,7 @@ function hazardPool48(id,s){
  return flat?['breakdown','maintenance','festival','flood','rail','construction','diversion']:['breakdown','construction','diversion','landslide','maintenance','festival'];
 }
 function hazardClosed48(kind){return ['festival','landslide','flood','rail'].includes(kind)}
-function hazardWait48(kind){return ({festival:14,landslide:22,flood:20,rail:9,maintenance:13})[kind]||10}
+function hazardWait48(kind){const local=typeof festivalWait50==='function'&&typeof tr!=='undefined'&&tr&&typeof scheduleHour39==='function'&&typeof activeSeason46==='function'&&activeSeason46()!==0?festivalWait50(kind,activeSeason46(),scheduleHour39(tr)):null;if(local!=null)return local;return ({festival:14,landslide:22,flood:20,rail:9,maintenance:13})[kind]||10}
 function hazardPeriod48(kind){return ({festival:162,landslide:198,flood:181,rail:102,maintenance:181})[kind]||0}
 function hazardText48(kind){
  const m={festival:['Festival procession ahead · Wait behind the closure','जात्रा अगाडि · बन्द स्थानमा पर्खनुहोस्'],landslide:['Landslide clearance ahead · Wait for marshals','पहिरो हटाउने काम · सहायकलाई पर्खनुहोस्'],flood:['Flooded section ahead · Wait for safety clearance','डुबान क्षेत्र · सुरक्षित भएपछि मात्र जानुहोस्'],rail:['Rail crossing · Wait until gate opens','रेल फाटक खुल्दासम्म पर्खनुहोस्'],maintenance:['Road maintenance · Pass slowly or wait','सडक मर्मत · बिस्तारै जानुहोस् वा पर्खनुहोस्']};
@@ -25,14 +25,16 @@ function trafficSpeed48(e,clock,hour){
  if(!e||!Number.isFinite(e.l)||e.l<=0)return 1;
  const rural=e.ridge||e.mud,minor=e.narrow||e.rank===0,
    business=hour>=8&&hour<11||hour>=16&&hour<19;
- if(rural)return business?.86:.94;
- if(minor)return business?.75:.87;
- if(e.rank>=3)return business?.92:1;
- return business?.9:1
+ const local=typeof streetSpeed50==='function'?streetSpeed50(e,hour):1;
+ if(rural)return (business?.86:.94)*local;
+ if(minor)return (business?.75:.87)*local;
+ if(e.rank>=3)return (business?.92:1)*local;
+ return (business?.9:1)*local
 }
 function yieldFactor48(a,e,dt){
  // The current road class sets desired headway, not a new collision rule.
- return e.narrow||e.ridge?.85:e.rank===0?.88:1
+ const base=e.narrow||e.ridge?.85:e.rank===0?.88:1;
+ return a?.yield11?base*.76:base
 }
 // Road alternatives choose a lower narrow/local-road penalty or favor arterials.
 // This always leaves every connected edge eligible (apart from real closures).
@@ -64,5 +66,9 @@ function roadsideDetail48(c,e){
  for(let i=-4;i<=4;i++)box(0x3a4340,...P(0,.277,i*.25),.73,.045,.13,0,a);
  if(!state.eco){box(0x866a43,...P(side*.8,.55,0),.52,.13,1.83,0,a);for(const v of [-.73,.73])box(0x59544b,...P(side*.8,.27,v),.16,.53,.14,0,a);const [u,,v]=P(side*.8,0,0);streetSolid45(c,u,v,a,.26,.92,'bench48');}
  streetSolid45(c,x,z,a,.43,1.23,'drain48');
+ // Bilingual locality-style sign attached to existing bench footprint, no independent collider.
+ if(!state.eco&&typeof tag28==='function'&&c.g){
+  tag28(c.g,'पैदलमार्ग · FOOTPATH',1.5,.25,...P(side*.80,.94,0),'#35514d',a-side*Math.PI/2);
+ }
  return true;
 }

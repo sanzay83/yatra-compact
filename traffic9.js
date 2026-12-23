@@ -69,7 +69,7 @@ function streetScene9(){
  }
  flush()
  })
- for(let e of gates9.map(i=>roads[i])){
+ if(typeof renderToll49!=='function')for(let e of gates9.map(i=>roads[i])){
  let y=ground8(e.x,-302)
  box(0x1f5752,e.x,y+6,-302,17,.78,4)
  for(let a of [-1,1])box(0xe6b358,e.x+a*7.6,y+2.9,-302,.53,6,.53)
@@ -268,9 +268,11 @@ function trafficRules9(dt,road){
  msg=L('Speed camera · ','गति जाँच · ')+cap+' km/h'
  if(speed>cap+2)fine('speed'+e.i,250)
  }
+ if(typeof tollCross49!=='function'){
  const toll=gates9.includes(e.i)&&abs(-r.s+302)<22&&road.d<9&&!r.paidToll
  r.toll=toll?e.i:null
  if(toll&&abs(-r.s+302)<7&&!r.rev)r.v=0
+ }
  if(e.i===r.closed&&road.d<10){
  msg=L('Closed · Turn back','बन्द · फर्कनुहोस्')
  if(abs(road.s-e.l*.5)<6&&!r.rev&&(road.s-e.l*.5)*(forward?1:-1)<=0)r.v=0

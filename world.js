@@ -151,7 +151,7 @@ function terrain(at){
  for(let j of [-.8,.8])box(0x34302b,x-6.5+dx/2+j,(y+height(s+36))/2+7.9,-s-18,.045,.045,Math.hypot(dx,36),0,-atan(dx/36),atan((height(s+36)-y)/36))
  }
  
- scenicRoute45(roadKind,s,x,y);if(stations.includes(s))fuelPlaza(s)
+ scenicRoute45(roadKind,s,x,y);if(stations.includes(s)){fuelPlaza(s);if(typeof facilityPlaza49==="function")facilityPlaza49(s)}
  }
  let obj=batch();pack13(obj);obj.chunk=(n+1)*100;building.push(obj)
  finishPlants18(scene,n);sections.set(n,building);building=null;sector23=null

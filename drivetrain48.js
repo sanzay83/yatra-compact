@@ -7,7 +7,7 @@ const d48active=()=>!lesson&&!state.assist33&&state.drive48!==false
 function tune48(id){
  const entry=state.tune48?.[id]
  return {pressure:Array.from({length:4},(_,i)=>d48clip(d48num(entry?.pressure?.[i],100),65,120)),
- spring:d48clip(Math.round(d48num(entry?.spring,1)),0,2)}
+ spring:d48clip(Math.round(d48num(entry?.spring,1)),0,2),height:d48clip(Math.round(d48num(entry?.height,1)),0,2),clutch:d48clip(Math.round(d48num(entry?.clutch,1)),0,2)}
 }
 function patchGrip48(pressure,patch,weight){
  // At each wheel pressure and a transient road depression reduce the contact
@@ -48,7 +48,7 @@ function powerCurve48(rpm,heavy,ev){
 function drivetrainTelemetry48(r,q,grade,spd,th,dt){
  const id=modelID(),heavy=heavy17(),ev=electric42(id),tuning=tune48(id)
  const side=d48clip(d48num(r.side33)*.012, -.10,.10)
- const axle=axleGrip48(tuning,r.patch48,d48num(r.front13,.52),side,heavy,!!(r.lock11&&spd<6&&r.loose11))
+ const axle=axleGrip48(tuning,r.patch48,d48num(r.front13,.52),side,heavy,!!(r.lock11&&spd<6&&(r.loose11||(r.patch48&&Math.max(...r.patch48)-Math.min(...r.patch48)>.04))))
  // Smooth contact transitions so the steering and throttle don't abruptly jerk.
  r.traction48=d48approach(d48num(r.traction48,1),axle.drive,dt,8)
  r.brakeGrip48=d48approach(d48num(r.brakeGrip48,1),axle.brake,dt,8)
@@ -109,6 +109,7 @@ function driveTick48(r,q,grade,spd,th,accel,dt){
   if(r.stall48>.62){r.engine=false;cruise=false;r.stall48=0;r.clutchArmed48=false;notice(L('Clutch stall · hold clutch and restart','क्लचले इन्जिन बन्द · क्लच थिचेर सुरु गर्नुहोस्'));return 0}
   if(spd>.9||t.input>.22)r.clutchArmed48=false
  }else{r.clutchArmed48=false;r.stall48=0}
+ if(typeof thermalLoad50==="function")thermalLoad50(r,t,grade,spd,dt)
  faultTick48(r,t,spd,dt)
  const wheelspin=th&&r.loose11&&t.input>.5&&r.traction48<.88
  r.spin48=wheelspin&&state.tcs48===false
@@ -175,6 +176,8 @@ function driveSetup48(){
   ['Advanced driving · '+(state.drive48===false?'OFF':'ON'),'state.drive48=state.drive48===false;save();driveSetup48()'],
   ['Traction control · '+(state.tcs48===false?'OFF':'ON'),'state.tcs48=state.tcs48===false;save();driveSetup48()'],
   ['Suspension · '+['Soft','Standard','Firm'][t.spring],'driveTune48(-1,1)'],
+  ['Clutch release · '+['Gentle hill start','Normal','Quick'][t.clutch],'driveTune48(-3,1)'],
+  ...(heavy17()?[['Air ride · '+['Low','Normal','Raised'][t.height],'driveTune48(-4,1)']]:[]),
   ...labels.map((label,i)=>[label+' tyre · '+Math.round(t.pressure[i])+'% of recommendation','driveTune48('+i+',10)']),
   ['Reset tyres and suspension','driveTune48(-2,0)']
  ]
@@ -190,8 +193,10 @@ function driveSetup48(){
 function driveTune48(i,amount){
  if(mode!=='menu'&&(!tr||Math.abs(tr.v)>.2))return notice('Stop before tuning')
  const id=modelID(),t=tune48(id)
- if(i===-2){t.pressure=[100,100,100,100];t.spring=1}
+ if(i===-2){t.pressure=[100,100,100,100];t.spring=1;t.height=1;t.clutch=1}
  else if(i===-1)t.spring=(t.spring+amount)%3
+ else if(i===-3)t.clutch=(t.clutch+amount)%3
+ else if(i===-4)t.height=(t.height+amount)%3
  else if(i>=0&&i<4)t.pressure[i]=t.pressure[i]>=120?70:Math.min(120,t.pressure[i]+amount)
  if(!state.tune48||typeof state.tune48!=='object'||Array.isArray(state.tune48))state.tune48={};state.tune48[id]=t;save();driveSetup48()
 }
@@ -209,7 +214,7 @@ function driveStatus48(r){
  const rpm=Math.round(d48num(r.rpm48)),press=Math.round(d48num(r.battery48,100))
  const summary='RPM '+rpm+' · Battery '+press+'%'+(r.tcsActive48?' · TCS':r.spin48?' · Wheel slip':'')
  const wheels=Array.isArray(r.wheelGrip48)?r.wheelGrip48.map(v=>Math.round(v*100)+'%').join(' / '):'–'
- return summary+'<br>Tyre grip FL / FR / RL / RR: '+wheels+(heavy17()?'<br>Air front / rear: '+Math.round(d48num(r.airFront48,r.air))+' / '+Math.round(d48num(r.airRear48,r.air))+'%':'')
+ return summary+'<br>Tyre grip FL / FR / RL / RR: '+wheels+(heavy17()?'<br>Air front / rear: '+Math.round(d48num(r.airFront48,r.air))+' / '+Math.round(d48num(r.airRear48,r.air))+'%':'')+(typeof driveDetail50==='function'?driveDetail50(r):'')
 }
 function driveHUD48(r){
  if(!r||!d48active()||mode!=='drive'||walking||photo)return
@@ -217,4 +222,6 @@ function driveHUD48(r){
  if(!dest||dest.hidden)return
  if(r.tcsActive48)dest.textContent+=' · TCS'
  else if(r.spin48)dest.textContent+=' · SLIP'
+ if(r.hydro50>.28)dest.textContent+=' · WATER'
+ if(state.gears===2&&r.clutchSlip50>.15)dest.textContent+=' · BITE '+Math.round(r.bite13*100)+'%'
 }

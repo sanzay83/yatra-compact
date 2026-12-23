@@ -100,13 +100,15 @@ function book48(s){
  return s.career48;
 }
 function settleCareer48(s,r,d,id,k){
- if(!r||r.free||!r.contract||!(r.gross>0))return 0;
+ if(!r||r.free||!(r.gross>0))return 0;
+ if(!r.contract)return typeof settleBusiness50==='function'?settleBusiness50(s,r,d):0;
  const b=book48(s),seq=Math.floor(n48c(s.done))+1;
  if(n48c(b.last)>=seq)return 0;b.last=seq;
  settleChallans48(s,r,seq);b.shifts=n48c(b.shifts)+1;b.metres=n48c(b.metres)+Math.max(0,n48c(r.distance34,r.contract.distance));
  b.fines=n48c(b.fines)+Math.max(0,n48c(r.fines));b.riders=n48c(b.riders)+n48c(r.passengerFlow45?.leave);
  if(!r.fines&&n48c(r.damage)<=5)b.clean=n48c(b.clean)+1;
- const t=tasks48[r.contract.special48];if(!t)return 0;
+ const business=typeof settleBusiness50==='function'?settleBusiness50(s,r,d):0;
+ const t=tasks48[r.contract.special48];if(!t)return business;
  const onTime=n48c(r.clock)<=n48c(r.contract.deadline48,Infinity),quality=cap48c(r.cargo48?.quality??100,0,100);
  let reward=t.kind==='exam'?0:onTime?Math.round(r.gross*.08*quality/100):0;
  if(r.cargo48)reward-=Math.round(r.gross*.16*(1-quality/100));
@@ -117,7 +119,7 @@ function settleCareer48(s,r,d,id,k){
  }
  b.special??={};b.special[t.kind]=n48c(b.special[t.kind])+1;
  d.logistics48={kind:t.kind,onTime,quality,r:reward};d.extra=n48c(d.extra)+reward;
- return reward;
+ return reward+business;
 }
 function assessment48(){
  const b=book48(state),names=['Microbus / light vehicle','Coach / bus','Freight / truck'];
@@ -136,9 +138,9 @@ function statsMenu48(){
  [[L('Class assessment records','श्रेणी परीक्षा'),'assessment48()'],[L('Back','फर्कनुहोस्'),'driver35()']]);
 }
 function careerDetail48(d){
- if(!d?.logistics48)return '';
+ if(!d?.logistics48)return d?.businessFee50?line('Dispatcher standby',money(-d.businessFee50)):'';
  const x=d.logistics48,t=tasks48.find(t=>t.kind===x.kind);
- return (t?line(L('Specialist service','विशेष सेवा'),L(...t.name)):'')+line(L('Delivery target','समय लक्ष्य'),x.onTime?L('On time','समयमै'):L('Late','ढिलो'))+
+ return (d.businessFee50?line('Dispatcher standby',money(-d.businessFee50)):'')+(t?line(L('Specialist service','विशेष सेवा'),L(...t.name)):'')+line(L('Delivery target','समय लक्ष्य'),x.onTime?L('On time','समयमै'):L('Late','ढिलो'))+
  (['cold','fragile','freight'].includes(x.kind)?line(L('Cargo condition','माल अवस्था'),Math.round(x.quality)+'%'):'')+
  ('assessment48'in d?line(L('Assessment','परीक्षा'),d.assessment48?L('Passed','उत्तीर्ण'):L('Retake','फेरि प्रयास')):line(L('Contract adjustment','सम्झौता समायोजन'),money(x.r)));
 }

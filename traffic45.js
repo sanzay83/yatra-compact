@@ -89,12 +89,13 @@ function walking45(a,t){
  const close=!active&&crossingHazard36(e,X,Y,Z);
  a.stepBack45+=Math.max(-dt*.9,Math.min(dt*.9,(close?.57:0)-a.stepBack45));
  if(!active){
-  const [x,y,z]=lineSide28(e,at,a.side33*(crossingWidth47(e)+.67+a.stepBack45),.074);
+  const offset=typeof sidewalkOffset50==='function'&&e.rank!=null&&!e.narrow&&e.l>42?sidewalkOffset50((clock+a.id*3)%28,close,a.group45):0;
+  const [x,y,z]=lineSide28(e,at+(e.a===a.id?offset:-offset),a.side33*(crossingWidth47(e)+.67+a.stepBack45),.074);
   o.position.set(x,y,z);
   // Watch the near traffic direction. The authored walk resumes once safe.
   const phase=clock*1.9+a.id;
   o.rotation.y=e.angle-a.side33*Math.PI/2+(close?.75*a.side33:.45*Math.sin(phase));
-  stride10(o,close&&a.stepBack45<.56?clock*7:0);
+  stride10(o,offset>.08||close&&a.stepBack45<.56?clock*7:0);
  }
  const wantCompanion=!state.eco&&state.density>=2&&Math.hypot(X-tr.x,Z+tr.s)<84&&((a.id%3===0)||rush9());
  if(wantCompanion&&!a.companion45&&o.parent){

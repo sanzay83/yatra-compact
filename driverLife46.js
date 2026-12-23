@@ -94,6 +94,7 @@ function driverLifeMenu46(){
  if(!loc)desc+='<p>'+L('Apply the parking brake at a terminal/service stop, or walk to within 7 m of an open shop.','बिसौनीमा पार्किङ ब्रेक लगाउनुहोस् वा खुला पसलको ७ मिटर नजिक हिँड्नुहोस्।')+'</p>';
  for(const [key,q] of Object.entries(lifeOffers46))if(lifeCanOffer46(tr,loc,key,h))rows.push([L(...q.label)+' · '+(q.cost?money(q.cost):L('Included','निःशुल्क'))+' · '+q.mins+L(' min',' मि'),'lifeConfirm46("'+key+'")']);
  if(loc?.kind==='terminal'&&tr.loaded&&!tr.free)desc+='<p>'+L('Long rest and overnight stays are unavailable until passengers/cargo are delivered.','यात्रु वा सामान पुर्‍याएपछि मात्रै लामो विश्राम उपलब्ध हुन्छ।')+'</p>';
+ if(typeof facilityMenu49==='function'&&loc?.kind==='terminal')rows.push([L('Service centre · workshop & office','सेवा केन्द्र · मर्मत र कार्यालय'),'facilityMenu49()']);
  rows.push([L('Driver receipts','खर्च विवरण'),'driverLifeReceipts46()']);
  rows.push([L('Back to driver','चालकमा फर्कनुहोस्'),walking?'life22()':'resume()']);
  grid(L('Driver life','चालक जीवन'),desc,rows)

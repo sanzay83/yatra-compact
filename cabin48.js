@@ -26,6 +26,7 @@ function identity48(){
   ['Accent stripe · '+['None','Gold','Turquoise','Crimson'][a.stripe],'saveIdentity48(true)'],
   [L('Apply identity','पहिचान राख्नुहोस्'),'saveIdentity48(false)'],
   [L('Clear lettering','पहिचान हटाउनुहोस्'),'clearIdentity48()'],
+  ...(typeof personalStyle50==='function'?[['Livery & interior','personalStyle50()']]:[]),
   [L('Back','फर्कनुहोस्'),'return32()']])
  $('plate48').value=a.plate;$('name48').value=a.name
 }
@@ -66,6 +67,7 @@ function applyIdentity48(m){
  }
 }
 function repairPart48(r,key){
+ if(typeof panelKeys50!=='undefined'&&panelKeys50.includes(key))return repairSingle50(r,key)
  if(!r?.damage38||!Object.prototype.hasOwnProperty.call(cabinRepairs48,key))return 0
  const d=damageProfile38(r),before=cabinClamp48(r.damage,0,100)
  const affected=cabinRepairs48[key],sum=affected.reduce((n,k)=>n+cabinClamp48(d[k],0,100),0)
@@ -84,7 +86,7 @@ function cabinRepairReady48(){
 function cabinRepair48(){
  if(mode!=='pause'||!tr)return
  const ready=cabinRepairReady48(),d=tr.damage38?damageProfile38(tr):null
- const rows=ready&&d?Object.entries(cabinRepairs48).filter(([,keys])=>keys.some(k=>d[k]>0)).map(([k,keys])=>['Repair '+k+' · '+Math.round(Math.max(...keys.map(k=>d[k])))+'% damaged',"fixCabin48('"+k+"')"]):[]
+ const rows=ready&&d?Object.entries(typeof panelKeys50==='undefined'?cabinRepairs48:Object.fromEntries(panelKeys50.map(k=>[k,[k]]))).filter(([,keys])=>keys.some(k=>d[k]>0)).map(([k,keys])=>['Repair '+k+' · '+Math.round(Math.max(...keys.map(k=>d[k])))+'% damaged',"fixCabin48('"+k+"')"]):[]
  grid(L('Component workshop','पार्टपुर्जा मर्मत'),L('Stop inside a service bay, apply parking brake. Repair charges use the existing job settlement.','सर्भिस क्षेत्रमा रोक्नुहोस् र पार्किङ ब्रेक लगाउनुहोस्।')+'<br>'+(ready?'Ready to service':'Workshop unavailable')+'<br>'+incidentDamageText38(tr),[...rows,[L('Back','फर्कनुहोस्'),'cabinMenu48()']])
 }
 function fixCabin48(key){
@@ -105,6 +107,7 @@ function cabinMenu48(){
   ...(state.k!==2?[['Passenger door · '+(tr.door?'Open':'Closed'),"cabinDoor48('door')"]]:[]),
   ['Parking sensors · '+(state.parkAid48===false?'Off':'On'),'cabinTogglePark48()'],['Overhead parking view','cabinParkCam48()'],
   [L('Component workshop','पार्टपुर्जा मर्मत'),'cabinRepair48()'],
+  ...(typeof cabinControls50==='function'?[['Window, sun visor & mirrors','cabinControls50()']]:[]),
   [L('Back','फर्कनुहोस्'),'cabOpen45()'],[L('Resume drive','जारी राख्नुहोस्'),'resume()']])
 }
 function cabinClimate48(){if(mode==='pause'&&tr){const a=tr.climate48??={fog:0,mode:0};a.mode=((Number.isInteger(a.mode)?a.mode:0)+1)%4;save();cabinMenu48()}}
@@ -139,6 +142,7 @@ function sensorDistances48(r,q,items){
 }
 let latestPark48=0,lastBeep48=0
 function cabinVisual48(m,r,t){
+ if(typeof fittingFrame50==='function')fittingFrame50();
  if(!r||mode==='menu')return
  const glass=$('fog48')??$('hud').appendChild(Object.assign(document.createElement('div'),{id:'fog48',hidden:true}))
  const view=mode==='drive'&&cam===1&&!walking&&!photo&&!lesson
@@ -173,6 +177,7 @@ function hornProfile48(id){
 let scuffGroup48=null,scuffKey48=''
 function bodyScuffs48(m,r){
  if(!m)return
+ if(typeof exterior50==='function')exterior50(m,r)
  const q=car(),key=[modelID(),q.w,q.l].join(':')
  if(scuffKey48!==key||!scuffGroup48||scuffGroup48.parent!==m){
   if(scuffGroup48){scuffGroup48.removeFromParent();scuffGroup48.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.map?.dispose();o.material.dispose()}})}

@@ -106,7 +106,7 @@ function planRoad39(seed,end,avoid=()=>false,id=0){
 }
 function initRoadEvents39(r,fresh,id=roadKind){
  if(!r||!fresh||lesson||r.network||!id||!state.incidents)return
- const max=endpoint(),seed=(Date.now()^Math.floor(Math.random()*2147483647)^Math.imul(id,251))|0
+ const max=endpoint(),seed=typeof persistentSeed49==="function"?persistentSeed49(state,r,id):(Date.now()^Math.floor(Math.random()*2147483647)^Math.imul(id,251))|0
  const safe=x=>[x-125,x-85,x-40,x,x+35].some(inTunnel)||[...places,...stations.map(s=>[s])].some(([s])=>Math.abs(s-x)<145)||Math.abs(crossing(x)-x)<105||Math.abs(checkpoint(x)-x)<80||[x-40,x,x+18].some(works)
  r.roadEvents39={seed,rows:planRoad39(seed,max,safe,id)}
 }
@@ -122,7 +122,7 @@ function roadEvent39(r,range=220){
  let best=null,dist=range
  for(const e of r.roadEvents39.rows){
   const delta=e.s-r.s
-  if(delta< -43||delta>range||!eventPhase39(e,r.clock)||r.roadClear39?.s===e.s&&r.clock<r.roadClear39.until)continue
+  if(delta< -43||delta>range||!eventPhase39(e,r.clock)||typeof clearedEvent49==="function"&&clearedEvent49(state,r,roadKind,e.s)||r.roadClear39?.s===e.s&&r.clock<r.roadClear39.until)continue
   const d=Math.abs(delta);if(d<dist){dist=d;best=e}
  }
  return best
@@ -186,6 +186,7 @@ function updateRoadEvents39(r,previous,q,oldX){
   if(r.roadHold39?.s!==e.s)r.roadHold39={s:e.s,from:r.clock}
   if(r.clock-r.roadHold39.from>=(typeof hazardWait48==='function'?hazardWait48(e.kind):10)){
    r.roadClear39={s:e.s,until:r.clock+22};r.roadHold39=null
+   if(typeof persistRepair49==="function"&&persistRepair49(state,r,roadKind,e))save()
    notice(L('Traffic marshals opened the lane · Proceed slowly','ट्राफिक सहायकले लेन खोले · बिस्तारै जानुहोस्'));return
   }
  }else r.roadHold39=null
@@ -244,7 +245,7 @@ function roadScene39(){
    roadMesh39(asset,0x695942,.85,.16,2.06,0,.11,0)
   }
   for(let k=0;k<6;k++){const g=new T.Group();page.add(g);coneRoad39(g);cones.push(g)}
-  zones[key]={page,sign,asset,cones}
+  zones[key]={page,sign,asset,cones,marshal:typeof marshal50==='function'?marshal50(asset,key):null}
  }
  return {all,zones}
 }
@@ -258,6 +259,7 @@ function drawRoadEvents39(r,t){
  const gfx=renderedRoad39??=roadScene39();gfx.all.visible=true
  for(const [key,z] of Object.entries(gfx.zones))z.page.visible=key===e.kind
  const z=gfx.zones[e.kind]
+ if(z.marshal)z.marshal.rotation.z=.32+.65*Math.sin(r.clock*3.4);
  place(z.sign,e.s-100,-5.22);place(z.asset,e.s,e.kind==='breakdown'?-4.85:typeof hazardClosed48==='function'&&hazardClosed48(e.kind)?0:-3.72)
  z.cones.forEach((g,i)=>{
   const p=roadConePose39(e,i),hit=r.roadCones39?.s===e.s?r.roadCones39.moved?.[i]:null

@@ -89,6 +89,8 @@ function validate31(raw){
  for(const w of data.wraps)for(const [name,cap] of [['trim31',3],['scheme31',4],['rgb17',0xffffff],['stripe17',0xffffff]])if(w[name]!=null&&(!Number.isInteger(w[name])||w[name]<0||w[name]>cap))return null
  if(!data.log.every(o=>o&&Number.isFinite(o.net)&&Number.isInteger(o.model??o.k)&&catalogue[o.model??o.k]))return null
  if(!!data.sandbox48!==(profile===70))return null
+ if(typeof validRoadConditions49==="function"&&!validRoadConditions49(data))return null
+ if(typeof validBusiness50==="function"&&!validBusiness50(data))return null
  const r=data.trip
  if(r&&(!Number.isFinite(r.x)||abs(r.x)>100000||abs(r.s)>150000||r.closed>=roads.length||r.network&&r.deck29!=null&&![0,1,2].includes(r.deck29)))return null
  if(r?.network&&(tripScale31(r)!==doc.scale||!Number.isInteger(r.goal)||!lots[r.goal]||!Number.isFinite(r.yaw)||!r.visited||r.shift30!=null||r.contract&&(!r.contract.order.length||r.contract.index<0||r.contract.index>=r.contract.order.length)))return null

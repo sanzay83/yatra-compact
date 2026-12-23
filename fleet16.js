@@ -289,6 +289,7 @@ function pose16(m){
  const {a,z,hub,wheel,R}=item
  let actual=running9?running9.wheels.find(o=>o.parent===running9.g&&Math.sign(o.position.x)===a&&o.position.z===z):m.userData.axles.find(o=>o.a===a&&o.z===z)?.pivot
  hub.position.y=(actual?.position.y??R)+(active?.sag31||0)-(active?.spring31||0)*.51+a*(active?.lean31||0)*w*.7
+ if(typeof hubTravel50==="function")hub.position.y+=hubTravel50(active,a,z)
  hub.rotation.y=active&&z<0&&z< -q.l*.11?active.steer*.39:0
  wheel.rotation.x=-(active?.wheelDist||0)/R
  }

@@ -42,6 +42,7 @@ function accept9(origin,goal,plan=null){
 function serve9(){
  const r=tr,c=r.contract
  if(r.pump11>0||walking||!c||mode!=='drive'||r.handling||!guide8().near||abs(r.v)>.25||r.goal!==c.order[c.index])return
+ if(typeof warehouseAction50==='function'&&warehouseAction50(r))return
  if(startTip26(r.loaded&&c.index===c.order.length-1))return
  if(typeof terminalDepart46==='function')terminalDepart46(r);
  r.v=0;keys={};cruise=false;r.handling=c.line28?4.5:freight9()?5.4:2.6;if(freight9()&&Number.isFinite(c.payload48))r.handling=3.4+5*c.payload48;r.span32=r.handling;if(!freight9())beginBoarding39(r)
@@ -116,14 +117,14 @@ function tripHud9(){
  let msg=r.trafficMsg||''
  if(r.pump11){msg=L('Refuelling','इन्धन भर्दै')+' · '+Math.ceil(r.pump11);show('action',false);show('service',false)}
  if(r.failed){msg=L('Breakdown · Pause → Tow','बिग्रियो · सहयोग लिनुहोस्');show('action',false)}
- if(r.toll!=null&&!r.paidToll){msg=L('Toll · stop to pay','टोल · रोक्नुहोस्');if(abs(r.v)<.25){show('action',true);$('action').textContent=L('Pay toll','टोल तिर्नुहोस्')}}
+ if(typeof tollHUD49!=='function'&&r.toll!=null&&!r.paidToll){msg=L('Toll · stop to pay','टोल · रोक्नुहोस्');if(abs(r.v)<.25){show('action',true);$('action').textContent=L('Pay toll','टोल तिर्नुहोस्')}}
  if(msg){show('routeHint',true);$('routeHint').textContent=msg}
  $('service').textContent=L('Station','सेवा')
  if([8,13,23].includes(modelID()))$('fuel').textContent=L('Charge ','चार्ज ')+r.fuel.toFixed(1)+'%'
 }
 function action9(){
  if(tr.check15&&abs(tr.v)<.25&&!tr.handling){inspect15();return}
- if(tr.toll!=null&&!tr.paidToll&&abs(tr.v)<.25){
+ if(typeof tollAction49!=='function'&&tr.toll!=null&&!tr.paidToll&&abs(tr.v)<.25){
  tr.paidToll=true;if(tr.contract)tr.fines+=50;tr.toll=null;tone(670,.2,.1);save();return
  }
  if(tr.contract){

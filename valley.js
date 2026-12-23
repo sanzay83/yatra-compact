@@ -158,6 +158,7 @@ for(let i=0;i<5;i++){
 }
 let boarding=0
 function board(){
+ if(typeof tollAction49==='function'&&tollAction49(tr))return;
  if(isWorld())return action9()
  if(mode!=='drive'||!parked()||boarding)return
  if(lesson){schoolStop();return}

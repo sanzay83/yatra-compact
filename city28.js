@@ -313,7 +313,7 @@ function cell28(i,j){
  for(let e of data.es){road28(c,e);roadDetails31(c,e);gardens31(c,e)}
  for(const l of data.st)fuelKiosk31(c,l)
  if(!state.eco){streetLife30(c);localLife32(c)}
- streetLayout45(c);
+ streetLayout45(c);if(typeof facilityTile49==="function")facilityTile49(c);
  if(c.trees.length)finishPlants18(c.g,0,c)
  const main=c.main31=batch(c.g)
  if(main){main.castShadow=main.receiveShadow=true;pack13(main)}

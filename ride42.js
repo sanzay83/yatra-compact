@@ -14,7 +14,7 @@ function roadPatch42(r,q,v,side,axle){
  const z=axle*q.l*.36,p=number42(r.wheelDist)+z
  const rough=r.loose11||(!isWorld()&&dirt(r.s))
  const texture=Math.sin(p*1.57+side*.72)+.46*Math.sin(p*3.8-side*.9)
- return bounded42(tyreDip12(r,side,z),-.22,.12)+texture*(rough?.031:.0075)*bounded42(v*.21,0,1)
+ return bounded42(tyreDip12(r,side,z),-.22,.12)+texture*(rough?.031:.0075)*bounded42(v*.21,0,1)+(typeof roadDip49==="function"?roadDip49(r,q,v,side,axle):0)
 }
 // One bounded body impulse per new contact/damage event; no extra damage,
 // displacement, collision force or safety penalty is generated here.
@@ -48,7 +48,8 @@ function stepSuspension42(r,q,v,dt){
  const sag=cargo*(heavy?.088:.047)
  // The sprung body's heave, pitch and road-induced roll each get their own
  // critically damped response; suspension33 models inertia from braking/turning.
- const heave=bounded42((front*.56+rear*.44+gravel*.52)*speedScale-sag,-.20,.13)*travelScale
+ const rideHeight50=typeof wheelTravel50==="function"?wheelTravel50(r,[frontL,frontR,rearL,rearR],sag,dt,heavy):0
+ const heave=bounded42(rideHeight50+(front*.56+rear*.44+gravel*.52)*speedScale-sag,-.20,.13)*travelScale
  const pitch=bounded42((front-rear)/Math.max(1.7,q.l*.65),-.077,.077)*travelScale
  const roll=bounded42((frontR+rearR-frontL-rearL)/Math.max(2.8,q.w*2.5),-.073,.073)*travelScale
  const springScale48=typeof d48active==='function'&&d48active()?[.83,1,1.18][tune48(modelID()).spring]:1

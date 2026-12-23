@@ -4,7 +4,8 @@
 const stationAmounts45=[10,25,50,100]
 function stationQuote45(r,k,i,amount){
  if(!r||![0,1,2].includes(k)||!stationAmounts45.includes(amount)||!Number.isFinite(r.fuel))return null
- const ev=[8,13,23].includes(i),price=ev?27:(Number.isFinite(r.rate)&&r.rate>0?r.rate:155)
+ const ev=[8,13,23].includes(i),base=ev?27:(Number.isFinite(r.rate)&&r.rate>0?r.rate:155)
+ const price=typeof servicePumpPrice50==='function'&&typeof state!=='undefined'?servicePumpPrice50(base,state,r,ev):base
  const fill=Math.max(0,Math.min(amount,100-r.fuel))
  const units=fill*[11,18,22][k]/100
  return {ev,price,fill,units,cost:Math.round(units*price),pay:r.owner?Math.round(units*price):0}
@@ -46,6 +47,7 @@ function stationOpen45(){
  })
  // Don't duplicate the full-tank row when exactly 10/25/50 percent remains.
  if(rows.length>1&&stationAmounts45.slice(0,-1).includes(100-r.fuel))rows.splice(-2,1)
+ if(typeof facilityMenu49==='function')rows.push([L('Service centre · workshop & office','सेवा केन्द्र · मर्मत र कार्यालय'),'facilityMenu49()'])
  rows.push([L('Driver life · food & rest','चालक जीवन · खाना र आराम'),'driverLifeMenu46()'])
  rows.push([L('Workshop / roadside support','मर्मत / बाटोमा सहायता'),'emergency31()'])
  if(isWorld()&&terminal9()>=0)rows.push([L('Terminal amenities','टर्मिनल सुविधा'),'amenities9()'])
@@ -59,7 +61,7 @@ function stationConfirm45(amount){
  const q=stationQuote45(tr,state.k,modelID(),amount)
  if(!q||q.fill<.01)return stationOpen45()
  const ok=q.pay===0||state.cash>=q.pay
- stationPending45=ok?{trip:tr,amount,fuel:tr.fuel}:null
+ stationPending45=ok?{trip:tr,amount,fuel:tr.fuel,price:q.price}:null
  grid(L('Confirm refill','इन्धन भर्ने पुष्टि'),line(L('Amount','परिमाण'),q.units.toFixed(2)+' '+(q.ev?'kWh':'L'))+line(L('New level','नयाँ स्तर'),(tr.fuel+q.fill).toFixed(1)+'%')+line(L('Pay now','अहिले तिर्ने'),money(q.pay))+line(L('Balance after','बाँकी'),money(state.cash-q.pay))+
  (ok?'':L('Insufficient balance for this refill.','यो परिमाण भर्न पर्याप्त मौज्दात छैन।')),[
  ...(ok?[[L('Confirm and refill','पुष्टि गरी भर्नुहोस्'),'stationPay45('+amount+')']]:[]),
@@ -68,7 +70,7 @@ function stationConfirm45(amount){
 function stationPay45(amount){
  if(!stationReady45()||mode!=='pause')return
  const pending=stationPending45;stationPending45=null
- if(!pending||pending.trip!==tr||pending.amount!==amount||pending.fuel!==tr.fuel)return stationOpen45()
+ if(!pending||pending.trip!==tr||pending.amount!==amount||pending.fuel!==tr.fuel||pending.price!==stationQuote45(tr,state.k,modelID(),amount)?.price)return stationOpen45()
  const r=tr,before=r.fuel,q=stationBuy45(state,r,state.k,modelID(),amount)
  if(!q)return stationOpen45()
  // Wallet debit and fuel change are committed together, so backing out or reloading

@@ -6,7 +6,9 @@ function tyre33(r,q,v,drive,braking,coast,dt){
  const axle=state.assist33||lesson?1:1-.18*abs((r.front13??.52)-.52)
  const real48=typeof d48active==='function'&&d48active()
  const contact48=real48?clamp(r.brakeGrip48??1,.57,1):1
- const limit=max(1.15,dry*(1-water*.29)*(r.flat?.59:1)*r.grip13*axle*contact48)
+ const road49=typeof roadGripFactor49==="function"?roadGripFactor49(r):1
+ const extra50=typeof tyreFactor50==="function"?tyreFactor50(r,v,water,dt):1
+ const limit=max(1.15,extra50*dry*(1-water*.29)*(r.flat?.59:1)*r.grip13*axle*contact48*road49)
  const standard=state.assist33||lesson
  const family=!standard&&typeof vehicleDynamics46==='function'?vehicleDynamics46(modelID()):null
  const wheelbase=q.l*(family?.wheelbase??[.58,.56,.6][state.k]),load=load26(r)

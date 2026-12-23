@@ -1,10 +1,11 @@
 'use strict';
 // Static self-owned audio bundle. No user tracking or private uploads.
 const ROOT=new URL(self.registration.scope);
+const APP_CACHE='yatra-shell-4.3.0', MEDIA_CACHE='yatra-media-v1';
 const packPrefix=new URL('web-media/',ROOT);
 const chunks=new Map();
 let mapping=null;
-function getJSON(url){return fetch(url).then(r=>{if(!r.ok)throw new Error('Media pack unavailable');return r.json()})}
+async function getJSON(url){const cache=await caches.open(MEDIA_CACHE);let r=await cache.match(url);if(!r){r=await fetch(url);if(!r.ok)throw new Error('Media pack unavailable');await cache.put(url,r.clone()).catch(()=>{})}return r.json()}
 function packMap(){return mapping??=getJSON(new URL('manifest.json',packPrefix)).catch(e=>{mapping=null;throw e})}
 function packGet(name){
  if(!/^pack-\d+\.json$/.test(name))throw Error('Invalid pack');
@@ -37,12 +38,28 @@ async function voiceResponse(request,path){
  if(range)headers['Content-Range']='bytes '+start+'-'+end+'/'+n
  return new Response(request.method==='HEAD'?null:bytes,{status:range?206:200,headers})
 }
-self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const manifest=await fetch(new URL('pwa-assets.json',ROOT),{cache:'no-store'});if(!manifest.ok)throw Error('App cache manifest unavailable');
+ const names=await manifest.json();const cache=await caches.open(APP_CACHE);
+ for(let i=0;i<names.length;i+=8)await cache.addAll(names.slice(i,i+8).map(n=>new URL(n,ROOT).href));
+ await self.skipWaiting();
+})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith('yatra-shell-')&&name!==APP_CACHE)await caches.delete(name);await self.clients.claim()})()));
+async function shellResponse(req,path){
+ const cache=await caches.open(APP_CACHE);
+ if(req.mode==='navigate'&&(path===''||path==='index.html'))return (await cache.match(new URL('index.html',ROOT)))||fetch(req);
+ const cached=await cache.match(req,{ignoreSearch:true});if(cached)return cached;
+ // Keep optional small images and local audio once requested; range streaming is network-only.
+ if(req.method==='GET'&&!req.headers.has('Range')&&/\.(?:png|jpg|jpeg|webp|wav|ogg|mp3)$/i.test(path)&&!path.startsWith('downloads/')){
+  const media=await caches.open(MEDIA_CACHE);const found=await media.match(req);if(found)return found;
+  const response=await fetch(req);if(response.ok&&response.status===200)await media.put(req,response.clone()).catch(()=>{});return response;
+ }
+ return fetch(req);
+}
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url);
  if(u.origin!==ROOT.origin||!u.pathname.startsWith(ROOT.pathname)||!['GET','HEAD'].includes(e.request.method))return;
  const path=u.pathname.slice(ROOT.pathname.length);
- if(!/^(neural40|voices36)\/[a-z0-9_]+\/[a-z0-9_]+\.mp3$/.test(path))return;
+ if(!/^(neural40|voices36)\/[a-z0-9_]+\/[a-z0-9_]+\.mp3$/.test(path)){if(e.request.method==='GET')e.respondWith(shellResponse(e.request,path));return;}
  e.respondWith(voiceResponse(e.request,path).catch(()=>new Response('Voice pack temporarily unavailable',{status:503})));
 });

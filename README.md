@@ -1,10 +1,10 @@
-# Yatra — Nepal Driving Simulator 4.1.0
+# Yatra — Nepal Driving Simulator 4.3.0
 Play the Nepal-based driving simulator in your browser:
 https://sanzay83.github.io/yatra-compact/
 
 Android APK download: https://sanzay83.github.io/yatra-compact/download.html (checksum-verified, assembled from four repository parts).
 
-The current browser edition brings the tested Yatra 4.1.0 game to GitHub Pages, including 24 vehicles, career mode, rental/purchase, mapped routes, driving physics, cabin controls, parking training, sandbox, replay, local voice imports and offline convoy exchange.
+The current browser edition brings the tested Yatra 4.3.0 game to GitHub Pages, including 24 vehicles, career mode, rental/purchase, mapped routes, driving physics, cabin controls, parking training, sandbox, replay, local voice imports and offline convoy exchange.
 
 ## Controls
 Phone: rotate landscape, tap Fullscreen in the garage or driving toolbar. Desktop: WASD/arrows, C camera, R reverse at a stop, Space pause, Enter board, F fullscreen. Progress is local to the browser/origin; export/import a driver save through Settings to transfer Android progress. Browser hardware and WebGL support vary.
@@ -19,3 +19,7 @@ Open http://localhost:8000/. Bundled Hindi and English speech is delivered by a 
 Keep MAP-LICENSE.txt, THREE-LICENSE.txt, NEPALI-VOICE.txt and audio46/CREDITS.txt with the game. Map data © OpenStreetMap contributors, ODbL, with stylized game-specific adaptation. We have not included Android signing keys or private driver profiles.
 
 GitHub Pages publishes the gh-pages branch, repository root.
+
+
+## Transport Empire, stage 1
+See FEATURE-LEDGER.md for the exact 50-feature status. The web edition is installable, and the app shell works offline. Existing downloaded voice packs are cached. Direct local-network convoy is experimental. The 4.3 Android package is separate from the previous 4.x; export/import your driver save.

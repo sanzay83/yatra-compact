@@ -17,7 +17,7 @@ with sync_playwright() as p:
  page.wait_for_function("typeof state!=='undefined'&&typeof draw==='function'",polling=100,timeout=120000)
  page.wait_for_function("!!navigator.serviceWorker.controller",polling=100,timeout=120000)
  ev=page.evaluate
- assert ev("()=>!!$('webFullMenu') && $('menu').querySelector('small').textContent.includes('4.1.0')")
+ assert ev("()=>!!$('webFullMenu') && $('menu').querySelector('small').textContent.includes('4.3.0')")
  # Service worker delivers both full and ranged responses exactly as in Android.
  clip='neural40/hf_alpha/hello.mp3'
  data=ev("async p=>{let r=await fetch(p);let b=new Uint8Array(await r.arrayBuffer());return {status:r.status,bytes:Array.from(b)}}",clip)
@@ -29,7 +29,7 @@ with sync_playwright() as p:
  assert x['status']==206 and x['range']==f'bytes 25-55/{len(expected)}' and bytes(x['bytes'])==expected[25:56]
  for src in ['neural40/bf_emma/left.mp3','voices36/hi/hello.mp3','voices36/en/hello.mp3','nepali/0/hello.mp3','audio46/street.wav']:
   assert ev("async p=>{let r=await fetch(p);return r.ok&&(await r.arrayBuffer()).byteLength>1000}",src),src
- print('HTTP 4.1 browser startup + six audio sources + byte-exact range passed',flush=True)
+ print('HTTP 4.3 browser startup + six audio sources + byte-exact range passed',flush=True)
  # Actual paid shift accelerator on touch, not merely synthetic vehicle speed.
  def click(loc):loc.evaluate('(el)=>el.click()')
  def btn(name):return page.get_by_role('button',name=name,exact=True)
@@ -44,5 +44,13 @@ with sync_playwright() as p:
  assert ((after['x']-before['x'])**2+(after['s']-before['s'])**2)**.5>1 and after['v']>1 and after['f']==before['f'],(before,after)
  assert not errors,errors
  print('HTTP browser actual touch movement passed',after,flush=True)
+ # Full offline reload, including previously cached voice pack and saved trip.
+ page.context.set_offline(True)
+ page.reload(wait_until='domcontentloaded',timeout=120000)
+ page.wait_for_function("typeof state!=='undefined'&&typeof draw==='function'",polling=100,timeout=120000)
+ assert ev("()=>state.trip&&typeof convoyMenu50==='function'")
+ assert ev("async()=>{let r=await fetch('neural40/hf_alpha/hello.mp3');return r.ok&&(await r.arrayBuffer()).byteLength>1000}")
+ assert not errors,errors
+ print('PWA offline reload preserved saved trip and cached speech',flush=True)
  b.close()
 server.shutdown()
