@@ -40,7 +40,8 @@ function puddleDepth45(r,s=r.s,x=r.x){
  const water=weatherClamp45(weatherNumber45(r.pool28))
  // Bounded local patches spanning several metres, not random per frame.
  const patch=(.5+.5*Math.sin(weatherNumber45(s)*.29+weatherNumber45(x)*.51))**3
- return water*(.29+.71*patch)
+ const flood=typeof localFlood54==="function"?localFlood54(r):null;
+ return Math.max(water*(.29+.71*patch),flood?.depth||0)
 }
 function weatherVisibility45(choice,rain,pool,clock){
  if(choice===2)return .014

@@ -218,7 +218,7 @@ function cars9(dt){
  if(front)maxV=min(maxV,safeFollowing39(a,front.b,front.delta,wetRoad,rush31))
  const margin31=wide31?.39:1
  let lane=a.yield11?-1.85*margin31:a.park10?-2.7*margin31:passing?e.w*.49:filter?filter.lane:a.edge19||0
- if(!a.bike45&&wide31&&a.lane>1.75&&lane<1&&!returnClear31(a)){
+ if(typeof mergeIntent54!=="function"&&!a.bike45&&wide31&&a.lane>1.75&&lane<1&&!returnClear31(a)){
   lane=e.w*.49;maxV=min(maxV,dist<58?5:8)
  }
  if(e.rank!=null){
@@ -226,6 +226,8 @@ function cars9(dt){
   if(a.clear32){lane=-min(1.06,max(.23,e.w-4.56));maxV=min(maxV,2.25)}
   if(a.scene32)maxV=0
  }
+ const merge54=typeof mergeIntent54==="function"?mergeIntent54(a,lane,dist,dx,dz):null;
+ if(merge54){lane=merge54.lane;maxV=min(maxV,merge54.cap)}
  a.turn15=a.want39>0||a.filterWait45>0&&!a.filter45?1:abs(lane-a.lane)>.35?Math.sign(lane-a.lane):0
  a.lane+=clamp((lane-a.lane)*1.9,-2.5,2.5)*dt
  const px=r.x-a.x,pz=-r.s-a.z,playerAlong=px*dx+pz*dz
@@ -233,7 +235,7 @@ function cars9(dt){
   const projected=max(0,-r.v*(sin(r.yaw)*dx+cos(r.yaw)*dz))
   maxV=min(maxV,spacing33(a,{spec24:car(),speed:projected},playerAlong))
  }
- maxV=driver28(a,i,e,id,dist,maxV);maxV=approach33(a,dist,maxV);const leadLine=front?max(0,front.delta-(a.spec24.l+front.b.spec24.l)*.5-1.1):Infinity,line24=min(lamps24(a,id,dist,e),gate33(a,id,dist),playerGap34(a,r,dx,dz),peopleLine,leadLine,exitLine,filter?.stop??Infinity)
+ maxV=driver28(a,i,e,id,dist,maxV);maxV=approach33(a,dist,maxV);const leadLine=front?max(0,front.delta-(a.spec24.l+front.b.spec24.l)*.5-1.1):Infinity,line24=min(lamps24(a,id,dist,e),gate33(a,id,dist),playerGap34(a,r,dx,dz),peopleLine,leadLine,exitLine,filter?.stop??Infinity,merge54?.stop??Infinity)
  maxV=min(approach24(line24),traffic22(a,i,e,dist,maxV,dx,dz))
  maxV=trafficQueue39(a,maxV,dt,rush31)
  const profile=trafficProfile36(a)
@@ -242,7 +244,7 @@ function cars9(dt){
  a.speed+=clamp(maxV-a.speed,-7*dt,dt*profile.accel*(1-.15*wet()))
  a.u+=min(line24,dt*a.speed)*a.sign/e.l;if(line24<.02)a.speed=0
  position8(a)
- if(dist<13.3&&a.next&&line24>0&&!a.block11&&(!a.bike45||a.lane<1.35)&&(!signals9.includes(id)||phase21(id,e)===0||dist<14.95+a.spec24.l*.5-1.1)){a.junction11=id;
+ if(dist<13.3&&a.next&&line24>0&&!a.block11&&(a.lane<1.35||(!a.bike45&&typeof mergeIntent54!=="function"))&&(!signals9.includes(id)||phase21(id,e)===0||dist<14.95+a.spec24.l*.5-1.1)){a.junction11=id;
  let x=a.x,z=a.z,y=a.m.position.y,yaw=a.m.rotation.y
  a.served10=false;a.e=a.next.edge;a.sign=a.next.sign;a.next=null;a.u=a.sign===1?13/a.e.l:1-13/a.e.l;a.pass=a.lane=0
  position8(a)

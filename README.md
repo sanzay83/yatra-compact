@@ -1,10 +1,10 @@
-# Yatra — Nepal Driving Simulator 4.5.0
+# Yatra — Nepal Driving Simulator 4.5.1 (browser)
 Play the Nepal-based driving simulator in your browser:
 https://sanzay83.github.io/yatra-compact/
 
 Android APK download: https://sanzay83.github.io/yatra-compact/download.html (checksum-verified, assembled from five repository parts).
 
-The current browser edition brings the tested Yatra 4.5.0 game to GitHub Pages, including 24 vehicles, career mode, rental/purchase, mapped routes, driving physics, cabin controls, parking training, sandbox, replay, local voice imports and offline convoy exchange. This stage adds dual headlights, attached boarding luggage, spatial traffic audio and two additional garden landmark scenes.
+The current browser edition brings the tested Yatra 4.5.1 browser game to GitHub Pages, including 24 vehicles, career mode, rental/purchase, mapped routes, driving physics, cabin controls, parking training, sandbox, replay, local voice imports and offline convoy exchange. This stage adds dual headlights, attached boarding luggage, spatial traffic audio and two additional garden landmark scenes.
 
 ## Controls
 Phone: rotate landscape, tap Fullscreen in the garage or driving toolbar. Desktop: WASD/arrows, C camera, R reverse at a stop, Space pause, Enter board, F fullscreen. Progress is local to the browser/origin; export/import a driver save through Settings to transfer Android progress. Browser hardware and WebGL support vary.
@@ -32,3 +32,6 @@ While driving, tap Radio → Live FM and select a station. The browser plays the
 
 ## 4.5.0 Immersive Transport Empire
 Actual interactive 3D service rooms, warehouse forklift, terminal rig coupling, visual recovery loading, per-mode driving settings, manual rollback, animated pedals, physical paint, sidewalk pacing and event detail. Continuous main-road detachment/towing and new geographic topology remain incomplete. Browser FM is retained.
+
+
+Android APK remains 4.5.0; browser stage two adds microbus original geometry, safer traffic merging, localized simulated monsoon pools and four mapped itineraries. See Yatra-4.5.1-web-guide.md.

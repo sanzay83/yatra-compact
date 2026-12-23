@@ -308,7 +308,7 @@ function passingLaneClear39(a,dx,dz,target,frontMargin,rearMargin){
 function passIntent39(a,front,dist,dt,dx,dz,water,obstacle){
  const e=a.e,side=e.w*.49,remaining=dist,follow=front?.b;
  const invalid=e.w<7.5||e.narrow||e.bridge||e.deck29||e.ridge||water>.45||
-  remaining<45||a.path||a.wait>0||a.yield11||a.park10||a.fuel15||a.block11||obstacle<18;
+  (typeof state!=="undefined"&&state.weather===2)||remaining<45||a.path||a.wait>0||a.yield11||a.park10||a.fuel15||a.block11||obstacle<18;
  if(a.pass>0){
   a.pass=Math.max(0,a.pass-dt);
   if(invalid||!passingLaneClear39(a,dx,dz,side-(a.lane||0),14,7))a.pass=0;

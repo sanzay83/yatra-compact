@@ -73,3 +73,21 @@ San approved all these features (Dec 23, 2026):
 9. Realistic night lighting and headlights — DEVELOPMENT: head and existing fill spotlights align to both actual lamp positions in detailed mode, distinct near/far patterns and beam attenuation in fog. Existing single light fallback on battery or adaptive high-load. Verified browser render low/high/fog/off/Battery and no JS/shader errors; see qa53_night_browser.py.
 10. Better mobile performance and adaptive graphics — existing 4.4 adaptive/cosmetic budgets; new night optics respects adaptive tier, old performance estimates not real handset FPS. More work pending.
 Tests: 290 Node checks passed (qa450-development.txt). Browser night test passed (qa450-night-browser.txt). QA browser runner uses /tmp/chromium extracted from browser-tools/node_modules/@sparticuz/chromium/build/index.js default export. Re-run all tests on final packaged release. Respect prior 4.4 published APK SHA, signature and existing saves; do not publish this partial snapshot until tested and versioned. Source changes only in assets/night53.js, passenger53.js, sound53.js, index.html, valley.js, driving31.js, service28.js, audio48.js, audio46.js and game.js; tests qa53_*.cjs and browser checks. No signing secrets in deliverables.
+
+
+# Yatra 4.5.1 — browser stage two
+
+This update continues the approved 4.5 roadmap, based on the functioning 4.5.0 game. The tested Android 4.5.0 APK remains available unchanged. An Android 4.5.1 in-place upgrade cannot be signed because the prior private signing key was not persisted across computer reset. No new package ID or APK is delivered here.
+
+## Implemented
+- Original microbus-specific close-up geometry: rear washer/wiper, lower grille detail, and an instanced 3D vent/control fascia on the passenger side of the already right-hand-drive cockpit. Optional detail is disabled under Battery and high adaptive load. This is more detailed procedural geometry, not a photographic or manufacturer CAD replica.
+- AI return-to-lane uses front and rear predicted gap, at relative velocities. If the return is unsafe, a car holds its lateral position, reduces speed and stops short of the junction. Fog prohibits initiating an overtaking maneuver. Existing detection, collisions, indicator and motorcycle routines are retained.
+- Local standing water on eligible mapped flat road segments during accumulated monsoon rain. Depth tapers across a localized footprint and feeds existing puddle/aquaplaning logic. No real-world flood predictions, damage claim or new road closure.
+- Four new named selectable journeys on the existing OSM-derived graph: Balaju/Tokha/Shivapuri north, Boudha/Sundarijal east, Kirtipur/Dakshinkali south and Kaiser Mahal/Godawari garden route. All nine existing-plus-new presets are reachable across 1:1, 3:1 and 5:1. No new road-edge geography.
+- Existing browser FM, save data, vehicle rentals and voice packs retained.
+
+## Still outstanding
+Deep photorealistic vehicle and interior asset work, expanded real geographic road graph beyond the mapped stops, unrestricted road trailer coupling/towing, full overtaking simulation, distinct walkable terminal/garage/fuel areas, and sustained physical mobile FPS verification. Local numerical tests and WebGL browser tests do not prove on-phone performance.
+
+## Verification
+295 Node tests passed, including all nine itinerary paths at each map scale. Chromium verified a rendered Kalanki microbus cockpit, safe return-gap fixture, monsoon patch depth and visibility, Battery fallback, paid and mapped touch acceleration/braking, and offline browser save/reload. The source manifest is prepared for versionCode 55 if a compatible signing key is later available.

@@ -7,7 +7,12 @@ const worldPresets46=[
  {en:'NH34 · Araniko Highway',ne:'NH34 · अरनिको राजमार्ग',via:[59,57,17,18,167,147,148],code:34},
  {en:'NH39 · Ring Road circuit',ne:'NH39 · चक्रपथ परिक्रमा',via:[0,...Array.from({length:26},(_,i)=>i+1),0],code:39},
  {en:'NH41 · Tribhuvan Rajpath',ne:'NH41 · त्रिभुवन राजपथ',via:[0,104],code:41},
- {en:'Airport to the valley east',ne:'विमानस्थलदेखि पूर्वी उपत्यका',via:[15,18,167,147,155],code:0}
+ {en:'Airport to the valley east',ne:'विमानस्थलदेखि पूर्वी उपत्यका',via:[15,18,167,147,155],code:0},
+ // These added itineraries use the existing mapped graph, not invented roads.
+ {en:'Northern foothills · Tokha to Shivapuri',ne:'टोखादेखि शिवपुरी',via:[6,74,75,79,80],code:0},
+ {en:'Eastern valley · Boudha to Sundarijal',ne:'बौद्धदेखि सुन्दरीजल',via:[100,85,86,87,89],code:0},
+ {en:'Southern valley · Kirtipur to Dakshinkali',ne:'कीर्तिपुरदेखि दक्षिणकाली',via:[0,108,112,114,115],code:0},
+ {en:'Garden route · Kaiser Mahal to Godawari',ne:'केशरमहलदेखि गोदावरी',via:[171,27,120,137],code:0}
 ]
 function worldEligible46(r){return !!(r&&r.network&&r.free&&!r.contract&&!r.legacy27)}
 function worldStop46(i){return Number.isInteger(i)&&i>=first27&&i<lots.length}
