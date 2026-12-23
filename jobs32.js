@@ -161,7 +161,7 @@ function nearestStop32(r){
 function reports32(){
  const live=mode==='pause'&&tr&&tr===state.trip,rows=[]
  if(live&&tr.owner&&owned()?.insured&&tr.report32&&!tr.claim32)rows.push(['File insurance claim','claim32()'])
- if(live&&isWorld()&&!tr.handling&&abs(tr.v)<.25&&!lesson)rows.push([tr.contract?'Tow · NPR 240':'Tow to station','tow9()'])
+ if(live&&isWorld()&&!tr.handling&&abs(tr.v)<.25&&!lesson)rows.push([tr.contract?'Tow · NPR 240':'Tow to station',typeof towMenu52==='function'?'towMenu52()':'tow9()'])
  const a=state.reports32||[]
  grid('Accident reports',(live&&tr.claim32?'Filed · ':'')+'Insurance reimburses 75% of repair costs on insured owner shifts at settlement. Filing records the incident without duplicating the automatic credit.'+(a.length?a.map(h=>line(modelName(h.i)+' · '+(h.place!=null&&lots[h.place]?stopName(h.place):h.metre+' m'),attr32(h.type)+' · '+h.d+'%'+(h.filed?' ✓':''))).join(''):'<br>No impacts recorded.'),rows.concat([['Back','return32()']]))
 }

@@ -5,6 +5,7 @@ function expansionMenu48(){
  if(!state.trip&&!active){add(L('Parking academy','पार्किङ अभ्यास'),'parkingMenu48');add(L('Trailer coupling practice','ट्रेलर अभ्यास'),'startTrailer49')}
  add(L('Road conditions & maintenance','सडकको अवस्था'),'roadConditionMenu49')
  add(L('Vehicle dynamics & setup','सवारीको चाल र सेटिङ'),'driveSetup48')
+ add('Mode-specific difficulty and traffic','driveModes52')
  if(active){add(L('Cabin comfort and vehicle controls','क्याबिन नियन्त्रण'),'cabinMenu48');add(L('On-site services & assistance','सडक सेवा'),'facilityMenu49')}
  if(!state.trip&&mode==='menu')add(L('Transport business and driver tools','यातायात व्यवसाय'),'businessMenu48')
  add(L('Traffic challans','ट्राफिक जरिवाना'),'challanMenu48')
@@ -17,7 +18,7 @@ function expansionMenu48(){
  if(typeof freightPauseRows50==='function')rows.push(...freightPauseRows50())
  if(typeof controlsRows48==='function')rows.push(...controlsRows48())
  rows.push([L('Back','फर्कनुहोस्'),'main35()'])
- grid(L('Yatra 4.3 · Transport Empire','यात्रा ४.३ · व्यवसाय'),L('Extra driving, training, vehicle and career tools. Existing shifts and saves are preserved.','नयाँ सवारी, अभ्यास, करियर र ड्राइभिङ सुविधा।'),rows)
+ grid(L('Yatra 4.4 · Transport Empire','यात्रा ४.४ · व्यवसाय'),L('Extra driving, training, vehicle and career tools. Existing shifts and saves are preserved.','नयाँ सवारी, अभ्यास, करियर र ड्राइभिङ सुविधा।'),rows)
 }
 function businessMenu48(){
  if(mode!=='menu'||state.trip)return busy32()

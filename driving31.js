@@ -22,7 +22,7 @@ function suspension31(r,q,v,dt){
 }
 function brakeLoad31(r){return clamp((1-.32*load26(r))*(1-.28*(r.aqua13||0)),.59,1)}
 function pressure31(r){
- if(!r||!state.density)return 0
+ if(!r||!(typeof modeDensity52==="function"?modeDensity52(state,r,typeof lesson!=="undefined"&&lesson):state.density))return 0
  const phase=phaseSchedule39(scheduleHour39(r))
  let demand=phase.name==='Peak'?1:phase.name==='Night'?.12:phase.name==='Quiet'?.24:.34
  if(r.x>1160&&[7,15,17,18,20,27].some(i=>{let l=lots[first27+i];return (l.x-r.x)**2+(l.z+r.s)**2<180**2}))demand+=.21

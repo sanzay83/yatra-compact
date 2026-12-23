@@ -22,14 +22,16 @@ function material12(metal,rough,extra={}){
 function surfaces12(){
  let high=state.quality>0&&!state.eco&&!window.safe11
  if(high&&!custom12.car){
- custom12.car=finish33(material12(.33,.183),false)
+ custom12.car=typeof paint52==='function'?paint52():finish33(material12(.33,.183),false)
  custom12.cloth=finish33(material12(.035,.71),true)
  custom12.trim=material12(.73,.18)
  custom12.dash=material12(.12,.65)
  custom12.glass=material12(.55,.135,{vertexColors:false,color:0x63899c,opacity:.42,transparent:true,depthWrite:false,side:T.FrontSide})
  }
  function convert(o){
+ if(o.userData.detail52)o.visible=high
  if(!o.isMesh)return
+ if(o.userData.lightLens52&&typeof lens52==='function'){o.material=high?lens52():lamps21;return}
  if(o.material===mat)o.userData.base12=mat
  if(o.material.isMeshPhongMaterial&&(o.material.transparent||o.userData.paint12))o.userData.base12=o.material
  const base=o.userData.base12

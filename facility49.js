@@ -228,6 +228,7 @@ function facilityPay49(key){
   return;
  }
  if(key==='tow'){
+  if(typeof startTow52==='function'){startTow52(q);return}
   const before=f49num(r.tows32);
   tow9();
   if(f49num(r.tows32)>before){facilityReceipt49(state,r,q.loc,'tow',0,0,q.deferred);save()}

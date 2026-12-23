@@ -208,6 +208,7 @@ function buildLots29(c,raw){
  if(!state.eco)facade31(c,frontPart,X,Z,ex,ez,angle,length,top-H,step,storefront,nearHeritage,seed,H)
  if(nearHeritage&&typeof heritageFront43==='function')heritageFront43(c,frontPart,length,top-H,step,floors,storefront,seed);
  if(typeof storefront38==='function')storefront38(c,X,Z,ex,ez,angle,length,top-H,step,storefront,nearHeritage,seed)
+ if(!state.eco&&typeof facadeExtra52==='function')facadeExtra52(frontPart,length,top-H,step,floors,storefront,seed,nearHeritage);
  const paint=nearHeritage?0x593020:seed%2?0xd8c6ab:0xa9a89e
  const rail=nearHeritage?0x46291d:0x373e41
  if(storefront&&step>2.4){

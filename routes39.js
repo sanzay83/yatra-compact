@@ -245,7 +245,7 @@ function roadScene39(){
    roadMesh39(asset,0x695942,.85,.16,2.06,0,.11,0)
   }
   for(let k=0;k<6;k++){const g=new T.Group();page.add(g);coneRoad39(g);cones.push(g)}
-  zones[key]={page,sign,asset,cones,marshal:typeof marshal50==='function'?marshal50(asset,key):null}
+  zones[key]={page,sign,asset,cones,people52:typeof worldEventScene52==='function'?worldEventScene52(asset,key):null,marshal:typeof marshal50==='function'?marshal50(asset,key):null}
  }
  return {all,zones}
 }
@@ -259,6 +259,7 @@ function drawRoadEvents39(r,t){
  const gfx=renderedRoad39??=roadScene39();gfx.all.visible=true
  for(const [key,z] of Object.entries(gfx.zones))z.page.visible=key===e.kind
  const z=gfx.zones[e.kind]
+ if(typeof worldEventAnimate52==='function')worldEventAnimate52(z.people52,r.clock);
  if(z.marshal)z.marshal.rotation.z=.32+.65*Math.sin(r.clock*3.4);
  place(z.sign,e.s-100,-5.22);place(z.asset,e.s,e.kind==='breakdown'?-4.85:typeof hazardClosed48==='function'&&hazardClosed48(e.kind)?0:-3.72)
  z.cones.forEach((g,i)=>{

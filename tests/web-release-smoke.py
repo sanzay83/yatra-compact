@@ -17,7 +17,7 @@ with sync_playwright() as p:
  page.wait_for_function("typeof state!=='undefined'&&typeof draw==='function'",polling=100,timeout=120000)
  page.wait_for_function("!!navigator.serviceWorker.controller",polling=100,timeout=120000)
  ev=page.evaluate
- assert ev("()=>!!$('webFullMenu') && $('menu').querySelector('small').textContent.includes('4.3.1')")
+ assert ev("()=>!!$('webFullMenu') && $('menu').querySelector('small').textContent.includes('4.4.0')")
  # Service worker delivers both full and ranged responses exactly as in Android.
  clip='neural40/hf_alpha/hello.mp3'
  data=ev("async p=>{let r=await fetch(p);let b=new Uint8Array(await r.arrayBuffer());return {status:r.status,bytes:Array.from(b)}}",clip)
@@ -29,7 +29,7 @@ with sync_playwright() as p:
  assert x['status']==206 and x['range']==f'bytes 25-55/{len(expected)}' and bytes(x['bytes'])==expected[25:56]
  for src in ['neural40/bf_emma/left.mp3','voices36/hi/hello.mp3','voices36/en/hello.mp3','nepali/0/hello.mp3','audio46/street.wav']:
   assert ev("async p=>{let r=await fetch(p);return r.ok&&(await r.arrayBuffer()).byteLength>1000}",src),src
- print('HTTP 4.3 browser startup + six audio sources + byte-exact range passed',flush=True)
+ print('HTTP 4.4 browser startup + six audio sources + byte-exact range passed',flush=True)
  # Actual paid shift accelerator on touch, not merely synthetic vehicle speed.
  def click(loc):loc.evaluate('(el)=>el.click()')
  def btn(name):return page.get_by_role('button',name=name,exact=True)

@@ -124,7 +124,7 @@ function red9(id,e){return signals9.includes(id)&&phase21(id,e)===2}
 function rush9(){if(typeof rushHours39==='function')return rushHours39();const t=(tr?.clock||0)%360;return state.time===1||state.time===3&&(t>58&&t<107||t>269&&t<307)}
 function school28(){if(typeof schoolHours39==='function')return schoolHours39();const t=(tr?.clock||0)%360;return state.time===1||state.time===3&&(t>34&&t<79||t>285&&t<326)}
 function schoolZone28(x,z){return [109,198,312].some(j=>{const l=lots[first27+j];return dist8(l.x,l.z,x,z)<(balanced31?90:short30?67:210)})}
-function count9(){return min(58,[0,21,39,53][state.density]+(state.density&&isWorld()&&abs(tr.x)<210&&abs(tr.s+250)<168?3:0)+Math.round(pressure31(tr)*7*(typeof trafficFactor39==='function'?trafficFactor39():1))-(state.eco&&state.density>1?6:0))}
+function count9(){return min(58,[0,21,39,53][(typeof modeDensity52==="function"?modeDensity52(state,tr,typeof lesson!=="undefined"&&lesson):state.density)]+((typeof modeDensity52==="function"?modeDensity52(state,tr,typeof lesson!=="undefined"&&lesson):state.density)&&isWorld()&&abs(tr.x)<210&&abs(tr.s+250)<168?3:0)+Math.round(pressure31(tr)*7*(typeof trafficFactor39==='function'?trafficFactor39():1))-(state.eco&&(typeof modeDensity52==="function"?modeDensity52(state,tr,typeof lesson!=="undefined"&&lesson):state.density)>1?6:0))}
 function resetTraffic9(){
  crossingHolds33.clear();propStep39(tr,0,-1)
  shuttles.forEach((a,i)=>{
@@ -132,7 +132,7 @@ function resetTraffic9(){
  if(dist8(a.x||0,a.z||0,tr.x,-tr.s)<65||a.e.i===tr.closed){
  a.e=roads[(i+3)%roads.length];a.u=.36
  }
- if(state.density===3&&rush9()&&i>=21&&i<26){
+ if((typeof modeDensity52==="function"?modeDensity52(state,tr,typeof lesson!=="undefined"&&lesson):state.density)===3&&rush9()&&i>=21&&i<26){
  let e=roads[31],u=(e.l-26-(i-21)*15)/e.l
  if(tr.closed!==31&&dist8(e.x+u*e.l*e.dx,e.z+u*e.l*e.dz,tr.x,-tr.s)>55){a.e=e;a.u=u;a.sign=1}
  }

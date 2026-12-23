@@ -127,21 +127,23 @@ function couplingUI49(){
 function startTrailer49(){
  if(mode!=='menu'||state.trip)return busy32();
  couplingUI49();closePanel();showroom9(false);for(const id of ['menu','opts','pager','shade','hud','extras','dash32'])show(id,false)
- mode='trailer49';mute();show('trailerPractice49',true);resetTrailer49()
+ mode='trailer49';mute();show('trailerPractice49',true);$('tr49exit').textContent='‹ Garage';$('tr49reset').textContent='Reset';$('tr49exit').parentNode.querySelector('b').textContent='Trailer coupling practice';resetTrailer49()
 }
 function resetTrailer49(){
+ if(trailerYard49?.rig52&&typeof resetRig52==='function')return resetRig52();
  if(trailerYard49){trailerYard49.scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})}
  trailerYard49=couplingNew49();trailerYard49.last=performance.now();couplingScene49(trailerYard49)
 }
 function exitTrailer49(){
  if(mode!=='trailer49')return;
+ if(trailerYard49?.rig52&&typeof exitRig52==='function'&&exitRig52())return;
  if(trailerYard49){trailerYard49.scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});trailerYard49=null}
  show('trailerPractice49',false);mode='menu';menu();now=performance.now()
 }
 function drawTrailer49(t){
  const s=trailerYard49;if(!s)return;
  const dt=limit49((t-s.last)/1000,0,.067);s.last=t;if(document.hidden){s.held={};s.tractor.v=0;return}
- const th=(s.held.forward||0)-(s.held.back||0),steer=(s.held.left||0)-(s.held.right||0);couplingTick49(s,dt,th,steer);
+ const th=(s.held.forward||0)-(s.held.back||0),steer=(s.held.left||0)-(s.held.right||0);couplingTick49(s,dt,th,steer);if(s.rig52&&typeof rigProgress52==='function')rigProgress52(s);
  const a=s.tractor,b=s.trailer,cam=s.camera;
  s.tractorModel.position.set(a.x,0,a.z);s.tractorModel.rotation.y=a.yaw;
  s.trailerModel.position.set(b.x,0,b.z);s.trailerModel.rotation.y=b.yaw;

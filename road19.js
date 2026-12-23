@@ -66,7 +66,7 @@ function cabinShake19(t){
 }
 function queue19(){
  // A new busy shift starts with short queues on the two Kathmandu approaches.
- if(state.density!==3)return
+ if((typeof modeDensity52==="function"?modeDensity52(state,tr,typeof lesson!=="undefined"&&lesson):state.density)!==3)return
  for(let j=0;j<8;j++){
   const e=roads[j<4?21:31],u=(j<4?28:34)+(j%4)*17.2
   const a=shuttles[11+j]

@@ -41,7 +41,7 @@ function tyre33(r,q,v,drive,braking,coast,dt){
 function serviceBrake43(r,v,pedal){
  const pressure=clamp(pedal,0,1)
  if(!pressure)return 0
- const available=brakeFactor42(state,modelID(),r)*tyreFactor42(state,modelID(),r)*force17(r)*stopping()*brakeLoad31(r)
+ const available=(typeof brakeMultiplier52==='function'?brakeMultiplier52(state,r,lesson):1)*brakeFactor42(state,modelID(),r)*tyreFactor42(state,modelID(),r)*force17(r)*stopping()*brakeLoad31(r)
  if(lesson||available<=0)return available*pressure
  const heavy=heavy17(),wetRoad=clamp(typeof roadGripWater45==="function"?roadGripWater45(r.s,r):wet(),0,1)
  const intact=clamp((r.air??100)/58,.40,1)

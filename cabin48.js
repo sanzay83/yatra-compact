@@ -143,6 +143,7 @@ function sensorDistances48(r,q,items){
 let latestPark48=0,lastBeep48=0
 function cabinVisual48(m,r,t){
  if(typeof fittingFrame50==='function')fittingFrame50();
+ if(typeof cabinControlsFrame52==='function')cabinControlsFrame52(t);
  if(!r||mode==='menu')return
  const glass=$('fog48')??$('hud').appendChild(Object.assign(document.createElement('div'),{id:'fog48',hidden:true}))
  const view=mode==='drive'&&cam===1&&!walking&&!photo&&!lesson

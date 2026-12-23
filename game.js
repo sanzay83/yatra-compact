@@ -10,7 +10,7 @@ const L=(a,b)=>state.ne?b:a,car=()=>variantSpecs[modelID()],target=()=>lesson?le
 function save(){if(lesson)return;if(typeof sandboxFunds48==="function")sandboxFunds48();try{if(typeof capturePanels50==="function")capturePanels50(state.trip);persistSchedule39();write10()}catch(e){notice(L('Storage unavailable','भण्डारण उपलब्ध छैन'))}}
 function refresh(){
  document.documentElement.lang=state.ne?'ne':'en';$('speedUnit').textContent=L('km/h','किमि/घ')
- $('menu').querySelector('small').textContent=L('NEPAL   /   4.3.1   •   NEPAL TRANSIT','नेपाल   /   ४.३.१   •   हिमालय')
+ $('menu').querySelector('small').textContent=L('NEPAL   /   4.4.0   •   NEPAL TRANSIT','नेपाल   /   ४.४.०   •   हिमालय')
  $('photoTools').title=L('Drag to orbit • Tap the eye to hide controls','घुमाउन तान्नुहोस् • नियन्त्रण लुकाउन आँखा थिच्नुहोस्')
  setWorld();$('dispatch').textContent=L('Routes','मार्ग');const k=state.k,q=car()
  $('job').innerHTML='<small>'+(independent()?L('OWNER CONTRACT','स्वतन्त्र चालक'):L('EMPLOYER SHIFT','चालकको काम'))+' &nbsp; / &nbsp; '+(k+1)+' </small><h2>'+L(['River microbus','Deluxe coach','Cargo truck'][k],['माइक्रोबस','डिलक्स बस','मालवाहक ट्रक'][k])+'</h2><p>'+L(['12 passengers','34 passengers','4 t of rice'][k],['१२ यात्रु','३४ यात्रु','४ टन चामल'][k])+' &nbsp;•&nbsp; '+endpoint()+' m &nbsp;•&nbsp; NPR '+amt(offer())+'</p><p>'+(independent()?L('Before costs • Tap Career for details','खर्च कट्नु अघि • करियर हेर्नुहोस्'):L('Employer covers fuel','इन्धन खर्च रोजगारदाताले तिर्छ'))+'</p>'
@@ -135,6 +135,7 @@ function tick(dt){
  let crawler=!isWorld()&&roadKind===4&&(!state.gears||r.gear===1)?1+1.55*max(0,1-spd/6):1
  let accel=th?engineFactor42(state,modelID(),r)*tyreFactor42(state,modelID(),r)*(cruise?1:padGas?padLevel9[0]:pedals9.gas)*q.acc*(r.lock11&&spd<6&&r.loose11?1.29:1)*torque()*crawler*grip(r.s)*(1+.18*mod(0))*(r.temp>105?.8:1)*(mass13[modelID()][0]/r.mass13)**.43*r.grip13*r.bite13*(1-.004*r.gearWear13)*(1-.004*r.damage)*max(0,1-spd/(r.rev?reverse17():q.top)):0
  let grade=isWorld()?grade8():roadGrade(r.s)
+ if(typeof driveMultiplier52==="function")accel*=driveMultiplier52(state,r,lesson);
  if(typeof driveTick48==="function")accel=driveTick48(r,q,grade,spd,th,accel,dt)
  hillClutch34(r,grade,spd,th,accel,dt)
  const resist19=descent19(r,grade,th,spd,dt)
@@ -143,7 +144,8 @@ function tick(dt){
  const tireForce=tyre33(r,q,spd,pull26(r,r.engine?accel:0,spd,th&&r.engine),brake,coast,dt)
  let u=clamp(spd+dt*(tireForce-resist19-grade*(7+1.5*load26(r))*(r.rev?-1:1)),0,r.rev?reverse17():q.top)
  u=movement(u,dt,th);if(state.hill&&r.hold>0&&grade>.025&&spd<.15&&accel<grade*7)u=0;if(!isWorld()&&!precision&&abs(r.s-target())<7&&keys.brake&&u<.85)u=0
- r.acc13=clamp((u-spd)/dt,-11,6);suspension33(r,dt)
+ if(typeof hillMotion52==="function")u=hillMotion52(r,dt,u,grade,accel,brake,spd,th);
+ r.acc13=clamp((u-(r.rev?spd:r.v))/dt,-11,6);suspension33(r,dt)
  r.v=u*(r.rev?-1:1)
  r.wheelDist+=r.v*dt;maintTick42(state,modelID(),r,abs(r.v)*dt,dt,th,!!(keys.brake||padBrake))
  if(!lesson){r.distance34=(r.distance34||0)+abs(r.v)*dt;r.peak34=max(r.peak34||0,abs(r.v))}
@@ -156,7 +158,7 @@ function tick(dt){
  r.yaw=heading+clamp(drift+clamp(rate,-.93,.93)*dt,-1.15,1.15)
  r.s+=r.v*cos(r.yaw)*dt;r.x-=r.v*sin(r.yaw)*dt
  }else{
- drift+=dt*(r.steer*r.grip13*r.vector33*min(1.12,u*.21)*(r.rev?-1:1)-drift*(3.5+u*.14))
+ drift+=dt*(r.steer*r.grip13*r.vector33*min(1.12,abs(u)*.21)*(r.v<0?-1:1)-drift*(3.5+u*.14))
  r.yaw=heading+drift
  let oldS=r.s;r.s+=r.v*cos(r.yaw)*dt;r.x+=X(r.s)-X(oldS)-r.v*sin(drift)*dt;r.yaw=ang(r.s)+drift
  }
@@ -173,13 +175,16 @@ function tick(dt){
  if(lesson)break;a.rain=wet();aiStep(a,r,dt);overtaking(a,r,dt)
  routeVehicleImpact39(r,q,a)
  }
- passengerTick39(r,dt);if(typeof careerTick48==="function")careerTick48(state,r,dt);if(gain&&r.engine)motor(u,th);else mute();if(typeof audioFrame46==='function')audioFrame46(u,th)
+ passengerTick39(r,dt);if(typeof careerTick48==="function")careerTick48(state,r,dt);if(gain&&r.engine)motor(abs(u),th);else mute();if(typeof audioFrame46==='function')audioFrame46(abs(u),th)
  if((lastSave+=dt)>4){save();lastSave=0;if(!lesson&&tr===state.trip&&tr.clock>=(tr.nextRoad19||0)&&!tr.failed&&!tr.over10&&tr.v>=0&&tr.damage<85){tr.nextRoad19=tr.clock+28;snapshot19()}}
 }
 let now=0,acc=0,lastHUD=0
 function draw(t){
  restorePedestrians40();
  if(mode==='trailer49'&&typeof drawTrailer49==='function'){drawTrailer49(t);requestAnimationFrame(draw);return}
+ if(mode==='room52'&&typeof drawRoom52==='function'){drawRoom52(t);requestAnimationFrame(draw);return}
+ if(mode==='forklift52'&&typeof drawForklift52==='function'){drawForklift52(t);requestAnimationFrame(draw);return}
+ if(mode==='tow52'&&typeof drawTow52==='function'){drawTow52(t);requestAnimationFrame(draw);return}
  if(mode==='yard'){drawYard32(t);requestAnimationFrame(draw);return}
  if(!pacing(t))return
  if(document.hidden||mode==='pause'&&!$('atlas').hidden){now=t;requestAnimationFrame(draw);return}

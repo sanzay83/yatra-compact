@@ -73,6 +73,7 @@ function roadSkin30(c,e){
     return !inBay30(c,x,z,1.1)&&vergeFree29(x,z,.34)
    })
    if(!clean)continue
+   if(typeof sidewalkSpan52==='function')sidewalkSpan52(c,e,k,a,b);
    const left=k*f,right=k*(f+1.72),lo=at(a,left,.012),hi=at(b,left,.012)
    const A=at(a,left,.218),B=at(b,left,.218),C=at(a,right,.191),D=at(b,right,.191)
    quad28(0xafa28f,A,C,B,D,9)

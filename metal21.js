@@ -22,7 +22,7 @@ function lampsFinish21(g,s){
  geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
  geo.computeVertexNormals();soften18(geo)
  const lamp=new T.Mesh(geo,lamps21)
- lamp.receiveShadow=true;g.add(lamp)
+ lamp.receiveShadow=true;lamp.userData.lightLens52=true;g.add(lamp)
 }
 // Short wheelbase four-door city sedan with a pressed bonnet, variable roof section,
 // recessed side glazing, an articulated rear passenger door and a taxi roof lamp.

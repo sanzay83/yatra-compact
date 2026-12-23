@@ -115,6 +115,7 @@ function outfitting33(r,s,traffic){
  if(tip)for(const y of [.799,1.609])box(rim,0,y,f-.064,1.244,.033,.05)
  if(bus)for(let j=0;j<4;j++)box(0xc8ccbe,0,.736+.079*j,d+.097,min(1.49,w*1.31),.016,.017)
  mesh16(r.parts,'chrome12')
+ if(typeof detailsVehicle52==='function')detailsVehicle52(r,s,traffic)
 }
 // Passenger side panels and the driver's instrument hood are integrated into the
 // dashboard atlas. The moving gauges and all three video feeds stay independent.

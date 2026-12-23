@@ -1,5 +1,5 @@
 // Fictional freight supply chains; all weights conserved within each contract.
-// Loading interaction is a pallet workflow, not an independently drivable forklift.
+// Stationary warehouse transfer: optional 3D forklift and accessible menu controls.
 const supply50=[
  {name:['Medical cold chain','औषधि शीत श्रृंखला'],kind:'cold',type:2,a:7,b:121,mid:27,load:.45,pay:1.30},
  {name:['Farm to market','कृषि बजार'],kind:'cold',type:2,a:155,b:27,mid:121,load:.72,pay:1.22},
@@ -32,7 +32,7 @@ function warehouseMenu50(){
  const c=r.contract,t=supplyTask50(c),n=c.index===0?'Load pallets':c.index===c.order.length-1?'Unload pallets':'Cross-dock transfer';
  const kg=Math.round(mass13[modelID()][1]*c.payload48);
  grid(L(...t.name),line(L('Warehouse operation','गोदाम काम'),n)+line(L('Cargo weight','माल भार'),kg+' kg')+line(L('Pallet groups handled','प्यालेट समूह'),f.moved+'/4')+'<p>'+L('Use the stationary warehouse handling control. Midpoint transfer exchanges equal weight; the contracted mass does not disappear.','गोदाममा रोकिएर समान भारको सामान साट्नुहोस्।')+'</p>',
- [...(f.moved<4?[[L('Forklift transfer next pallet group','अर्को प्यालेट सार्नुहोस्'),'warehouseMoveUI50()']]:[]),
+ [...(f.moved<4?[...(typeof forkStation52==='function'&&forkStation52(r)?[[L('Drive 3D forklift','फोर्कलिफ्ट चलाउनुहोस्'),'startForklift52()']]:[]),[L('Accessible pallet transfer (menu)','अर्को प्यालेट सार्नुहोस्'),'warehouseMoveUI50()']]:[]),
  [L('Resume and confirm service','यात्रामा फर्केर सेवा पक्का गर्नुहोस्'),'resume()'],[L('Back','फर्कनुहोस्'),'main35()']]);
 }
 function warehouseMoveUI50(){

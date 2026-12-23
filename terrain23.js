@@ -88,11 +88,11 @@ function lots23(){
  }
 }
 function populate23(force=false){
- if(!state.density)return
+ if(!(typeof modeDensity52==="function"?modeDensity52(state,tr,typeof lesson!=="undefined"&&lesson):state.density))return
  let r=tr,now=r.clock||0
  if(!force&&now<(r.crowd23||0))return
  r.crowd23=now+(state.eco?2.6:1.28)
- const need=[0,6,12,18][state.density]+(r.x>1160&&school28()&&schoolZone28(r.x,-r.s)&&!saver31?4:0)+Math.round(pressure31(r)*(state.eco?2:7)),gap=a=>dist8(a.x,a.z,r.x,-r.s)
+ const need=[0,6,12,18][(typeof modeDensity52==="function"?modeDensity52(state,tr,typeof lesson!=="undefined"&&lesson):state.density)]+(r.x>1160&&school28()&&schoolZone28(r.x,-r.s)&&!saver31?4:0)+Math.round(pressure31(r)*(state.eco?2:7)),gap=a=>dist8(a.x,a.z,r.x,-r.s)
  let local=shuttles.filter(a=>a.active&&gap(a)<215).length
  if(local>=need)return
  const near=locate(r.x,-r.s),candidates=[]

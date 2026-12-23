@@ -90,6 +90,7 @@ function conductorTap50(i){if(conductorReady50()&&conductorCheck50(tr,i))save();
 const serviceRoomCells50=[['Entrance','Waiting area','Dispatch'],['Canteen','Lobby','Workshop'],['Rest area','Corridor','Fuel desk']];
 let serviceRoom50=null;
 function serviceRoomStart50(){
+ if(typeof startRoom52==='function')return startRoom52();
  if(mode!=='pause'||!facilityIdle49()||!facilityLocation49())return notice('Park and apply the handbrake at a service stop.');
  serviceRoom50={r:tr,x:0,y:0};serviceRoomMenu50();
 }

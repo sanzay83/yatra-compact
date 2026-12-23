@@ -1,10 +1,10 @@
-# Yatra — Nepal Driving Simulator 4.3.1
+# Yatra — Nepal Driving Simulator 4.4.0
 Play the Nepal-based driving simulator in your browser:
 https://sanzay83.github.io/yatra-compact/
 
 Android APK download: https://sanzay83.github.io/yatra-compact/download.html (checksum-verified, assembled from four repository parts).
 
-The current browser edition brings the tested Yatra 4.3.1 game to GitHub Pages, including 24 vehicles, career mode, rental/purchase, mapped routes, driving physics, cabin controls, parking training, sandbox, replay, local voice imports and offline convoy exchange.
+The current browser edition brings the tested Yatra 4.4.0 game to GitHub Pages, including 24 vehicles, career mode, rental/purchase, mapped routes, driving physics, cabin controls, parking training, sandbox, replay, local voice imports and offline convoy exchange.
 
 ## Controls
 Phone: rotate landscape, tap Fullscreen in the garage or driving toolbar. Desktop: WASD/arrows, C camera, R reverse at a stop, Space pause, Enter board, F fullscreen. Progress is local to the browser/origin; export/import a driver save through Settings to transfer Android progress. Browser hardware and WebGL support vary.
@@ -24,8 +24,11 @@ GitHub Pages publishes the gh-pages branch, repository root.
 ## Transport Empire, stage 1
 See FEATURE-LEDGER.md for the exact 50-feature status. The web edition is installable, and the app shell works offline. Existing downloaded voice packs are cached. Direct local-network convoy is experimental. The 4.3 Android package is separate from the previous 4.x; export/import your driver save.
 
-## 4.3.1 visual realism
+## 4.3.1 visual realism (retained)
 Photographic CC0 surface atlases, photo sky/reflections, filmic tonemapping, rounded pedestrians and more detailed fuel pumps. Settings > Display > Visual realism offers Battery, Balanced and Cinematic (Ultra). Not a literal photo-reconstruction of Nepal. See realism51/CREDITS.txt.
 
 ## Browser live FM
 While driving, tap Radio → Live FM and select a station. The browser plays the existing approved HTTPS internet-radio streams directly using its local audio element; no native bridge is needed. Requires connectivity to the station. Stations with playback errors remain available to retry. Android FM behaviour is unchanged.
+
+## 4.4.0 Immersive Transport Empire
+Actual interactive 3D service rooms, warehouse forklift, terminal rig coupling, visual recovery loading, per-mode driving settings, manual rollback, animated pedals, physical paint, sidewalk pacing and event detail. Continuous main-road detachment/towing and new geographic topology remain incomplete. Browser FM is retained.
