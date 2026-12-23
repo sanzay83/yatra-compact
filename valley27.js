@@ -13,12 +13,12 @@ function valleyMenu27(){
  rows.unshift([L('Explore Open World Nepal','खुला नेपाल यात्रा'),'openWorldMenu46()'])
  rows.splice(1,0,[L('Map length','नक्साको दूरी')+' · '+scaleName31(),'scaleMenu30()'])
  if(typeof corridorMenu44==='function')rows.splice(2,0,[L('Named road corridors','मुख्य सडक मार्ग'),'corridorMenu44()'])
- grid(L('Kathmandu Valley','काठमाडौं उपत्यका'),(scaleName31()+' · ')+L('619 destinations · © OpenStreetMap contributors<br>Choose a drive. Starting here moves your free drive and keeps check-ins.','६१९ गन्तव्य · © OpenStreetMap contributors<br>स्थान बदल्दा पुरानो दर्ता सुरक्षित रहन्छ।'),rows)
+ grid(L('Kathmandu Valley','काठमाडौं उपत्यका'),(scaleName31()+' · ')+L('620 destinations · © OpenStreetMap contributors<br>Choose a drive. Starting here moves your free drive and keeps check-ins.','६२० गन्तव्य · © OpenStreetMap contributors<br>स्थान बदल्दा पुरानो दर्ता सुरक्षित रहन्छ।'),rows)
 }
 function pick27(origin=-1,area=''){
  if(state.trip)return worldEligible46(state.trip)?pickWorld46(false,area):busy32()
  const choices=lots.slice(first27).map((l,i)=>[l,i]).filter(([l,i])=>i!==origin&&(!area||l.area===area)).sort(([a],[b])=>a.en.localeCompare(b.en))
- const sel='<select style="max-width:45%;padding:7px" id="area27">'+['','K','L','B'].map(k=>'<option value="'+k+'" '+(area===k?'selected':'')+'>'+(k?L(...districts27[k]):L('All districts','सबै जिल्ला'))+'</option>').join('')+'</select>'
+ const sel='<select style="max-width:45%;padding:7px" id="area27">'+['','K','L','B','V'].map(k=>'<option value="'+k+'" '+(area===k?'selected':'')+'>'+(k?L(...districts27[k]):L('All districts','सबै जिल्ला'))+'</option>').join('')+'</select>'
  grid(origin<0?L('Start from','सुरु'):stopName(origin+first27)+' →',sel+' <input id="look27" style="max-width:50%;padding:7px" placeholder="Search / खोज" autocomplete="off">'+pickerBar43('stop43'),[[L('Back','फर्कनुहोस्'),origin<0?'valleyMenu27()':'pick27()']])
  $('area27').onchange=e=>pick27(origin,e.target.value)
  bindPicker43('stop43',$('look27'),choices,([l],q)=>match27(l,q),([,i])=>stopName(first27+i),([,i])=>origin<0?pick27(i):plan27(origin,i))

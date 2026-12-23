@@ -37,6 +37,7 @@ function audioFrame46(u,th){
  const urban=isWorld(),hour=typeof scheduleHour39==='function'?scheduleHour39(tr):12
  const mix=audioMix46({id:modelID(),kind:state.k,speed:u,throttle:th,windowOpen:windowDown,cabin:cam===1,walking,engine:tr.engine,urban,weather:wet(),night:hour<6||hour>=20,speech:talking20(),engineLevel:state.engineLevel46??70,streetLevel:state.streetLevel46??45})
  if(typeof recordedRate53==='function'&&mix.clip&&tr.engine)mix.rate=recordedRate53(rpm10(),th,loops46.engine?.file===mix.clip?loops46.engine.clip.playbackRate:null,mix.rate);if(typeof passingTraffic53==='function')passingTraffic53();
+ if(typeof soundTransmission56==='function')soundTransmission56(mix,tr,modelID(),state.k);
  if(gain)gain.gain.value*=Math.max(0,Math.min(1,(state.engineLevel46??70)/70));if(setAudioLoop46('engine',mix.clip,mix.engine,mix.rate)&&gain)gain.gain.value*=mix.synth
  setAudioLoop46('street','street',mix.ambient)
 }

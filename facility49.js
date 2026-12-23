@@ -180,6 +180,7 @@ function facilityMenu49(){
   rows.push([L('Body & lamps · existing collision repair','बडी र बत्ती मर्मत'),'cabinRepair48()']);
  }
  if(loc){
+  if(!walking&&typeof facilityRows56==='function')rows.push(...facilityRows56(loc));
   if(typeof serviceRoomStart50==='function')rows.push([L('Walk through service stop','सेवा केन्द्र भित्र हिँड्नुहोस्'),'serviceRoomStart50()']);
   rows.push([L('Driver rest & food','चालक विश्राम र खाना'),'driverLifeMenu46()']);
   if(loc.kind==='terminal')rows.push([L('Dispatch & company desk','डिस्प्याच र कम्पनी'),'facilityOffice49()']);

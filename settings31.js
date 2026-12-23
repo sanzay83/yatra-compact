@@ -11,7 +11,7 @@ function centre31(){
  [L('Paint & trim','रङ र सजावट'),'livery31()'],
  [L('Save transfer','सेभ सार्नुहोस्'),'transfer31()'],
  [L('Back','फर्कनुहोस्'),'hub10()']]
- grid(L('Drive settings','यात्रा सेटिङ'),'<span class="intro31">YATRA &nbsp; / &nbsp; 3.3</span>'+L('Kathmandu Valley · 619 stops','काठमाडौं उपत्यका · ६१९ बिसौनी'),entries)
+ grid(L('Drive settings','यात्रा सेटिङ'),'<span class="intro31">YATRA &nbsp; / &nbsp; 3.3</span>'+L('Kathmandu Valley · 620 stops','काठमाडौं उपत्यका · ६२० बिसौनी'),entries)
  $('panel').classList.add('tools31')
 }
 function back31(){if(mode==='menu')centre31();else console22()}

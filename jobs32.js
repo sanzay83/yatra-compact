@@ -1,7 +1,7 @@
 // Board, clock, claims and owner jobs. No clock or external service is required for ordinary runs.
 function depot32(){
  const active=!!state.trip
- grid(L('Depot & jobs','डिपो र काम'),modelName(modelID())+'   ·   '+money(state.cash)+'<br>'+L('Kathmandu Valley • 619 stops','काठमाडौं उपत्यका • ६१९ बिसौनी'),[
+ grid(L('Depot & jobs','डिपो र काम'),modelName(modelID())+'   ·   '+money(state.cash)+'<br>'+L('Kathmandu Valley • 620 stops','काठमाडौं उपत्यका • ६२० बिसौनी'),[
  ...(active?[[L('Resume shift','यात्रा जारी राख्नुहोस्'),'start()']]:[
  [L('Walk through dealership','शोरुम घुम्नुहोस्'),'startYard32(0)'],
  [L('Warehouse · reverse challenge','गोदाम · पार्किङ अभ्यास'),'startYard32(1)'],

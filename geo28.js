@@ -3,7 +3,7 @@
 const first27=lots.length,base27=junctions.length,oldRoads27=roads.length
 const east28=balanced31?5600:short30?4000:14000,stamp28=p=>Math.floor(p/200),key28=(i,j)=>i*2048+j,tiles28=new Map()
 const lotAt28=new Map(lots.map((l,i)=>[l.id,i])),near28=new Map()
-const districts27={K:['Kathmandu','काठमाडौं'],L:['Lalitpur','ललितपुर'],B:['Bhaktapur','भक्तपुर']}
+const districts27={K:['Kathmandu','काठमाडौं'],L:['Lalitpur','ललितपुर'],B:['Bhaktapur','भक्तपुर'],V:['Kavrepalanchok','काभ्रेपलाञ्चोक']}
 const heritage27=[3,36,85,100,120,155,158],site28=[...heritage27,7,15,172,200,201,202,171,137]
 function bucket28(x,z){
  const i=stamp28(x),j=stamp28(z),k=key28(i,j)
@@ -66,6 +66,25 @@ for(let [a,b,w,s,r,level] of ways28)link28(a+base27,b+base27,w,s,r,level)
  if(i<12){junctions.push([1000+(x-1000)*i/12,430+(z-430)*i/12]);paths8.push([])}
  link28(a,b,3,0,0);a=b
  }
+}
+// 4.6: NH34 eastern approach beyond previous graph extent (OpenStreetMap-derived).
+// Append after the legacy connector: every existing vertex, road and stop ID stays fixed.
+const nh34East56={"1":{"anchor":6757,"relative":[[75.73,26.14],[134.56,92.1],[193.38,158.07],[252.21,224.03],[318.17,281.51],[384.13,338.98],[450.09,396.46],[502.91,419.51],[555.73,442.56],[639.08,440.06],[722.44,437.55],[805.79,435.05],[857.02,412.12],[908.26,389.2],[1005.16,413.21],[1057.33,395.78],[1109.5,378.35],[1178.62,369.87],[1247.73,361.4],[1316.85,352.92],[1404.76,383.81],[1492.67,414.69],[1580.58,445.58],[1648.83,445.62],[1717.08,445.66],[1787.78,412.08],[1858.49,378.51],[1929.19,344.93],[1980.16,341.99],[2065.73,350.41],[2151.31,358.83],[2236.88,367.25],[2322.45,375.67],[2408.03,384.09],[2493.6,392.51],[2583.64,414.1],[2673.69,435.69],[2763.73,457.28],[2853.77,478.87],[2943.81,500.46],[3033.86,522.05],[3123.9,543.64],[3213.94,565.23],[3303.99,586.82],[3394.03,608.41]],"osmWayIds":[25512380,171609949,232567680,232567682,334574286,334574290,1226369869],"sourceDistance":3658.49,"snap":0.19,"bridgeIndex":34},"3":{"anchor":3367,"relative":[[61.14,31.19],[122.27,62.39],[173.79,118.9],[225.3,175.41],[286.98,191.5],[348.66,207.6],[402.5,254.3],[456.34,301.0],[510.18,347.7],[594.75,337.74],[679.32,327.78],[763.89,317.82],[830.59,333.27],[897.3,348.73],[984.99,314.17],[1070.57,322.59],[1156.14,331.01],[1231.18,349.01],[1306.21,367.0],[1381.25,384.99],[1456.28,402.98]],"osmWayIds":[25512380,171609949,232567680,232567682,334574286,334574290,575206899,1226369869],"sourceDistance":4842.63,"snap":53.12,"bridgeIndex":16},"5":{"anchor":1863,"relative":[[69.75,35.76],[131.57,103.57],[205.58,122.88],[254.04,164.91],[302.49,206.94],[378.61,197.98],[454.72,189.01],[534.76,207.56],[587.38,186.83],[681.64,204.59],[775.9,222.35],[870.15,240.11]],"osmWayIds":[25512380,171609949,232567680,232567682,334574286,334574290,575206899,1226369869],"sourceDistance":4822.7,"snap":137.43,"bridgeIndex":10}};
+const eastRoute56=nh34East56[mapScale31],eastRoadStart56=roads.length,eastNodeStart56=junctions.length;
+{
+ const origin=eastRoute56.anchor+base27,[x,z]=junctions[origin];
+ let a=origin;
+ for(const [step,[u,v]] of eastRoute56.relative.entries()){
+  const b=junctions.length;junctions.push([x+u,z+v]);paths8.push([]);
+  link28(a,b,4,24,step===eastRoute56.bridgeIndex?1:0);a=b;
+ }
+ const [u,v]=junctions[a],tail=roads.at(-1);
+ // A deliberate game bay beside the end of the new route, not a surveyed
+ // bus-station entrance. Source topology is retained in the road coordinates.
+ const offset=30,side=1,X=u+tail.dz*offset,Z=v-tail.dx*offset;
+ const l={id:a,en:'Banepa',np:'बनेपा',area:'V',alias:'Araniko Highway Kavre Tindobato',x:X,z:Z,a:side,
+  yaw27:Math.atan2(X-u,Z-v),reach30:offset,num:lots.length-first27};
+ lotAt28.set(a,lots.length);lots.push(l);bucket28(X,Z).st.push(l);
 }
 for(let i=base27;i<junctions.length;i++)bucket28(...junctions[i]).ps.push(i)
 for(let [x,z,u,v,w] of river28)bucket28(east28+(x+u)/2,(z+v)/2).water.push([x+east28,z,u+east28,v,w])

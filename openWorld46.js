@@ -12,7 +12,8 @@ const worldPresets46=[
  {en:'Northern foothills · Tokha to Shivapuri',ne:'टोखादेखि शिवपुरी',via:[6,74,75,79,80],code:0},
  {en:'Eastern valley · Boudha to Sundarijal',ne:'बौद्धदेखि सुन्दरीजल',via:[100,85,86,87,89],code:0},
  {en:'Southern valley · Kirtipur to Dakshinkali',ne:'कीर्तिपुरदेखि दक्षिणकाली',via:[0,108,112,114,115],code:0},
- {en:'Garden route · Kaiser Mahal to Godawari',ne:'केशरमहलदेखि गोदावरी',via:[171,27,120,137],code:0}
+ {en:'Garden route · Kaiser Mahal to Godawari',ne:'केशरमहलदेखि गोदावरी',via:[171,27,120,137],code:0},
+ {en:'NH34 east · Sanga to Banepa',ne:'अरनिको राजमार्ग · साँगादेखि बनेपा',via:[18,167,147,150,619],code:34}
 ]
 function worldEligible46(r){return !!(r&&r.network&&r.free&&!r.contract&&!r.legacy27)}
 function worldStop46(i){return Number.isInteger(i)&&i>=first27&&i<lots.length}
@@ -121,7 +122,7 @@ function pickWorld46(add=false,area=''){
  const r=state.trip
  if(!worldEligible46(r))return busy32()
  const choices=lots.map((l,i)=>[l,i]).filter(([l,i])=>worldStop46(i)&&(!area||l.area===area)).sort(([a],[b])=>a.en.localeCompare(b.en))
- const filter='<select id="worldArea46">'+['','K','L','B'].map(k=>'<option value="'+k+'" '+(area===k?'selected':'')+'>'+(k?L(...districts27[k]):L('All districts','सबै जिल्ला'))+'</option>').join('')+'</select>'
+ const filter='<select id="worldArea46">'+['','K','L','B','V'].map(k=>'<option value="'+k+'" '+(area===k?'selected':'')+'>'+(k?L(...districts27[k]):L('All districts','सबै जिल्ला'))+'</option>').join('')+'</select>'
  grid(add?L('Add next stop','अर्को बिसौनी थप्नुहोस्'):L('Choose new destination','नयाँ गन्तव्य छान्नुहोस्'),filter+
  ' <input id="worldLook46" style="max-width:50%" maxlength="38" placeholder="Search / खोज" autocomplete="off">'+pickerBar43('world46'),[[L('Back','फर्कनुहोस्'),'openWorldMenu46()']])
  $('worldArea46').onchange=e=>pickWorld46(add,e.target.value)

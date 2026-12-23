@@ -76,3 +76,7 @@ https://openjicareport.jica.go.jp/pdf/12382388_02.pdf
 https://openjicareport.jica.go.jp/pdf/12382388_03.pdf
 The original signs are in-game wayfinding, not copies of real sign faces.
 This is an offline simulation, not current road conditions or navigation.
+
+4.6 NH34 eastern extension: OSM derived road data from Geofabrik Nepal
+2026-12-23 extract. See NH34-EAST-4.6-SOURCES.md. Source coordinates
+and simplification are original derived data under ODbL 1.0.

@@ -30,11 +30,12 @@ function walkRoom52(p,dt,forward,strafe,rotate){
  p.yaw=(p.yaw+lim(rotate)*dt*1.8+Math.PI*2)%(Math.PI*2);
  const f=lim(forward),s=lim(strafe),speed=1.9*dt/Math.max(1,Math.hypot(f,s));
  const dx=(-Math.sin(p.yaw)*f+Math.cos(p.yaw)*s)*speed,dz=(-Math.cos(p.yaw)*f-Math.sin(p.yaw)*s)*speed;
- if(clearRoom52(p.x+dx,p.z))p.x+=dx;
- if(clearRoom52(p.x,p.z+dz))p.z+=dz;
+ const clear=(x,z)=>p.layout56&&typeof clearFacility56==='function'?clearFacility56(p.layout56,x,z):clearRoom52(x,z);
+ if(clear(p.x+dx,p.z))p.x+=dx;
+ if(clear(p.x,p.z+dz))p.z+=dz;
 }
 function nearbyRoomDesk52(p,kind){
- const list=roomDesks52.filter(d=>kind==='terminal'||d.act!=='dispatch');
+ const list=(p.layout56?.desks||roomDesks52).filter(d=>kind==='terminal'||d.act!=='dispatch');
  let target=null,dist=1.55;
  for(const d of list){const n=Math.hypot(d.x-p.x,d.z-p.z);if(n<dist){target=d;dist=n}}
  return target;
@@ -97,20 +98,24 @@ function buildRoom52(s){
 function roomUI52(){
  if(document.getElementById('roomUI52'))return;
  const st=document.createElement('style');st.textContent='#roomUI52[hidden]{display:none}#roomUI52{position:fixed;inset:0;z-index:75;pointer-events:none;color:white;display:flex;flex-direction:column;justify-content:space-between;padding:12px;gap:5px}#roomUI52 button,#roomUI52 header{pointer-events:auto;background:#183d40ed;color:white;border:1px solid #9eb7ac;border-radius:7px;padding:8px;touch-action:none;font-size:clamp(13px,2.6vh,20px)}#roomUI52 header{display:flex;justify-content:space-between;align-items:center;gap:8px}#roomUI52 .room52controls{display:flex;justify-content:space-between;align-items:end;gap:7px}#roomUI52 .room52controls button{min-width:clamp(42px,8vw,90px);min-height:clamp(45px,10vh,76px)}#room52info{padding:8px;border-radius:6px;background:#142c31d9;text-align:center;font-size:clamp(12px,2.4vh,18px)}';document.head.append(st);
- const ui=document.createElement('section');ui.id='roomUI52';ui.hidden=true;ui.innerHTML='<header><button id="room52exit">Exit centre</button><b>Service centre interior</b><button id="room52use" disabled>Use desk</button></header><div id="room52info" role="status">Walk to a service counter.</div><div class="room52controls"><span><button data-room52="left" aria-label="Turn left">↶</button><button data-room52="right" aria-label="Turn right">↷</button></span><span><button data-room52="forward" aria-label="Walk forward">↑</button><button data-room52="back" aria-label="Walk backward">↓</button></span></div>';document.body.append(ui);
+ const ui=document.createElement('section');ui.id='roomUI52';ui.hidden=true;ui.innerHTML='<header><button id="room52exit">Exit centre</button><b>Service centre interior</b><button id="room52use" disabled>Use desk</button></header><div id="room52info" role="status">Walk to a service counter.</div><div class="room52controls"><span><button data-room52="left" aria-label="Turn left">↶</button><button data-room52="right" aria-label="Turn right">↷</button></span><span><button data-room52="strafeL" aria-label="Step left">←</button><button data-room52="forward" aria-label="Walk forward">↑</button><button data-room52="back" aria-label="Walk backward">↓</button><button data-room52="strafeR" aria-label="Step right">→</button></span></div>';document.body.append(ui);
  $('room52exit').onclick=()=>exitRoom52();$('room52use').onclick=useRoom52;
  for(const b of ui.querySelectorAll('[data-room52]')){
   b.onpointerdown=e=>{if(!room52)return;e.preventDefault();b.setPointerCapture(e.pointerId);room52.held[b.dataset.room52]=1};
   b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{if(room52)room52.held[b.dataset.room52]=0}
  }
 }
-function startRoom52(){
+function startRoom52(kind=null){
  if(mode!=='pause'||walking||!facilityIdle49())return notice('Park and set the handbrake before entering.');
  const loc=facilityLocation49();if(!loc)return notice('Park inside a service-stop bay before entering.');
+ const layout=kind&&typeof facilityLayouts56!=='undefined'?facilityLayouts56[kind]:null;
+ if(kind&&(!layout||!facilityEligible56(kind,loc,typeof stationReady45==='function'&&stationReady45())))return notice('This facility is not available at your current parking bay.');
  roomUI52();closePanel();
  const hidden={};for(const id of ['hud','dash32','tuner13','cabTools','atlas','foot22']){const el=$(id);if(el){hidden[id]=el.hidden;show(id,false)}}
  room52={trip:tr,kind:loc.kind,label:loc.label,x:0,z:5.8,yaw:0,held:{},hidden,last:performance.now()};
- mode='room52';mute();buildRoom52(room52);show('roomUI52',true)
+ if(layout){room52.layout56=layout;room52.facility56=kind;}
+ mode='room52';mute();if(layout)buildFacility56(room52);else buildRoom52(room52);
+ const head=$('roomUI52')?.querySelector?.('header b');if(head)head.textContent=layout?.title||'Service centre interior';show('roomUI52',true)
 }
 function exitRoom52(action='centre'){
  if(mode!=='room52'||!room52)return;
@@ -121,6 +126,8 @@ function exitRoom52(action='centre'){
  for(const [id,hidden] of Object.entries(s.hidden))show(id,!hidden);
  mode='pause';now=performance.now();
  if(s.trip!==tr||!facilityIdle49()||!facilityLocation49())return main35();
+ if(action==='fuel'&&typeof stationReady45==='function'&&stationReady45())return stationOpen45();
+ if(action==='body'&&typeof cabinRepair48==='function')return cabinRepair48();
  if(action==='life')return driverLifeMenu46();if(action==='dispatch'&&s.kind==='terminal')return facilityOffice49();
  // Workshop/exit retain the existing eligibility, pricing and repair menus.
  facilityMenu49()

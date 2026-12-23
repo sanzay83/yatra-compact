@@ -17,13 +17,14 @@ function tyreFactor50(r,speed,water,dt){
  const pressure=tune48(modelID()).pressure
  const effort=p50clip(p50num(r.gripUse33),0,1.8)
  const ambient=state.weather===4?17:state.weather===3?21:28
- r.tyreHeat50=Array.from({length:4},(_,i)=>tyreThermal50(r.tyreHeat50?.[i],ambient,speed,effort,water,dt))
+ const forces=typeof cornerLoads56==='function'?cornerLoads56(r.front13,r.side33):[1,1,1,1];
+ r.tyreHeat50=Array.from({length:4},(_,i)=>tyreThermal50(r.tyreHeat50?.[i],ambient,speed,typeof tyreEffort56==='function'?tyreEffort56(effort,forces[i],pressure[i]):effort,water,dt))
  const wear=1-p50clip(p50num(r.tyre,100)/100,0,1)
  const mean=pressure.reduce((a,b)=>a+b,0)/4
  r.hydro50=hydro50(speed,water,wear,mean)
  const thermal=r.tyreHeat50.reduce((a,b)=>a+b,0)/4
  // Existing chassis water and grip model already accounts for moisture; only apply a modest additional high-speed float and hot tyre penalty.
- return p50clip(1-.19*r.hydro50-.0017*Math.max(0,thermal-82),.73,1)
+ return p50clip((1-.19*r.hydro50-.0017*Math.max(0,thermal-82))*(typeof asymmetry56==='function'?asymmetry56(r.tyreHeat50):1),.73,1)
 }
 function thermalLoad50(r,t,grade,spd,dt){
  if(!physics50On()||t.ev||!r.engine)return
@@ -53,7 +54,8 @@ function wheelTravel50(r,patches,sag,dt,heavy){
  r.airRide50=p50num(r.airRide50)+(goal-p50num(r.airRide50))*(1-Math.exp(-dt*2.6))
  const spring=[.72,1,1.35][setup.spring]
  const old=Array.isArray(r.wheelTravel50)?r.wheelTravel50:[0,0,0,0]
- r.wheelTravel50=patches.map((p,i)=>p50clip(p50num(old[i])+(p50clip(p,-.15,.09)-p50num(old[i]))*(1-Math.exp(-dt*(heavy?9:14)*spring)),-.15,.09))
+ const forces=typeof cornerLoads56==='function'?cornerLoads56(r.front13,r.side33):[1,1,1,1];
+ r.wheelTravel50=patches.map((p,i)=>p50clip(p50num(old[i])+((typeof patchLoad56==='function'?patchLoad56(p,forces[i]):p50clip(p,-.15,.09))-p50num(old[i]))*(1-Math.exp(-dt*(heavy?9:14)*spring)),-.15,.09))
  r.axleTwist50=[r.wheelTravel50[1]-r.wheelTravel50[0],r.wheelTravel50[3]-r.wheelTravel50[2]]
  return r.airRide50
 }
