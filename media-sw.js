@@ -1,19 +1,21 @@
 'use strict';
 // Static self-owned audio bundle. No user tracking or private uploads.
 const ROOT=new URL(self.registration.scope);
-const APP_CACHE='yatra-shell-4.6.0', MEDIA_CACHE='yatra-media-v1';
+const APP_CACHE='yatra-shell-4.6.1', MEDIA_CACHE='yatra-media-v1';
 const packPrefix=new URL('web-media/',ROOT);
 const chunks=new Map();
 let mapping=null;
-async function getJSON(url){const cache=await caches.open(MEDIA_CACHE);let r=await cache.match(url);if(!r){r=await fetch(url);if(!r.ok)throw new Error('Media pack unavailable');await cache.put(url,r.clone()).catch(()=>{})}return r.json()}
+async function cacheMediaResponse57(url){const cache=await caches.open(MEDIA_CACHE);let r=await cache.match(url);if(!r){r=await fetch(url);if(!r.ok)throw new Error('Media pack unavailable');await cache.put(url,r.clone()).catch(()=>{})}return r}
+async function getJSON(url){return (await cacheMediaResponse57(url)).json()}
 function packMap(){return mapping??=getJSON(new URL('manifest.json',packPrefix)).catch(e=>{mapping=null;throw e})}
+// Keep at most two decoded JSON voice packs in worker memory. All original
+// immutable bytes remain in CacheStorage, so evicted voices play offline.
 function packGet(name){
  if(!/^pack-\d+\.json$/.test(name))throw Error('Invalid pack');
- if(!chunks.has(name)){
-  if(chunks.size>=6)chunks.delete(chunks.keys().next().value)
-  chunks.set(name,getJSON(new URL(name,packPrefix)).catch(e=>{chunks.delete(name);throw e}))
- }
- return chunks.get(name)
+ if(chunks.has(name)){const value=chunks.get(name);chunks.delete(name);chunks.set(name,value);return value}
+ let promise=getJSON(new URL(name,packPrefix)).catch(e=>{if(chunks.get(name)===promise)chunks.delete(name);throw e});
+ if(chunks.size>=2)chunks.delete(chunks.keys().next().value);
+ chunks.set(name,promise);return promise;
 }
 function byteRange(header,total){
  if(!header)return null
@@ -38,12 +40,33 @@ async function voiceResponse(request,path){
  if(range)headers['Content-Range']='bytes '+start+'-'+end+'/'+n
  return new Response(request.method==='HEAD'?null:bytes,{status:range?206:200,headers})
 }
+// Validate prior shell bytes against this release's SHA-256 manifest before
+// copying. This avoids re-downloading unchanged maps and textures on upgrades.
+async function responseDigest57(response){
+ const bytes=await response.clone().arrayBuffer();
+ return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function copyVerified57(name,hash,cache,oldCaches){
+ const url=new URL(name,ROOT).href;
+ const check=typeof hash==='string'&&/^[a-f0-9]{64}$/.test(hash)&&self.crypto?.subtle;
+ if(check)for(const old of oldCaches){
+  const hit=await old.match(url);if(!hit||!hit.ok)continue;
+  try{if(await responseDigest57(hit)===hash){await cache.put(url,hit);return}}catch{}
+ }
+ const response=await fetch(new Request(url,{cache:'reload'}));
+ if(!response.ok)throw Error('Shell asset unavailable: '+name);
+ if(check&&await responseDigest57(response)!==hash)throw Error('Shell asset version mismatch: '+name);
+ await cache.put(url,response);
+}
 self.addEventListener('install',e=>e.waitUntil((async()=>{
- const manifest=await fetch(new URL('pwa-assets.json',ROOT),{cache:'no-store'});if(!manifest.ok)throw Error('App cache manifest unavailable');
- const names=await manifest.json();const cache=await caches.open(APP_CACHE);
- for(let i=0;i<names.length;i+=8)await cache.addAll(names.slice(i,i+8).map(n=>new URL(n,ROOT).href));
- // Telugu media is a separate immutable pack. Cache it for offline announcements.
- await packGet('pack-06.json').catch(()=>{});
+ const [manifest,hashResponse]=await Promise.all([fetch(new URL('pwa-assets.json',ROOT),{cache:'no-store'}),fetch(new URL('pwa-hashes57.json',ROOT),{cache:'no-store'}).catch(()=>null)]);
+ if(!manifest.ok)throw Error('App cache manifest unavailable');
+ const names=await manifest.json(),hashes=hashResponse?.ok?await hashResponse.json().catch(()=>({})):{};
+ const cache=await caches.open(APP_CACHE),previous=(await caches.keys()).filter(k=>k.startsWith('yatra-shell-')&&k!==APP_CACHE);
+ const oldCaches=await Promise.all(previous.map(k=>caches.open(k)));
+ for(let i=0;i<names.length;i+=6)await Promise.all(names.slice(i,i+6).map(n=>copyVerified57(n,hashes?.[n],cache,oldCaches)));
+ // Prefetch Telugu bytes without parsing the 2 MB JSON into resident memory.
+ await cacheMediaResponse57(new URL('pack-06.json',packPrefix)).catch(()=>{});
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith('yatra-shell-')&&name!==APP_CACHE)await caches.delete(name);await self.clients.claim()})()));

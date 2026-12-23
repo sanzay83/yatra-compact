@@ -1,10 +1,10 @@
-# Yatra — Nepal Driving Simulator 4.6.0 (browser)
+# Yatra — Nepal Driving Simulator 4.6.1 (browser)
 Play the Nepal-based driving simulator in your browser:
 https://sanzay83.github.io/yatra-compact/
 
 Android APK download: https://sanzay83.github.io/yatra-compact/download.html (checksum-verified, assembled from five repository parts).
 
-The current browser edition brings the tested Yatra 4.6.0 browser game to GitHub Pages, including 24 vehicles, career mode, rental/purchase, mapped routes, driving physics, cabin controls, parking training, sandbox, replay, local voice imports and offline convoy exchange. This stage adds dual headlights, attached boarding luggage, spatial traffic audio and two additional garden landmark scenes.
+The current browser edition (4.6.1 Performance Edition) retains 24 vehicle selections, the NH34 extension to Banepa, career, rentals, driving simulation, service facilities, four voice languages and Live FM. It focuses on rendering, road-query work, memory and offline-update efficiency. In Settings → Graphics & traffic, choose Maximum performance · 30 FPS for a lower-end device. Android APK remains version 4.5.0; current source is updated.
 
 ## Controls
 Phone: rotate landscape, tap Fullscreen in the garage or driving toolbar. Desktop: WASD/arrows, C camera, R reverse at a stop, Space pause, Enter board, F fullscreen. Progress is local to the browser/origin; export/import a driver save through Settings to transfer Android progress. Browser hardware and WebGL support vary.
@@ -41,3 +41,7 @@ Android APK remains 4.5.0; browser stage two adds microbus original geometry, sa
 
 
 4.6.0: real mapped NH34 extension to Banepa, three walkable facilities, class-specific transmission effects and corner loads. See Yatra-4.6.0-web-guide.md. Android stays 4.5.0.
+
+
+## 4.6.1 Performance Edition
+See Yatra-4.6.1-web-guide.md for benchmark scope and exact changes. All 309 automated checks passed. Matrix sweep was about 76% faster in a controlled software-rendered browser benchmark; physical Android FPS and battery remain unverified.

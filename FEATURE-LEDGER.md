@@ -127,3 +127,10 @@ Browser and source release. Android download remains the signed 4.5.0 version, b
 - Vehicle engine/transmission sounds: new class-profiled shift sounds, previously recorded class samples; authentic vehicle-specific recording capture not verified.
 - Suspension, tires, weight: new conservative per-corner heat and travel response; existing simulation detail retained.
 - Graphics optimization/mobile performance: existing adaptive rendering; real device sustained FPS remains unverified.
+
+
+### 4.6.1 performance stage
+- #12 Mobile performance: scoped visible-scene transform update, exact road-query caches, signal membership, lower minimap allocation, adaptive Battery resolution and Maximum Performance preset. Collision/tick logic unchanged.
+- #10 Offline web: SHA-256-verified prior shell reuse and a two-pack decoded voice cache, retaining offline immutable packs.
+- 309 Node regression checks; real browser touch acceleration/braking, mapped route, cockpit mirrors, four languages, Live FM, offline saves and facilities verified. Phone FPS, thermals and battery remain unverified.
+- The remaining deeper vehicle modelling, continuous on-road trailer detachment/towing, further new geography and disaster/passenger features are still later stages.

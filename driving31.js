@@ -33,7 +33,7 @@ function pass31(a,front,dist){
  const e=a.e,b=front.b,dv=a.v*1.15-b.speed
  if(e.w<7.5||e.deck29||e.bridge||e.ridge||dv<2.6||front.delta<11||b.pass||b.blink||b.wait>0||wet()>.45||state.weather===2)return false
  const need=a.v*(1.65+(front.delta+(a.spec24.l+b.spec24.l)*.5+3)/dv)+20
- if(dist<need||dist<64||signals9.includes(a.sign===1?e.b:e.a)&&dist<90)return false
+ if(dist<need||dist<64||signalHas57(a.sign===1?e.b:e.a)&&dist<90)return false
  const safe=(x,z,speed)=>{
   const d=((x-a.x)*e.dx+(z-a.z)*e.dz)*a.sign,lat=((x-a.x)*e.dz-(z-a.z)*e.dx)*a.sign
   return d< -max(14,speed*2)||d>need||lat> -1.25||lat< -6.08

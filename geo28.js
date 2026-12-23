@@ -11,6 +11,7 @@ function bucket28(x,z){
  return tiles28.get(k)
 }
 function index28(e){
+ for(const v of nearestCache57)v.valid=false;
  for(let i=stamp28(min(e.x,e.x+e.dx*e.l));i<=stamp28(max(e.x,e.x+e.dx*e.l));i++)
  for(let j=stamp28(min(e.z,e.z+e.dz*e.l));j<=stamp28(max(e.z,e.z+e.dz*e.l));j++){
  const k=key28(i,j);if(!near28.has(k))near28.set(k,[])
@@ -19,7 +20,7 @@ function index28(e){
 }
 const smallCells30=new Map()
 function local28(x,z,r=1){
- const entry=r===1?key28(stamp28(x),stamp28(z)):null
+ const tile=key28(stamp28(x),stamp28(z)),entry=r===1?tile:r>=2&&r<=4?r+":"+tile:null
  if(entry!=null&&smallCells30.has(entry))return smallCells30.get(entry)
  const rows=new Set(),u=stamp28(x),v=stamp28(z)
  for(let i=u-r;i<=u+r;i++)for(let j=v-r;j<=v+r;j++){
@@ -28,18 +29,31 @@ function local28(x,z,r=1){
  if(entry!=null&&rows.size){if(smallCells30.size>=80)smallCells30.delete(smallCells30.keys().next().value);smallCells30.set(entry,rows)}
  return rows
 }
+// Fixed-size exact-coordinate cache. Never round map coordinates or share a
+// mutable result object; collision/grade selection keeps full precision.
+const nearestCache57=Array.from({length:8},()=>({valid:false}));let nearestSlot57=0
+const nearestStats57={hits:0,misses:0,scans:0}
 function nearest28(x,z,level=null){
- let best=Infinity,res=null
+ for(let i=0;i<nearestCache57.length;i++){
+  const v=nearestCache57[i]
+  if(v.valid&&v.x===x&&v.z===z&&v.level===level){nearestStats57.hits++;return {e:v.e,s:v.s,u:v.u,v:v.v,d:v.d}}
+ }
+ nearestStats57.misses++
+ let best=Infinity,edge=null,along=0,bx=0,bz=0
  function scan(list){
  for(const e of list){
  if(level!=null&&(e.deck29||0)!==level)continue
+ nearestStats57.scans++
  const s=clamp((x-e.x)*e.dx+(z-e.z)*e.dz,0,e.l),u=e.x+s*e.dx,v=e.z+s*e.dz,d=(u-x)**2+(v-z)**2
- if(d<best){best=d;res={e,s,u,v}}
+ if(d<best){best=d;edge=e;along=s;bx=u;bz=v}
  }}
  scan(local28(x,z))
- if(best>40000&&level)return nearest28(x,z)
- if(best>40000)scan(roads)
- res.d=sqrt(best);return res
+ let result
+ if(best>40000&&level)result=nearest28(x,z)
+ else {if(best>40000)scan(roads);result={e:edge,s:along,u:bx,v:bz,d:sqrt(best)}}
+ const entry=nearestCache57[nearestSlot57];nearestSlot57=(nearestSlot57+1)%nearestCache57.length
+ Object.assign(entry,{valid:true,x,z,level,e:result.e,s:result.s,u:result.u,v:result.v,d:result.d})
+ return result
 }
 for(let e of roads)index28(e)
 for(let [x,z] of v28){junctions.push([x+east28,z]);paths8.push([])}

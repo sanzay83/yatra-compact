@@ -116,9 +116,9 @@ function camera19(){
 // Fine resolution steps precede the heavier changes to textures and shadows.
 let scale19=1,slow19=0,good19=0,at19=0
 function adapt19(fps,t){
- if(saver31||!state.adapt||state.eco||document.hidden||mode!=='drive'||t-at19<990)return
+ if(!state.adapt||document.hidden||mode!=='drive'||photo||t-at19<990)return
  at19=t
- const target=min(60,[30,45,60,90,120][state.fps])
+ const target=state.eco||saver31?30:min(60,[30,45,60,90,120][state.fps])
  slow19=fps<target*.811?slow19+1:0
  good19=fps>target*.968?good19+1:0
  if(slow19>=2&&scale19>.69||good19>=5&&scale19<1){
@@ -128,7 +128,7 @@ function adapt19(fps,t){
 }
 function resize19(){
  window.limit19=state.flag19&&state.quality===3&&!state.eco?2.75:2
- window.renderWidth=state.eco?760:saver31?925:Math.round((state.flag19&&state.quality===3?2380:qualityWidths[state.quality])*scale19)
+ window.renderWidth=typeof renderWidth57==="function"?renderWidth57(state,scale19,saver31):Math.round((state.eco?760:saver31?925:state.flag19&&state.quality===3?2380:qualityWidths[state.quality])*scale19)
  size()
 }
 function flagship19(){

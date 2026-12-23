@@ -92,7 +92,7 @@ function lanes19(a,e,id,remaining,V){
    if(tight===gap&&across<3.03&&gap>0&&gap<16)V=min(V,max(0,gap-10))
   }
  }
- if(rush9()&&remaining<94&&signals9.includes(id))V=min(V,5.4+remaining*.028)
+ if(rush9()&&remaining<94&&signalHas57(id))V=min(V,5.4+remaining*.028)
  return V
 }
 function legalPass19(a,b,remaining,i){

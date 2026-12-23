@@ -87,7 +87,7 @@ function gate24(a,dir){
 }
 function approach24(d,brake=4){return min(sqrt(2*brake*d),d*1.45)}
 function lamps24(a,node,dist,e){
- if(!signals9.includes(node)||dist>75)return Infinity
+ if(!signalHas57(node)||dist>75)return Infinity
  let colour=phase21(node,e),gap=dist-14.95-a.spec24.l*.5
  if(colour===0||gap< -1.1||colour===1&&gap<a.speed*a.speed/10+1)return Infinity
  return max(0,gap)

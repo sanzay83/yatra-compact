@@ -24,7 +24,7 @@ function setting31(name,limit,menu){
 function preset31(i){
  if(i===2&&window.safe11)return notice(L('Turn off compatibility mode first','पहिले अनुकूलता बन्द गर्नुहोस्'))
  const [q,f,range,tex,eco]=[[1,0,0,0,1],[2,2,1,1,0],[3,2,2,2,0]][i]
- Object.assign(state,{quality:q,fps:f,eco,adapt:1,flag19:i===2,range31:range,texture31:tex,preset31:i,realism51:i})
+ Object.assign(state,{maxPerf57:false,quality:q,fps:f,eco,adapt:1,flag19:i===2,range31:range,texture31:tex,preset31:i,realism51:i})
  quality();textureQuality31();if(isWorld())clearCells28()
  save();renderMenu31()
 }
@@ -34,7 +34,7 @@ function textureQuality31(){
 }
 function renderMenu31(){
  grid(L('Graphics & traffic','दृश्य र ट्राफिक'),L('Frame rates are targets. Adaptive mode reduces distance and resolution when needed.','आवश्यकताअनुसार दृश्यको दूरी र गुणस्तर स्वतः घट्छ।'),[
- ['Ultra · 60 FPS','preset31(2)'],['Balanced · 60 FPS','preset31(1)'],['Battery · 30 FPS','preset31(0)'],
+ ['Ultra · 60 FPS','preset31(2)'],['Balanced · 60 FPS','preset31(1)'],['Battery · 30 FPS','preset31(0)'],['Maximum performance · 30 FPS','applyMaxPerf57()'],
  ...(typeof realismMenu51==='function'?[['Visual realism','realismMenu51()']]:[]),
  ['Adaptive · '+(state.adapt?'ON':'OFF'),'state.adapt=state.adapt?0:1;quality();save();renderMenu31()'],
  ['Traffic · '+['Empty','Light','Normal','Busy'][state.density],"setting31('density',4,renderMenu31)"],

@@ -1,4 +1,7 @@
 const signals9=[1,2,6,8,13,15,25,44,46,50,58],gates9=[5,8],lamps9=[],walk9=[],barriers9=[],ambulance9=[],flashes9=[]
+let signalCount57=-1,signalSet57=new Set()
+function signalHas57(id){if(signalCount57!==signals9.length){signalCount57=signals9.length;signalSet57=new Set(signals9)}return signalSet57.has(id)}
+
 let crash9,closure9,luggage9,street9,station9,passenger9
 function glow9(parent,col,w,h,d,x,y,z){
  const b=new T.Mesh(cube,new T.MeshBasicMaterial({color:col}));b.position.set(x,y,z);b.scale.set(w,h,d);parent.add(b);return b
@@ -120,7 +123,7 @@ function phase21(id,e){
  if(typeof hold32==='function'&&hold32(id)||typeof protected33==='function'&&protected33(id))return 2
  return t<9?0:t<12?1:2
 }
-function red9(id,e){return signals9.includes(id)&&phase21(id,e)===2}
+function red9(id,e){return signalHas57(id)&&phase21(id,e)===2}
 function rush9(){if(typeof rushHours39==='function')return rushHours39();const t=(tr?.clock||0)%360;return state.time===1||state.time===3&&(t>58&&t<107||t>269&&t<307)}
 function school28(){if(typeof schoolHours39==='function')return schoolHours39();const t=(tr?.clock||0)%360;return state.time===1||state.time===3&&(t>34&&t<79||t>285&&t<326)}
 function schoolZone28(x,z){return [109,198,312].some(j=>{const l=lots[first27+j];return dist8(l.x,l.z,x,z)<(balanced31?90:short30?67:210)})}
@@ -196,8 +199,8 @@ function cars9(dt){
  let maxV=i===0?15:a.v*(1-.206*rush31)*(1-.076*wet()),front=null
  if(typeof trafficSpeed48==='function')maxV*=trafficSpeed48(e,r.clock,scheduleHour39(r));
  maxV=flow15(a,i,e,id,dist,maxV,dt);if(maxV<0)continue;maxV=limit11(a,i,id,dist,maxV);maxV=lanes19(a,e,id,dist,maxV);if(!a.bike45)stop10(a,e,dist,dt,i);if(a.wait>0){maxV=0;a.wait-=dt}
- if(id<base27&&signals9.includes(id)&&dist<45&&dist>13&&((r.clock+id*3)%28)>=24)maxV=min(maxV,max(0,dist-19))
- if(signals9.includes(id)&&dist<48&&dist>13.3&&(phase21(id,e)===2||phase21(id,e)===1&&dist>19+a.speed*a.speed/12))maxV=min(maxV,max(0,(dist-20)*.86))
+ if(id<base27&&signalHas57(id)&&dist<45&&dist>13&&((r.clock+id*3)%28)>=24)maxV=min(maxV,max(0,dist-19))
+ if(signalHas57(id)&&dist<48&&dist>13.3&&(phase21(id,e)===2||phase21(id,e)===1&&dist>19+a.speed*a.speed/12))maxV=min(maxV,max(0,(dist-20)*.86))
  for(let b of shuttles){
  if(!b.active||a===b||separate29(a,b))continue
  if(b.e!==e){
@@ -244,7 +247,7 @@ function cars9(dt){
  a.speed+=clamp(maxV-a.speed,-7*dt,dt*profile.accel*(1-.15*wet()))
  a.u+=min(line24,dt*a.speed)*a.sign/e.l;if(line24<.02)a.speed=0
  position8(a)
- if(dist<13.3&&a.next&&line24>0&&!a.block11&&(a.lane<1.35||(!a.bike45&&typeof mergeIntent54!=="function"))&&(!signals9.includes(id)||phase21(id,e)===0||dist<14.95+a.spec24.l*.5-1.1)){a.junction11=id;
+ if(dist<13.3&&a.next&&line24>0&&!a.block11&&(a.lane<1.35||(!a.bike45&&typeof mergeIntent54!=="function"))&&(!signalHas57(id)||phase21(id,e)===0||dist<14.95+a.spec24.l*.5-1.1)){a.junction11=id;
  let x=a.x,z=a.z,y=a.m.position.y,yaw=a.m.rotation.y
  a.served10=false;a.e=a.next.edge;a.sign=a.next.sign;a.next=null;a.u=a.sign===1?13/a.e.l:1-13/a.e.l;a.pass=a.lane=0
  position8(a)
@@ -254,13 +257,13 @@ function cars9(dt){
 }
 function trafficRules9(dt,road){
  const r=tr,e=road.e,forward=-sin(r.yaw)*e.dx-cos(r.yaw)*e.dz>=0,id=forward?e.b:e.a,d=forward?e.l-road.s:road.s
- const speed=Math.round(abs(r.v)*3.6),cap=e.ridge?30:signals9.includes(id)&&d<94?35:60
+ const speed=Math.round(abs(r.v)*3.6),cap=e.ridge?30:signalHas57(id)&&d<94?35:60
  let msg=''
  function fine(key,cost){
  if(!r.contract||r[key])return
  r[key]=true;r.fines+=cost;notice(L('Fine · ','जरिवाना · ')+money(cost))
  }
- if(signals9.includes(id)&&d<87&&road.d<10){
+ if(signalHas57(id)&&d<87&&road.d<10){
  let colour=phase21(id,e),stop=colour===2
  msg=countdown15(id,e)+"s · "+['🟢 ','🟡 ','🔴 '][colour]+Math.round(d)+' m · '+cap+' km/h'
  if(stop&&r.lastApproach===id&&r.lastDist>=14&&d<14)fine('red'+id,350)

@@ -245,13 +245,13 @@ function flow15(a,i,e,id,dist,v,dt){
  }
  }
  if(i===0&&dist8(tr.x,-tr.s,a.x,a.z)<42)tr.yield15=tr.clock+.45
- if(signals9.includes(id)&&dist<35&&dist>12&&(tr.clock+id*3)%28>=24)v=min(v,max(0,dist-19))
+ if(signalHas57(id)&&dist<35&&dist>12&&(tr.clock+id*3)%28>=24)v=min(v,max(0,dist-19))
  if(tr.closed>=0&&tr.event15==='Accident'){
  let b=roads[tr.closed], [x,,z]=coords15(b,b.l*.5)
  if(dist8(x,z,a.x,a.z)<115)v*=.28
  if(paths8[id].some(q=>q[1]===b)&&dist<75)v*=.51
  }
- if(rush9()&&signals9.includes(id)&&dist<82)v*=.78
+ if(rush9()&&signalHas57(id)&&dist<82)v*=.78
  if(e.narrow)v=min(v,6)
  if(i===3||i===12)v=min(9,v)
  return v

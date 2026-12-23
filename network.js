@@ -108,7 +108,7 @@ function paint8(c,big,g){
  }
  c.textAlign='center';c.font='bold 16px sans-serif'
  // Place the destination first, then fit other labels around markers and one another.
- const pins=lots.map((v,i)=>({i,x:Xp(v.x),y:Zp(v.z)})).filter(p=>p.x>=0&&p.y>=0&&p.x<=W&&p.y<=H)
+ const pins=[];for(let i=0;i<lots.length;i++){const v=lots[i],x=Xp(v.x),y=Zp(v.z);if(x>=0&&y>=0&&x<=W&&y<=H)pins.push({i,x,y})}
  const occupied=big?pins.map(p=>[p.x-9,p.y-10,p.x+9,p.y+10]):[]
  if(big)occupied.push([Xp(x)-13,Zp(z)-13,Xp(x)+13,Zp(z)+13])
  for(const [kind,color] of [[0,'#c8eee0'],[1,'#f0a684'],[2,'#ffb737']]){c.fillStyle=color;c.beginPath();for(const p of pins){if((r.goal===p.i?2:heritage27.includes(p.i-first27)?1:0)!==kind)continue;const rad=big?(kind===2?9:scale<.2?3:6):3;c.moveTo(p.x+rad,p.y);c.arc(p.x,p.y,rad,0,pi*2)}c.fill()}
