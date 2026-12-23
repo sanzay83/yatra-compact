@@ -79,10 +79,11 @@ for(let j=base27;j<junctions.length;j++){
  }
 }
 let cache27=null
-function path27(x,z,goal,ringOnly=false){
+function path27(x,z,goal,ringOnly=false,prefer=null,style=0){
+ const corridor=prefer??(isWorld()&&abs(tr.x-x)+abs(tr.s+z)<.01?tr.corridor44:0)??0
  const closed=isWorld()?tr.closed:-1
  const round=ringOnly||isWorld()&&(tr.ring27||tr.contract?.loop28)&&tr.waypoint==null
- if(!cache27||cache27.goal!==goal||cache27.closed!==closed||cache27.round!==round){
+ if(!cache27||cache27.goal!==goal||cache27.closed!==closed||cache27.round!==round||cache27.corridor!==corridor||cache27.style!==style){
  const size=junctions.length,cost=new Float64Array(size).fill(Infinity),length=new Float64Array(size),next=new Int32Array(size).fill(-1),heap=[]
  function push(u,w){
  let k=heap.length;while(k>0){let j=(k-1)>>1;if(heap[j][1]<=w)break;heap[k]=heap[j];k=j}heap[k]=[u,w]
@@ -99,11 +100,11 @@ function path27(x,z,goal,ringOnly=false){
  if(cost[u]!==c)continue
  for(const [n,r] of paths8[u]){
  if(r.i===closed)continue
- const w=c+r.l*(r.deck29?.87:round&&!r.ring27?18:r.rank===0?1.6:r.narrow?1.2:1)
+ const w=c+r.l*(r.deck29?.87:round&&!r.ring27?18:r.rank===0?1.6:r.narrow?1.2:1)*(corridor&&typeof roadPreference44==="function"?roadPreference44(r,corridor):1)*(typeof pathCost48==='function'?pathCost48(r,style):1)
  if(w<cost[n]){cost[n]=w;length[n]=length[u]+r.l;next[n]=u;push(n,w)}
  }
  }
- cache27={goal,closed,cost,next,length,round}
+ cache27={goal,closed,cost,next,length,round,corridor,style}
  }
  const current=isWorld()&&abs(tr.x-x)+abs(tr.s+z)<.01&&atDeck29(x,z)
  const {cost,next,length}=cache27,{e,s}=nearest28(x,z,current?tr.deck29||0:null)
@@ -162,6 +163,7 @@ function cityMap28(c,X,Z,scale,big){
  }
  c.stroke()
  groups.forEach((g,i)=>batchLine(g,['#3d5960','#678086','#9dafac','#52d6ba','#ff5038'][i],(big?1:.65)*[2,3,4,6,6][i]*(full?.63:1)))
+ if(big&&typeof corridorAtlas44==='function')corridorAtlas44(c,X,Z,scale,groups.slice(0,4).flat())
 }
 function overview28(){
  const box=$('chart'),w=box.width,h=box.height

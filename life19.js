@@ -124,7 +124,7 @@ function animatePeople19(t,m){
  let off=state.eco?22:state.quality===0?29:state.quality===1?48:78
  for(let [i,v] of people19.entries()){
   const {m:o,x,z,dist,yaw,kind}=v
-  o.visible=(x-r.x)**2+(z+r.s)**2<off*off&&(!state.eco||i%3!==1)
+  o.visible=(x-r.x)**2+(z+r.s)**2<off*off&&(!state.eco||i%3!==1)&&(kind!=='vendor'||businessOpen46(scheduleHour39(r),6,21))
   if(!o.visible)continue
   let k=time*.162+6.77*i,way=dist*sin(k),X=x+way*sin(yaw),Z=z+way*cos(yaw)
   let pace=kind==='walk'?.47*sin(7*time+i)*min(1,3*abs(cos(k))):0

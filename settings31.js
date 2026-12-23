@@ -11,7 +11,7 @@ function centre31(){
  [L('Paint & trim','रङ र सजावट'),'livery31()'],
  [L('Save transfer','सेभ सार्नुहोस्'),'transfer31()'],
  [L('Back','फर्कनुहोस्'),'hub10()']]
- grid(L('Drive settings','यात्रा सेटिङ'),'<span class="intro31">YATRA &nbsp; / &nbsp; 3.2</span>'+L('Kathmandu Valley · 619 stops','काठमाडौं उपत्यका · ६१९ बिसौनी'),entries)
+ grid(L('Drive settings','यात्रा सेटिङ'),'<span class="intro31">YATRA &nbsp; / &nbsp; 3.3</span>'+L('Kathmandu Valley · 619 stops','काठमाडौं उपत्यका · ६१९ बिसौनी'),entries)
  $('panel').classList.add('tools31')
 }
 function back31(){if(mode==='menu')centre31();else console22()}
@@ -44,6 +44,8 @@ function renderMenu31(){
 const deadZones31=[.022,.048,.078,.115],tiltGains31=[1.92,2.58,3.45,4.2]
 function controlMenu31(){
  grid(L('Steering & tilt','स्टेयरिङ र टिल्ट'),L('Hold the phone level in landscape, then set centre. Tilt left to turn left.','फोन तेर्सो समातेर केन्द्र मिलाउनुहोस्। बायाँ ढल्काउँदा बायाँ मोडिन्छ।'),[
+ [L('Touch wheel response','स्पर्श स्टेयरिङ')+' · '+wheelResponse46(),'cycleWheel46()'],
+ [L('Live tilt calibration','टिल्ट मिलाउनुहोस्'),'tiltMenu34()'],
  [L('Set centre & enable tilt','केन्द्र मिलाएर टिल्ट चलाउनुहोस्'),'state.zero22=raw22;state.gyro=1;tiltInput=0;inputMode();save();controlMenu31()'],
  ['Tilt · '+(state.gyro?'ON':'OFF'),'state.gyro=state.gyro?0:1;tiltInput=0;inputMode();save();controlMenu31()'],
  ['Dead zone · '+Math.round(100*deadZones31[state.dead31??1])+'%',"setting31('dead31',4,controlMenu31)"],
@@ -86,6 +88,7 @@ function validate31(raw){
  if(!data.owned.every(o=>o===null||o&&typeof o==='object'&&['jobs','meters','due'].every(t=>Number.isFinite(o[t]))))return null
  for(const w of data.wraps)for(const [name,cap] of [['trim31',3],['scheme31',4],['rgb17',0xffffff],['stripe17',0xffffff]])if(w[name]!=null&&(!Number.isInteger(w[name])||w[name]<0||w[name]>cap))return null
  if(!data.log.every(o=>o&&Number.isFinite(o.net)&&Number.isInteger(o.model??o.k)&&catalogue[o.model??o.k]))return null
+ if(!!data.sandbox48!==(profile===70))return null
  const r=data.trip
  if(r&&(!Number.isFinite(r.x)||abs(r.x)>100000||abs(r.s)>150000||r.closed>=roads.length||r.network&&r.deck29!=null&&![0,1,2].includes(r.deck29)))return null
  if(r?.network&&(tripScale31(r)!==doc.scale||!Number.isInteger(r.goal)||!lots[r.goal]||!Number.isFinite(r.yaw)||!r.visited||r.shift30!=null||r.contract&&(!r.contract.order.length||r.contract.index<0||r.contract.index>=r.contract.order.length)))return null
@@ -96,6 +99,9 @@ function validate31(raw){
  return {data,scale:doc.scale}
 }
 function receive31(raw){
+ if(typeof receiveVoicePack46==='function'&&receiveVoicePack46(raw))return;
+ if(typeof receiveConvoy48==='function'&&receiveConvoy48(raw))return;
+ if(typeof receiveMod48==='function'&&receiveMod48(raw))return;
  try{pending31=validate31(raw)}catch{pending31=null}
  if(!pending31)return transfer31('Invalid or incompatible Yatra file. Your profile is unchanged.')
  grid('Replace driver '+(profile+1)+'?',line('Cash',money(pending31.data.cash))+line('Completed jobs',pending31.data.done)+line('Valley',pending31.scale+':1')+'<br>The current profile will remain in Previous driver.',[['Cancel','transfer31()'],['Import this profile','applySave31()']])

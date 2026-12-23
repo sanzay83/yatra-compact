@@ -1,17 +1,21 @@
-# Yatra Compact Web
+# Yatra — Nepal Driving Simulator 4.1.0
+Play the Nepal-based driving simulator in your browser:
+https://sanzay83.github.io/yatra-compact/
 
-Browser edition based on Yatra Compact 3.2.0. Serve the repository root with a static web server. No build step is required.
+Android APK download: https://sanzay83.github.io/yatra-compact/download.html (checksum-verified, assembled from four repository parts).
 
-    python3 -m http.server 8000 --directory .
+The current browser edition brings the tested Yatra 4.1.0 game to GitHub Pages, including 24 vehicles, career mode, rental/purchase, mapped routes, driving physics, cabin controls, parking training, sandbox, replay, local voice imports and offline convoy exchange.
 
-Open http://localhost:8000 in a WebGL-enabled browser. Use HTTPS for motion controls on a phone. Turn the screen sideways. Use Fullscreen in the garage or the fullscreen icon in the driving toolbar. Press F to toggle fullscreen. Web · ? opens the control guide. Choose Explore to drive, or pick a shift.
+## Controls
+Phone: rotate landscape, tap Fullscreen in the garage or driving toolbar. Desktop: WASD/arrows, C camera, R reverse at a stop, Space pause, Enter board, F fullscreen. Progress is local to the browser/origin; export/import a driver save through Settings to transfer Android progress. Browser hardware and WebGL support vary.
 
-Use WASD or arrow keys, C for the camera, R to reverse while stopped, Space to pause and Enter to board. Driver progress is stored per browser and origin. Use My Yatra → Save transfer and Import driver to move profiles. Android native FM and device music picking are unavailable on the web.
+## Serve locally
+```sh
+python3 -m http.server 8000 --directory .
+```
+Open http://localhost:8000/. Bundled Hindi and English speech is delivered by a same-origin service worker (HTTPS or localhost required); the original recordings are preserved byte for byte in local voice bundles. They are synthesized, not human voice performances. User-authorized imported dialogue and music remain local. Nepali audio and ambient sound are retained. Live FM requires the native app. Offline convoy ghosts are not live multiplayer.
 
-Keep the attribution files with the game. See MAP-LICENSE.txt, THREE-LICENSE.txt and NEPALI-VOICE.txt. This tree contains no Android signing material.
+## Credits
+Keep MAP-LICENSE.txt, THREE-LICENSE.txt, NEPALI-VOICE.txt and audio46/CREDITS.txt with the game. Map data © OpenStreetMap contributors, ODbL, with stylized game-specific adaptation. We have not included Android signing keys or private driver profiles.
 
-GitHub Pages target: https://sanzay83.github.io/yatra-compact/
-
-GitHub Pages publishes from gh-pages, /(root). Keep relative asset paths intact.
-
-Run the fullscreen state tests with `node --test tests/fullscreen.test.cjs`.
+GitHub Pages publishes the gh-pages branch, repository root.

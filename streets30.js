@@ -30,6 +30,7 @@ function bay30(c,l,e){
  }
  box(0xc1c4b7,x,y+3.7,z,6.7,1.43,.128,0,l.yaw27)
  tag28(c.g,L(l.en,l.np),6.49,1.24,x-e.dx*.076,y+3.7,z-e.dz*.076,l.area==='K'?'#155e55':l.area==='L'?'#873b31':'#1a5068',l.yaw27+pi)
+ if(typeof bayBadge38==='function')bayBadge38(c,l,x,y,z,e.dx,e.dz)
 }
 function roadSkin30(c,e){
  const {l,w,i,rank}=e,h=.057+.001*(i%4),wide=w>=7.5

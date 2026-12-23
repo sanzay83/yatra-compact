@@ -147,30 +147,14 @@ function init15(r){
  if(r.loaded&&!freight9()&&r.contract&&!r.seats15)board15(r)
  for(let a of shuttles){a.fuel15=null;a.turn15=0;a.lift15=0}
 }
-function board15(r){
- if(freight9())return
- r.seats15=Array.from({length:r.contract?.count||car().load},(_,j)=>({score:100,limit:2.6+(j*17%23)/10,stop:r.contract?.line28?r.contract.order[r.pass28?.[j]]??r.goal:r.goal}))
- r.request15=false
-}
-function arrive15(r){
- if(!r.seats15?.length)return
- let avg=r.seats15.reduce((n,p)=>n+p.score,0)/r.seats15.length
- r.comfort=min(r.comfort,Math.round(avg));r.seats15=[];r.request15=false
-}
+function board15(r){boardSeats39(r)}
+function arrive15(r){arriveSeats39(r)}
 function ratings15(){
  show('cabTools',false);pause()
  let seats=tr.seats15||[]
- grid('Passenger feedback',seats.length?seats.map((p,i)=>line('Seat '+(i+1)+' · '+stopName(p.stop),Math.round(p.score)+'%')).join(''):'No passengers aboard', [['Resume','resume()']])
+ grid('Passenger feedback',seats.length?seats.map((p,i)=>line('Seat '+((p.seat39??i)+1)+' · '+stopName(p.stop),Math.round(p.score)+'%')).join(''):'No passengers aboard', [['Resume','resume()']])
 }
-function rest15(night){
- if(mode!=='pause'||terminal9()<0)return
- const cost=night?350:80
- if(state.cash<cost){grid('Station','Insufficient cash · '+money(cost),[['Resume','resume()']]);return}
- state.cash-=cost;tr.hunger15=0;tr.tired11=night?0:max(0,tr.tired11-18)
- tr.clock+=night?240:15
- if(night){tr.nights15++;state.time=0;tr.fatigue=0;tr.heat11=35}
- save();resume();notice(night?'Morning · rested and fed':'Dal bhat · hunger restored')
-}
+function rest15(night){return driverLifeMenu46()}
 function incident15(r){
  if(!state.incidents||r.contract?.tour===5||r.clock<r.next15)return
  if(r.closed>=0){
@@ -277,7 +261,7 @@ function frame15(t,m){
  police15.forEach((p,i)=>p.visible=(t%660<330)===!!(i%2))
  let near=lots.find(v=>dist8(v.x,v.z,r.x,-r.s)<102)
  queues15.forEach((p,i)=>{
- p.visible=!!near&&(!loading||near!==l||i/5<r.handling/2.6)
+ p.visible=!!near&&i<queueCount39(r,lots.indexOf(near))&&(!loading||near!==l||i/5<r.handling/2.6)
  if(!p.visible)return
  let x=near.x+near.a*7,z=near.z-4+i*1.42
  p.position.set(x,ground8(x,z),z);p.rotation.y=-near.a*pi/2+.12*sin(i+t*.002)

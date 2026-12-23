@@ -6,7 +6,7 @@ function quality(){
 }
 function driveGear(){
  if(tr.rev)return 'R'
- return state.gears?(tr.gear?'M'+tr.gear:'N'):'D'+min(6,1+Math.floor(abs(tr.v)/4.6))
+ return state.gears?(tr.gear?'M'+tr.gear:'N'):'D'+(typeof d48active==='function'&&d48active()?tr.autoGear48||1:min(6,1+Math.floor(abs(tr.v)/4.6)))
 }
 function shiftGear(delta){
  if(mode!=='drive'||!state.gears||tr.rev||boarding)return
@@ -21,7 +21,13 @@ function engineReady(){
 }
 function torque(){
  if([8,13,23].includes(modelID()))return 1.13-.2*min(1,abs(tr.v)/15);if(tr.rev)return 1
- let n=state.gears?tr.gear:1+Math.floor(abs(tr.v)/4.6);return (state.gears?(n===1?1.13:clamp(.55+abs(tr.v)/speedCap(n),.55,1)):1)*(1.045-.16*((rpm10()-1570)/1100)**2)
+ let n=state.gears?tr.gear:1+Math.floor(abs(tr.v)/4.6);
+ if(typeof d48active==='function'&&d48active()){
+  if(!state.gears)return 1;
+  const ratio=abs(tr.v)/Math.max(.1,speedCap(n));
+  return n===1?1.13:clamp(.48+ratio*.58,.48,1.025);
+ }
+ return (state.gears?(n===1?1.13:clamp(.55+abs(tr.v)/speedCap(n),.55,1)):1)*(1.045-.16*((rpm10()-1570)/1100)**2)
 }
 function driveInputs(){
  show('shifts',state.gears>0);show('clutch',state.gears===2)
@@ -57,6 +63,7 @@ function aiStep(a,r,dt){
  let targetSpeed=min(max(5,limit),max(0,(next-14)*.55),approach24(line24))
  let conflict=dist>0&&dist<65&&r.x-X(r.s)>-.4
  if(conflict)targetSpeed=min(targetSpeed,max(0,(dist-12)*.32))
+ if(a.hitUntil39>r.clock)targetSpeed=0
  a.speed+=clamp(targetSpeed-a.speed,-5*dt,1.6*dt)
  a.offset+=((conflict?3.24:2.45)-a.offset)*dt*2
  a.s-=min(line24,dt*a.speed);if(line24<.02)a.speed=0
@@ -111,10 +118,10 @@ screenTex.image.width=640;screenTex.image.height=206
 instrument.scale.set(1.54,1.82,1);instrument.position.set(0,-.23,-.686)
 wheel.position.y=-.405
 let dashKey=''
-function cluster(){
+function cluster(t=performance.now()){
  for(let i=0;i<3;i++)interiors[i].visible=i===state.k
  wheel.rotation.z=tr.steer*(heavy17()?3.8:2.9)
- instruments12()
+ if(clusterDue42(t,tr))instruments12()
 
 }
 // Distant horizon. Irregular ridgelines at several depths with sun-facing snow.

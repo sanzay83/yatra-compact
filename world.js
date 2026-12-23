@@ -6,7 +6,7 @@ onresize=size;size()
 const V=T.Vector3,pi=Math.PI,{sin,cos,atan,abs,min,max,sqrt}=Math,clamp=(x,a,b)=>min(b,max(a,x))
 let seed=845;function rand(){seed=seed*16807%2147483647;return seed/2147483647}
 let roadKind=0
-const X=s=>(roadKind===3?8*sin(s/136)+4*sin(s/65):roadKind===4?pass23(s):23*sin(s/79)+11*sin(s/40)+4*sin(s/23))+(roadKind?branch(s)+(works(s)?2.8*sin(pi*(s%3100-1820)/90)**2:0):0)+(typeof bypass==="function"?bypass(s):0),height=s=>roadKind===3?.5*sin(s/120):(roadKind===4?21*sin(s/109)+4.1*sin(s/58)-1.1*sin(s/28)-1.7*sin(s/65)-max(0,min(1,(s-6000)/800))*8*sin((s-6000)/186):0)+2.2*sin(s/65)+.6*sin(s/28)+max(0,min(1,(s-6000)/800))*10*sin((s-6000)/186),slope=s=>(X(s+.2)-X(s-.2))/.4,ang=s=>-atan(slope(s))
+const X=s=>(roadKind===3?8*sin(s/136)+4*sin(s/65):roadKind===4?pass23(s):23*sin(s/79)+11*sin(s/40)+4*sin(s/23))+(roadKind?branch(s)+(works(s)?2.8*sin(pi*(s%3100-1820)/90)**2:0):0)+(typeof bypass==="function"?bypass(s):0)+(typeof intercityCurve39==="function"?intercityCurve39(roadKind,s):0),height=s=>roadKind===3?.5*sin(s/120):(roadKind===4?21*sin(s/109)+4.1*sin(s/58)-1.1*sin(s/28)-1.7*sin(s/65)-max(0,min(1,(s-6000)/800))*8*sin((s-6000)/186):0)+2.2*sin(s/65)+.6*sin(s/28)+max(0,min(1,(s-6000)/800))*10*sin((s-6000)/186)+(typeof intercityHeight39==="function"?intercityHeight39(roadKind,s):0),slope=s=>(X(s+.2)-X(s-.2))/.4,ang=s=>-atan(slope(s))
 scene.fog=new T.FogExp2(0xc5dedc,.00285)
 const sun=new T.DirectionalLight(0xffecd0,2.05);sun.position.set(180,260,105);scene.add(sun,new T.HemisphereLight(0xfffaff,0xaba598,1.77))
 let sky=new T.Mesh(new T.SphereGeometry(1250,32,20),new T.ShaderMaterial({side:T.BackSide,uniforms:{east10:{value:1},wind:{value:0},cloud:{value:0},darkness:{value:0}},vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float wind;uniform float darkness;uniform float east10;uniform float cloud;varying vec3 v;void main(){vec3 d=normalize(v);float h=smoothstep(-.06,.64,d.y);vec3 c=mix(vec3(.99,.905,.72),vec3(.18,.60,.85),pow(h,.6));float s=distance(d,normalize(vec3(.53*east10,.34-.49*darkness,-1.)));c+=vec3(1.,.78,.39)*(.22*exp(-5.*s)+1.-smoothstep(.037,.04,s));vec2 u=vec2(wind,wind*.28)+d.xz/max(.02,d.y);u+=.24*vec2(sin(wind*31.+u.y),cos(wind*23.+u.x));float wave=sin(u.x*3.+sin(u.y*5.))+sin(u.y*12.+2.*sin(u.x*5.))+0.5*sin(dot(u,vec2(14.,23.)));c=mix(c,vec3(1.,.97,.88),smoothstep(.55,2.6,wave)*.6*smoothstep(.09,.32,d.y));c=mix(c,vec3(.47,.58,.66)+.15*(1.-h),cloud);c+=vec3(.77,.27,.056)*exp(-abs(d.y)*9.)*sin(3.14159*darkness);vec3 dusk=mix(vec3(.94,.38,.18),vec3(.2,.18,.37),smoothstep(.01,.46,d.y));c=mix(c,dusk,4.*darkness*(1.-darkness)*.86);c+=vec3(1.,.45,.1)*exp(-s*4.8)*darkness*(1.-darkness)*3.;vec3 night=mix(vec3(.085,.14,.23),vec3(.015,.025,.068),h);night+=vec3(.8,.9,1.)*(1.-smoothstep(.021,.023,s));gl_FragColor=vec4(mix(c,night,darkness),1.);}'}));scene.add(sky)
@@ -92,12 +92,18 @@ function terrain(at){
  for(let a of [-4.65,4.52])strip(s,t,a,a+.13,0xffefd0,.016)
  if(s%8===0)strip(s,t,-.08,.08,0xffd58a,.022)}
  if(lesson){yard(s,x,y);continue}
- scenery(s,x,y);ground(s,x,y);let bridge=roadKind!==3&&((s>=19100&&s<19300)||(s>=26200&&s<26400)||(s>=6630&&s<6840)||(s>=9640&&s<9870)||(s>=12360&&s<12600)||(s>=780&&s<940)||(s>=2450&&s<2680)||(s>=4550&&s<4770))
+ scenery(s,x,y);ground(s,x,y);let bridge=routeBridge45(roadKind,s)
  if(bridge){
  strip(s,t,-135,14,0x379e9e,-7)
  strip(s,t,-175,-65,0x487653,0,55+8*sin(s/18),-7,55+8*sin(t/18),-7)
  for(let a of [-1,1]){
  let b=6.2*a
+ if(roadKind===8){
+  strip(s,t,b-.21,b+.21,0xb5b0a4,.88);
+  strip(s,t,b-.23,b+.23,0x555b5c,.24);
+  if(s%10===0)box(0x8f8f83,x+b,y+.43,-s,.39,.87,.55);
+  continue;
+ }
  strip(s,t,b-.18,b+.18,0xa02d20,8.4)
  strip(s,t,b-.19,b+.19,0x90271b,.65)
  if(s%10===0){
@@ -110,25 +116,33 @@ function terrain(at){
  }else{
  shelf24(s,t)
  if(roadKind===3)strip(s,t,6,35,0x98917e,-.15)
- strip(s,t,6,14,0x887862,0,-.1,-7)
+ strip(s,t,6,14,0x887862,0,-.1,bpPlain45(roadKind,s)>.54?-(6.9*(1-bpPlain45(roadKind,s))+.55):-7)
  }
- strip(s,t,14,59,0x369e9e,-7)
- strip(s,t,150,260,0x46694c,0,45+14*sin(s/64),-22,45+14*sin(t/64),-22)
- strip(s,t,59,150,0x5b824b,0,-7,45+14*sin(s/64),-7,45+14*sin(t/64))
+ const plain=bpPlain45(roadKind,s),plain2=bpPlain45(roadKind,t),field=plain>.54&&!bridge;
+ if(field){
+  const d=1-plain,d2=1-plain2;
+  strip(s,t,14,59,0x9dac60,0,-6.9*d-.55,-.7,-6.9*d2-.55,-.7)
+  strip(s,t,59,150,0x849956,0,-.7,45*d, -.7,45*d2)
+  strip(s,t,150,260,0x789251,0,45*d,-22*d-.8,45*d2,-22*d2-.8)
+ }else{
+  strip(s,t,14,59,0x369e9e,-7)
+  strip(s,t,150,260,0x46694c,0,45+14*sin(s/64),-22,45+14*sin(t/64),-22)
+  strip(s,t,59,150,0x5b824b,0,-7,45+14*sin(s/64),-7,45+14*sin(t/64))
+ }
  if(s%4===0){
- let j=14+rand()*42;strip(s,t,j,j+rand()*3,0x82ccc0,-6.94)
+ let j=14+rand()*42;if(!field)strip(s,t,j,j+rand()*3,0x82ccc0,-6.94)
  box(0xc5c4b5,x+5.52,y+.28,-s,.22,.8,.24)
  box(0xf19239,x+5.52,y+.69,-s,.25,.12,.26)
  }
  if(!roadKind||!forkWave(s)&&!forkWave(s+2))strip(s,t,5.44,5.63,0x9eaaa5,.55)
  if(!bridge&&s%6===0&&!clean(s)){
- if(s>6000&&s%12===0){
+ if(s>6000&&s%12===0&&!field){
  for(let i=0;i<6;i++)box(i%2?0x95ab46:0xb7b359,x+68+i*6,y-5+i*2.15,-s,10,3.5,14)
  }
- let village=roadKind===3?false:s<6000?(s+300)%300<82:(s+105)%730<136
+ let village=village45(roadKind,s)??(roadKind===3?false:s<6000?(s+300)%300<82:(s+105)%730<136)
  if(village&&s%12===0)shop24(s,Math.abs(s/12))
  else if(!village&&roadKind!==3&&s%144>13&&s%144<131&&s%300>100&&(s+105)%730>151){tree(x-9-rand()*10,y,-s,.65+rand());part(rock,0x716c55,verge23(s,7)-18,y+2,-s,14,8+rand()*13,13)}
- if(roadKind!==3&&rand()>.64)tree(x+9,y-3,-s,.6+rand()*.68)
+ if(roadKind!==3&&rand()>(field?.88:.64))tree(x+9,y-(field?.65:3),-s,.6+rand()*.68)
  tree(x+65+rand()*18,y+1,-s,1+rand())
  }
  if(!bridge&&!clean(s)&&s%36===0){
@@ -137,7 +151,7 @@ function terrain(at){
  for(let j of [-.8,.8])box(0x34302b,x-6.5+dx/2+j,(y+height(s+36))/2+7.9,-s-18,.045,.045,Math.hypot(dx,36),0,-atan(dx/36),atan((height(s+36)-y)/36))
  }
  
- if(stations.includes(s))fuelPlaza(s)
+ scenicRoute45(roadKind,s,x,y);if(stations.includes(s))fuelPlaza(s)
  }
  let obj=batch();pack13(obj);obj.chunk=(n+1)*100;building.push(obj)
  finishPlants18(scene,n);sections.set(n,building);building=null;sector23=null

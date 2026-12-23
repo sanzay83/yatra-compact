@@ -3,7 +3,7 @@ const tunnels=[[1290,1460],[5600,5850],[16900,17300],[24900,25300]]
 const falls=[550,3290,10450,16100,23400,28700],footbridges=[280,1840,3940,6820+360,11700,18900,22800,29300]
 const hazards=[3100,8950,15600,21900,27700]
 const bumpSites=[124,580,1520,3160,5950,8120,11900,15150,17700,20000,24400,27600,29800]
-const inTunnel=s=>!isWorld()&&roadKind!==3&&tunnels.some(([a,b])=>s>=a&&s<b)
+const inTunnel=s=>!isWorld()&&roadKind!==3&&(typeof routeTunnel45==='function'?routeTunnel45(roadKind,tunnels):tunnels).some(([a,b])=>s>=a&&s<b)
 function depotAt(s){return s===36||[650,1320,2000,6000,15000,30000].includes(s)}
 function clean(s){return inTunnel(s)||[...places.map(p=>p[0]),650,1320,2000,...stations,...hazards].some(z=>abs(s-z)<28)}
 function disruption(s){return hazards.some((p,i)=>abs(s-p)<43&&(tr?.slides||[]).includes(i))}
@@ -33,7 +33,7 @@ function ground(s,x,y){
  }
  return
  }
- if(tunnels.some(([a,b])=>s===a-2||s===b)){
+ if((typeof routeTunnel45==='function'?routeTunnel45(roadKind,tunnels):tunnels).some(([a,b])=>s===a-2||s===b)){
  box(0x424a4b,x,y+8,z,21,2,4)
  }
  if(bumpSites.includes(s)){
@@ -104,7 +104,7 @@ function surface(s,x){
 function crowd(){
  let g=new T.Group();scene.add(g)
  for(let i=0;i<4;i++){
- let p=walkers[i].g.clone();p.position.set(i*.16,0,-i*1.82);g.add(p)
+ let p=walkers[i].g.clone();p.visible=true;p.position.set(i*.16,0,-i*1.82);g.add(p)
  }
  return g
 }

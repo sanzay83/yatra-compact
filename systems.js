@@ -29,7 +29,7 @@ function systems(dt){
  if(!r.flat&&(r.tyre<=0||r.tyre<32&&surface(r.s,r.x-X(r.s))<0&&v>14)){
  r.flat=true;cruise=false;notice(L('Puncture · stop to fit spare','टायर पन्चर · रोकेर फेर्नुहोस्'))
  }
- if((keys.brake||padBrake)&&v<.55)r.hold=r.loaded?3.1:2.6
+ if((keys.brake||padBrake)&&v<.55)r.hold=(r.loaded?3.1:2.6)+(typeof d48active==='function'&&d48active()&&state.hill&&grade>.055?.65:0)
  else r.hold=max(0,r.hold-dt)
  if(state.gears===2&&r.engine&&!keys.clutch&&!r.rev&&r.gear>1&&(r.bite13??1)>.8&&v<.64*(r.gear-1)&&(gas||r.wasRolling)){
  r.engine=false;cruise=false;r.gear=1;notice(L('Stalled · Cab → Ignition','इन्जिन बन्द · फेरि सुरु गर्नुहोस्'))
@@ -62,9 +62,13 @@ function movement(u,dt,gas){
 }
 function tickets(){
  const r=tr
- if(lesson||r.free||state.k===2||r.loaded&&target()===endpoint())return
- const count=r.onboard24=demand24(target(),(r.stage||0)+1)
+ if(lesson||r.free||state.k===2)return
+ const finish=r.loaded&&target()===endpoint();
+ arriveSeats39(r,finish);
+ if(finish){delete r.serviceQueue39;return}
+ const count=r.onboard24=r.serviceQueue39?.board||demand24(target(),(r.stage||0)+1,r)
  const next=remainingStops()[r.loaded?(r.stage||0)+1:0]
+ boardSeats39(r,next);delete r.serviceQueue39;
  const price=15+Math.ceil((next-target())*.004)
  for(let i=0;i<count;i++){
  let fare=i%6===0?Math.round(price*.6):price

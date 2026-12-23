@@ -43,13 +43,13 @@ function trees19(m,t){
  const high=state.quality>0&&!state.eco,world=isWorld()
  if(!high||mode==='menu'){for(let tree of woods19)tree.visible=false;region19='';return}
  if(!woods19.length)woods19.push(grove19(false),grove19(true))
- const key=state.quality+':'+world
- if(region19===key&&t-lastWood19<300&&woodCam19.distanceToSquared(m.position)<64)return
+ const key=state.quality+':'+world+':'+perfTier42()
+ if(region19===key&&t-lastWood19<[300,450,650][perfTier42()]&&woodCam19.distanceToSquared(m.position)<64)return
  region19=key;woodCam19.copy(m.position);lastWood19=t
  let scatter=[],r=state.flag19?71:state.quality===3?57:state.quality===2?44:31
  for(let tree of woods19){tree.visible=true;tree.count=0}
  const consider=o=>{
-  if(!o.userData.trees19||woodCam19.distanceTo(o.geometry.boundingSphere.center)>r+o.geometry.boundingSphere.radius)return
+  if(!o.userData.trees19||woodCam19.distanceToSquared(o.geometry.boundingSphere.center)>(r+o.geometry.boundingSphere.radius)**2)return
   for(let row of o.userData.trees19){
    if(row[7])continue
    let d=(row[0]-woodCam19.x)**2+(row[2]-woodCam19.z)**2
@@ -61,7 +61,7 @@ function trees19(m,t){
  scatter.sort((a,b)=>a[0]-b[0])
  for(let [d,[x,y,z,h,w,i,v]] of scatter){
   let tree=woods19[i%2]
-  if(tree.count>=(state.flag19?60:[0,12,24,42][state.quality]))continue
+  if(tree.count>=treeBudget46(state.flag19?60:[0,12,24,42][state.quality],perfTier42()))continue
   near19.position.set(x,y,z);near19.scale.set(w,h,w);near19.rotation.y=v*6.28
   near19.updateMatrix()
   tree.setMatrixAt(tree.count++,near19.matrix)
@@ -69,11 +69,13 @@ function trees19(m,t){
  for(let tree of woods19)tree.instanceMatrix.needsUpdate=true
 }
 // Atmospheric perspective and two slow cloud layers. Shadow depth shares the foliage sway clock.
-const skyPos19={value:new V()},reflect19={value:range18}
-Object.assign(sky.material.uniforms,{solar19:skyPos19,dust19:{value:grainMap},time19:time18})
+const skyPos19={value:new V()},moonPos48={value:new V(.31,.37,-1)},moonPhase48={value:1},moonSide48={value:1},reflect19={value:range18}
+Object.assign(sky.material.uniforms,{solar19:skyPos19,moonPos48,moonPhase48,moonSide48,dust19:{value:grainMap},time19:time18})
 sky.material.fragmentShader=sky.material.fragmentShader.replace('varying vec3 v;',`
 uniform sampler2D dust19;
 uniform vec3 solar19;
+uniform vec3 moonPos48;
+uniform float moonPhase48,moonSide48;
 uniform float time19;
 varying vec3 v;
 float cloud19(vec2 p){
@@ -89,12 +91,20 @@ float cloud19(vec2 p){
  `).replace('1.-smoothstep(.011,.014,gap)','(1.-bank19*.73)*(1.-smoothstep(.011,.014,gap))').replace('gl_FragColor=vec4(mix(day,night',`
  float stars19=step(.998,texture2D(dust19,d.xy*.76).r)*smoothstep(.48,.95,y);
  night+=vec3(.26,.31,.44)*(.045*bank19+stars19*.54*(1.-cloud));
- float moon19=length(d-normalize(vec3(.31,.37,-1.)));
- night+=vec3(.61,.72,.92)*(1.-cloud)*(.092*exp(-moon19*13.)+1.-smoothstep(.018,.02,moon19));
+ vec3 moonNorm48=normalize(moonPos48);
+ float moon19=length(d-moonNorm48);
+ vec3 moonRight48=normalize(cross(vec3(0.,1.,0.),moonNorm48));
+ vec2 moonUV48=vec2(dot(d-moonNorm48,moonRight48),dot(d-moonNorm48,cross(moonNorm48,moonRight48)))/.019;
+ float limb48=sqrt(max(0.,1.-moonUV48.y*moonUV48.y));
+ float lit48=smoothstep(-.06,.06,moonSide48*moonUV48.x-(1.-2.*moonPhase48)*limb48);
+ float disc48=(1.-smoothstep(.018,.020,moon19))*lit48;
+ night+=vec3(.61,.72,.92)*(1.-cloud)*(.092*moonPhase48*exp(-moon19*13.)+disc48)*smoothstep(0.,.075,moonNorm48.y);
  gl_FragColor=vec4(mix(day,night`)
 const oldLand19=land18.onBeforeCompile
 land18.onBeforeCompile=s=>{
  oldLand19(s)
+ s.uniforms.fieldTint46=fieldTint46
+ s.fragmentShader='uniform vec3 fieldTint46;\n'+s.fragmentShader.replace('float fine=1.-smoothstep(12.,88.,dist);','float fine=1.-smoothstep(12.,88.,dist);').replace('}else if(layer>3.5&&layer<4.5){','diffuseColor.rgb*=fieldTint46;}else if(layer>3.5&&layer<4.5){')
  s.uniforms.glints32={value:glints32}
  Object.assign(s.uniforms,{range19:reflect19,solar19:skyPos19,cloud19:sky.material.uniforms.cloud,bend19:sky.material.uniforms.bend18})
  s.fragmentShader='uniform vec4 glints32[5];uniform sampler2D range19;uniform vec3 solar19;uniform float cloud19,bend19;\n'+s.fragmentShader.replace('float pool=smoothstep(.25,.87,macro+grain*.16);',`
@@ -144,7 +154,8 @@ function waterSpray19(m,t){
  if(!jet19.visible)return
  jet19.position.copy(m.position);jet19.quaternion.copy(m.quaternion)
  const splash=.36+.66*(.5+.5*sin(tr.s*1.29+tr.x*.774))**4
- for(let j=0;j<a.count;j++){
+ const draws48=Math.floor(a.count*[1,.75,.5][perfTier42()]);jet19.geometry.setDrawRange(0,draws48);
+ for(let j=0;j<draws48;j++){
   let u=(t*.00235+j*.618)%1,d=j%2?1:-1,v=.01*(j*71%100)
   let x=car().w*.49+u*(.42+.93*v)*splash
   a.setXYZ(j,d*x,.12+u*(1-u)*min(3.6,.3*speed)*splash,v*.42+(j%4<2?.31:-.29)*car().l+u*speed*.31)
@@ -155,14 +166,16 @@ const streetLight19=new T.PointLight(0xffcc82,0,24,1.67)
 scene.add(streetLight19)
 function climate19(t,m){
  const dark=dusk18.value,night=dark>.39,home=mode==='menu'
- const theta=home?.98:state.time===3?tr.clock*pi/180:state.time===1?1.34:state.time===2?2.1:.53+.11*sin(tr.clock*.017)
- skyPos19.value.set(.48*cos(theta),max(.094,.69*cos(theta)), -.55-.55*sin(theta)).normalize()
+ const hour=home?13:scheduleHour39(tr),season=activeSeason46(),day=home?14:Math.floor(businessAge46(state,tr)/24);
+ const sky48=celestial48(hour,season,day);
+ skyPos19.value.set(...sky48.sun).normalize();
+ moonPos48.value.set(...sky48.moon).normalize();moonPhase48.value=sky48.phase;moonSide48.value=sky48.side;
  if(!home){
   sun.position.copy(m.position).addScaledVector(skyPos19.value,90)
   sun.intensity*=1-.17*sky.material.uniforms.cloud.value
   if(night)hemi.intensity+=.08*dark
  }
- trees19(m,t)
+ trees19(m,t);seasonFrame46()
  streetLight19.intensity=0;jet19.visible=false
  if(home)return
  if(isWorld()){

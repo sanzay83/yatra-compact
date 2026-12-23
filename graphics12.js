@@ -121,7 +121,7 @@ function coach12(){
 }
 // Dials with illuminated scales, paired readouts and a central digital speed display.
 function instruments12(){
- const v=Math.round(abs(tr.v)*3.6),gear=driveGear(),rpm=rpm10(),key=[v,gear,Math.round(rpm/40),Math.floor(tr.fuel),Math.round(tr.temp),Math.round(tr.air),Math.round(tr.heat11),tr.fade17,tr.hand,tr.engine,modelID(),state.ne,tr.mass13,tr.loaded,tr.contract?.gross,tr.failed].join('|')
+ const v=Math.round(abs(tr.v)*3.6),gear=driveGear(),rpm=rpm10(),key=[v,gear,Math.round(rpm/40),Math.floor(tr.fuel),Math.round(tr.temp),Math.round(tr.air),Math.round(tr.heat11),tr.fade17,tr.hand,tr.engine,modelID(),state.ne,tr.mass13,tr.loaded,tr.contract?.gross,tr.failed,tr.hazard42,signal,beams,tr.flat,tr.abs33,retarder].join('|')
  if(dashKey===key)return
  dashKey=key
  const c=screenTex.image.getContext('2d'),layout23=designs23[modelID()][7],accent='#'+designs23[modelID()][5]
@@ -134,7 +134,7 @@ function instruments12(){
  for(let j=0;j<2;j++){
  let x=j?660:140,start=layout23===2?.88*pi:.74*pi,sweep=layout23===2?1.24*pi:1.52*pi
  if(layout23===3){
-  const val=j?tr.fuel:clamp(rpm/30,0,100)
+  const val=j?tr.fuel:clamp(100*rpm/(typeof revLimit48==="function"?revLimit48():3000),0,100)
   for(let b=0;b<14;b++){
    c.fillStyle=b<val*.14?accent:'#1d3948'
    c.fillRect(x-83,208-b*12,100+b*5,8)
@@ -144,14 +144,14 @@ function instruments12(){
  if(layout23===1){arc(x,113,0,pi*2,'#1e3240',14);arc(x,118,0,pi*2,'#cccccc',3)}
  if(layout23===2){arc(x,116,0,pi*2,'#4c453c',14);arc(x,103,0,pi*2,'#302a24',12)}
  arc(x,116,0,2*pi,'#43606d',6);arc(x,105,start,start+sweep,'#203b4e',9)
- arc(x,105,start,start+sweep*min(1,j?v/120:rpm/3000),accent,9)
+ arc(x,105,start,start+sweep*min(1,j?v/120:rpm/(typeof revLimit48==="function"?revLimit48():3000)),accent,9)
  arc(x,97,start+sweep*.852,start+sweep,'#ec6052',4)
  for(let n=0;n<=30;n++){
  const a=start+sweep*n/30,r=n%5===0?84:92
  c.strokeStyle='#e6f2f6';c.lineWidth=n%5===0?3:1.5;c.beginPath();c.moveTo(x+cos(a)*r,137+sin(a)*r);c.lineTo(x+cos(a)*98,137+sin(a)*98);c.stroke()
  if(!(n%5))txt(j?n*4:n/5*5,x+cos(a)*71,137+sin(a)*71,18)
  }
- const a=start+sweep*min(1,j?v/120:rpm/3000)
+ const a=start+sweep*min(1,j?v/120:rpm/(typeof revLimit48==="function"?revLimit48():3000))
  c.strokeStyle='#ff613e';c.lineWidth=6;c.beginPath();c.moveTo(x-9*cos(a),137-9*sin(a));c.lineTo(x+cos(a)*80,137+sin(a)*80);c.stroke()
  arc(x,8,0,2*pi,'#ccdde1',7)
  txt(j?'km/h':'RPM ×100',x,200,17,accent)
@@ -160,7 +160,11 @@ function instruments12(){
  txt(tr.hand?'Ⓟ   PARK':'km/h',400,179,27,tr.hand?'#ff7455':'#8ea9b8')
  txt(Math.round(tr.temp)+'°C   '+(heavy17()?Math.round(tr.air)+'% AIR':'HYD'),400,213,23)
  c.fillStyle='#1a3949';c.fillRect(291,239,218,10);c.fillStyle=tr.fuel<15?'#ff6945':accent;c.fillRect(291,239,2.18*tr.fuel,10)
- dial31(c,accent);screenTex.needsUpdate=true
+ dial31(c,accent)
+ const indicators=dashIndicators42(tr,signal,beams,retarder,wipe,tr.hazard42)
+ const bulbs=[['◀',indicators.left,'#70e39a'],['▶',indicators.right,'#70e39a'],['ABS',indicators.abs,'#ffc44b'],['EB',indicators.brake,'#83a7ff'],['HI',indicators.beam,'#82b7ff'],['TYRE',indicators.flat,'#ffc44b']]
+ bulbs.forEach(([label,on,col],i)=>txt(label,309+36*i,263,12,on?col:'#33414a'))
+ screenTex.needsUpdate=true
 }
 screenTex.image.width=800;screenTex.image.height=272
 instrument.position.set(0,-.199,-.69);instrument.scale.set(1.14,1.4,1)

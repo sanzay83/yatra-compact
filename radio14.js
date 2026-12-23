@@ -91,7 +91,9 @@ function radio13(n,retry=false){
  deck13.loop=n<4
  deck13.onerror=()=>event14(id,'error')
  deck13.onended=()=>event14(id,'ended')
- deck13.src=source
+ const playable=n>=firstSong21&&typeof radioTrack48==='function'?radioTrack48(source):source
+ if(!playable){event14(id,'error');return}
+ deck13.src=playable
  deck13.play().then(()=>{if(n>=4)event14(id,'playing')}).catch(e=>{if(e.name!=='AbortError')event14(id,'error')})
  }
  }
@@ -124,7 +126,7 @@ function resumeRadio13(){
  else deck13.play().catch(()=>event14(token14,'error'))
 }
 function pick14(folder){
- if(!window.YatraRadio)return
+ if(!window.YatraRadio){if(typeof pickBrowserMusic48==='function')pickBrowserMusic48(folder);return}
  pause();YatraRadio.pick(folder)
 }
 function import14(items){
@@ -138,6 +140,7 @@ function import14(items){
 function clear14(){
  if(channel13>=firstSong21)radio13(0)
  if(window.YatraRadio)YatraRadio.clear()
+ else if(typeof clearBrowserMusic48==='function')clearBrowserMusic48()
  songs14=[];stations13.length=firstSong21;delete localStorage.yatraTracks14
  if(state.station13>=firstSong21)state.station13=1
  status14='Playlist cleared';save();syncRadio13();tabs14('local')
@@ -163,6 +166,7 @@ function tabs14(tab){
  b.onclick=()=>radio13(i);list.append(b)
  }
  if(tab==='fm')fmList24(list)
+ if(typeof radioCredits48==='function')radioCredits48(tab,list)
  $('shuffle14').classList.toggle('sel14',!!state.shuffle14)
  $('repeat14').classList.toggle('sel14',!!state.repeat14)
  $('clear14').hidden=!songs14.length

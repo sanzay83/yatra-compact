@@ -2,10 +2,11 @@
 const serviceNames33=['स्थानीय माइक्रोबस','लामो दूरीको बस','बजार ढुवानी','टिपर','इन्धन ढुवानी','कन्टेनर ढुवानी','कृषि पिकअप','स्लीपर बस','विद्युतीय नगर बस','विद्यालय सेवा','पार्सल सेवा','ट्याक्सी सेवा','सानो ट्याक्सी','विद्युतीय ट्याक्सी','यात्रु शटल','क्षेत्रीय मिनिबस','जीप सेवा','कृषि ढुवानी','रात्रि बस','निर्माण ढुवानी','बिरामी सेवा','विद्यालय शटल','लामो दूरी ढुवानी','विद्युतीय माइक्रोबस']
 function home33(){
  const i=modelID()
- $('menu').querySelector('small').textContent=L('KATHMANDU VALLEY   /   3.2','काठमाडौं उपत्यका   /   ३.२')
+ $('menu').querySelector('small').textContent=L('KATHMANDU VALLEY   /   4.1.0','काठमाडौं उपत्यका   /   ४.१.०')
  $('menu').querySelector('h1').innerHTML='YATRA <span>यात्रा</span>'
  $('find33').textContent=L('Valley map','उपत्यका')
  $('transfer33').textContent=L('Import driver','चालक सार्नुहोस्')
+ $('roadbook34').textContent=L('Roadbook','यात्रा पुस्तिका')
  $('quick33').textContent=L('Display','डिस्प्ले')
  $('open8').textContent=L('Explore','घुम्नुहोस्')
  $('contracts9').textContent=L('Terminal jobs','डिपोमा काम')
@@ -17,12 +18,14 @@ function home33(){
  $('pager').lastElementChild.setAttribute('aria-label',L('Next vehicle','अर्को सवारी'))
 }
 function map33(){
- if(state.trip)return busy32()
- grid(L('Valley map','काठमाडौं उपत्यका'),scaleName31()+' · '+L('619 destinations','६१९ गन्तव्य')+' · © OpenStreetMap contributors',[
-  [L('Find a stop','बिसौनी खोज्नुहोस्'),'pick27()'],[L('All Valley routes','उपत्यकाका मार्गहरू'),'valleyMenu27()'],
+ if(state.trip)return worldEligible46(state.trip)?openWorldMenu46():busy32()
+ grid(L('Valley map','काठमाडौं उपत्यका'),scaleName31()+' · '+(lots.length-first27)+L(' destinations',' गन्तव्य')+' · © OpenStreetMap contributors',[
+  [L('Explore Open World Nepal','खुला नेपाल यात्रा'),'openWorldMenu46()'],
+  [L('Intercity routes','अन्तरशहरी मार्गहरू'),'dispatch()'],
+  [L('Named highway routes','मुख्य राजमार्गहरू'),'corridorMenu44()'],[L('Find a stop','बिसौनी खोज्नुहोस्'),'pick27()'],[L('All Valley routes','उपत्यकाका मार्गहरू'),'valleyMenu27()'],
   [L('Ratna Park → Bhaktapur','रत्नपार्क → भक्तपुर'),'go27(27,155)'],[L('Kalanki → Gwarko','कलंकी → ग्वार्को'),'go27(0,20)'],
   [L('Gongabu → Airport','गोंगबु → विमानस्थल'),'go27(7,15)'],[L('Heritage drives','सम्पदा यात्रा'),'sights28()'],
-  [L('Ring Road · 27 stops','चक्रपथ · २७ बिसौनी'),'go27(0,1,true)'],[L('Road crossings','सडक क्रसिङ'),'crossings29()'],[L('Map length','नक्साको दूरी'),'scaleMenu30()'],
+  [L('Ring Road · 27 stops','चक्रपथ · २७ बिसौनी'),'go27(0,1,true)'],[L('Road crossings','सडक क्रसिङ'),'crossings29()'],[L('Map length','नक्साको दूरी'),'scaleMenu30()'],[L('Map sources & authenticity','नक्सा स्रोत र विवरण'),'credits28()'],
   [L('Back','फर्कनुहोस्'),'return32()']])
 }
 function display33(){
@@ -31,6 +34,7 @@ function display33(){
  ...rows.map(([n,f,d,q,k],i)=>[n+' · '+[30,45,60][f]+' FPS'+(state.visual33===i?' ✓':''),'preset33('+i+')']),
  [L('Graphics & mirrors','ग्राफिक्स र ऐना'),'renderMenu31()'],
  [L('Driving feel','सवारीको चाल'),'handling33()'],
+ [L('Performance monitor','गति सूचक')+' · '+(state.monitor?'ON':'OFF'),"state.monitor=state.monitor?0:1;save();display33()"],
  [L('Back','फर्कनुहोस्'),'return32()']])
 }
 function preset33(n){

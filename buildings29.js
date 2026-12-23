@@ -149,6 +149,12 @@ function buildLots29(c,raw){
  for(let j=0;j<n;j++){let a=get(p++)-128,b=get(p++)-128;ps.push([x+a,z+b]);w=max(w,abs(a));d=max(d,abs(b))}
  if(landmarks.some(([i,[u,v]])=>abs(u-x)<w+([172,202].includes(i)?26:i===15||i===7?20:14)&&abs(v-z)<d+(i===7?20:14)))continue
  if(c.blocks.some(g=>g.special29&&abs(g.x-x)<w+g.w+.6&&abs(g.z-z)<d+g.d+.6))continue
+ // Reserve the Kalanki ramp, retaining walls and portal shoulders before emitting walls or contact shapes.
+ const kalanki=decks29[1], radius=Math.hypot(w,d)
+ if(kalanki && atDeck29(x,z)?.n===1){
+  const approach=project29(kalanki,x,z)
+  if(approach.s>=kalanki.start-radius && approach.s<=kalanki.end+radius && approach.d<=10.5+radius)continue
+ }
  const levels=ps.map(a=>ground8(...a))
  // Sample internally and halfway along long edges, too. A sloping block sits on a level plinth.
  if(w+d>10){levels.push(ground8(x,z));for(let j=0;j<n;j++){let r=ps[j],s=ps[(j+1)%n];levels.push(ground8((r[0]+s[0])*.5,(r[1]+s[1])*.5))}}
@@ -158,6 +164,7 @@ function buildLots29(c,raw){
  const nearHeritage=[36,120,155,158].some(j=>{
  const l=lots[first27+j];return dist8(x,z,l.x,l.z)<(short30?151:455)
  })
+ const oldTownRoof=typeof heritageRoof43==='function'&&heritageRoof43(nearHeritage,role,seed,n,H,w,d);
  const retail=role===4||role===5||role===0&&seed%7<3
  const storefront=retail&&seed%5!==0
  const theme=nearHeritage?0:roleColor
@@ -185,7 +192,7 @@ function buildLots29(c,raw){
  panel(pointAt(k/num,y),pointAt((k+1)/num,y),pointAt((k+1)/num,Y),pointAt(k/num,Y),style,paint,.91+.023*(seed%8))
  }
  }
- if(detailed&&!pitch&&length>=2.5&&length<26&&!state.eco){
+ if(detailed&&!pitch&&!oldTownRoof&&length>=2.5&&length<26&&!state.eco){
  const a=Math.atan2(A[1]-B[1],B[0]-A[0])
  const u=(A[0]+B[0])/2,v=(A[1]+B[1])/2
  if(!front)box(nearHeritage?0x634636:0xc5b8a4,u,top+.066,v,length+.15,.195,.205,0,a)
@@ -199,6 +206,8 @@ function buildLots29(c,raw){
  const X=(A[0]+B[0])/2,Z=(A[1]+B[1])/2
  const frontPart=(col,u,h,v,l,th,d,tilt=0)=>box(col,X+u*cos(angle)+ex*v,h,Z-u*sin(angle)+ez*v,l,th,d,0,angle,tilt)
  if(!state.eco)facade31(c,frontPart,X,Z,ex,ez,angle,length,top-H,step,storefront,nearHeritage,seed,H)
+ if(nearHeritage&&typeof heritageFront43==='function')heritageFront43(c,frontPart,length,top-H,step,floors,storefront,seed);
+ if(typeof storefront38==='function')storefront38(c,X,Z,ex,ez,angle,length,top-H,step,storefront,nearHeritage,seed)
  const paint=nearHeritage?0x593020:seed%2?0xd8c6ab:0xa9a89e
  const rail=nearHeritage?0x46291d:0x373e41
  if(storefront&&step>2.4){
@@ -212,7 +221,7 @@ function buildLots29(c,raw){
  }
  for(let a=1;a<min(5,floors);a++){
  const y=top-step*a
- const balcony=(row===1||storefront||weathered)&&!state.eco&&a<=3
+ const balcony=!nearHeritage&&(row===1||storefront||weathered)&&!state.eco&&a<=3
  ledge(y,balcony?.46:.16,balcony?1:.37,.162,paint)
  if(balcony){
   ledge(y+.94,.899,.05,.067,rail)
@@ -236,7 +245,7 @@ function buildLots29(c,raw){
  const [u,v]=ps[(j+1)%4],[a,b]=ps[(j+2)%4];return (u-X)*(b-v)-(v-Z)*(a-u)>=0
  })?[[0,1,2],[0,2,3]]:T.ShapeUtils.triangulateShape(ps.map(a=>new T.Vector2(...a)),[])
  const roof31=idx.length
- const hip=pitch&&n===4&&triangles.length===2,finish=hip?2+(seed%3):seed%2
+ const hip=(pitch||oldTownRoof)&&n===4&&triangles.length===2,finish=hip?2+(seed%3):seed%2
  if(hip){
  for(let j=0;j<n;j++){
  const a=ps[j],b=ps[(j+1)%n],tip=[x,top+min(3.45,.42*min(w,d)),z]
@@ -304,5 +313,9 @@ function hitShape29(b,x,z,r,push){
 function parked29(c,o,t,x,z,yaw){
  const q=variantSpecs[t-10],a=cos(yaw),b=sin(yaw),w=q.w*.49,d=q.l*.485
  const poly29=[[-w,-d],[w,-d],[w,d],[-w,d]].map(([u,v])=>[x+u*a+v*b,z+v*a-u*b])
- c.blocks.push({x,z,w:w*abs(a)+d*abs(b),d:w*abs(b)+d*abs(a),actor29:o,poly29})
+ const model=t-10,mass=typeof mass13!=='undefined'?mass13[model]?.[0]:undefined
+ // Parked vehicles retain their starting position and a simulated parking-brake grip.
+ const park39={originX:x,originZ:z,vx:0,vz:0,last:-Infinity,
+  mass:mass||Math.max(1200,q.l*q.w*205),brake: .81+(model%5)*.045,cell:c}
+ c.blocks.push({x,z,w:w*abs(a)+d*abs(b),d:w*abs(b)+d*abs(a),actor29:o,poly29,park39})
 }

@@ -1,0 +1,23 @@
+/* Keep the earlier garage composition: left vehicle card, top account strip,
+   bottom fleet selector and garage tools. Secondary actions live in Menu. */
+body #menu{width:30vw;gap:.8vh;top:4vh;bottom:4vh}
+#menu h1{font-size:clamp(30px,9.3vh,75px)}
+#menu #job h2{margin:.52vh 0 .7vh}
+#menu>div:last-child{gap:.8vh .45vw}
+#menu #go{min-height:clamp(36px,8.5vh,54px)}
+#menu #open8,#menu #find33{grid-column:span 3}
+#menu #help,#menu #lang{grid-column:span 3}
+#menu #open8,#menu #contracts9,#menu #rides21,#menu #transfer33,#menu #route,
+#opts #dispatch,#opts #sound,#extras #roadbook34,#extras #school{display:none!important}
+#menu #find33{grid-column:1/-1!important}
+#opts,#extras,#pager{gap:.2vw;padding:.4vh}
+#opts button,#extras button,#pager button{min-height:clamp(30px,7.1vh,45px)}
+#extras #shop{color:var(--mint33);background:#24635770}
+#pager button:disabled{opacity:.4}
+#dialog #panel.compactMenu36{width:min(84vw,560px);max-height:82vh;overflow:auto;box-sizing:border-box}
+#dialog #panel.compactMenu36 button{min-height:clamp(32px,7.2vh,45px)}
+@media(max-aspect-ratio:17/10){body #menu{width:33vw}}
+@media(max-height:340px){body #menu{overflow-y:auto}#menu #job p+p{display:none}}
+
+/* Active shift: keep Resume and End in the same two shortcut rows. */
+#menu #endShift45{order:-2;grid-column:1/-1;margin:0;white-space:normal;min-width:0;padding:0 .14em!important;font-size:clamp(11px,min(1.38vw,2.51vh),17px);color:#ffd0c4;background:#54312e;border-color:#bf7165}

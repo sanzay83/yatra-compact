@@ -46,11 +46,11 @@ function locate(x,z){
  res.d=sqrt(best);return res
 }
 lots23()
-function route8(x,z,goal){return path27(x,z,goal)}
+function route8(x,z,goal,corridor){return path27(x,z,goal,false,corridor,typeof routeStyle48==='function'?routeStyle48(tr):0)}
 function guide8(){
  const r=tr,lot=lots[r.goal],z=-r.s
  let from=!r.deck29&&lots.find(l=>l!==lot&&dist8(r.x,z,l.x,l.z)<(short30&&l.area?11:21))
- let path=from?route8(...junctions[from.id],lot.id):route8(r.x,z,lot.id),points=path.seq.map(i=>junctions[i])
+ let path=from?route8(...junctions[from.id],lot.id,r.corridor44):route8(r.x,z,lot.id,r.corridor44),points=path.seq.map(i=>junctions[i])
  if(from&&points[0]!==junctions[from.id])points.unshift(junctions[from.id])
  if(points.length>1&&dist8(r.x,z,...points[0])<15)points.shift()
  // Replace the centre of the circle with a clockwise series of travel points.
@@ -91,7 +91,7 @@ function paint8(c,big,g){
  c.fillStyle='#112e35';c.fillRect(0,0,W,H)
  c.fillStyle='#186079';c.fillRect(Xp(-1160),Zp(-273),2320*scale,scale*100)
  c.strokeStyle='#29434a';c.lineWidth=1
- for(let i=-1120;i<36000;i+=scale<.12?500:100){c.beginPath();c.moveTo(Xp(i),0);c.lineTo(Xp(i),H);c.stroke()}
+ const step=scale<.12?500:100,first=Math.max(-1120,Math.ceil((-px/scale+1120)/step)*step-1120),last=Math.min(36000,(W-px)/scale);c.beginPath();for(let i=first;i<last;i+=step){c.moveTo(Xp(i),0);c.lineTo(Xp(i),H)}c.stroke()
  c.lineCap='round';c.lineJoin='round'
  function path(p,col,width){
  c.beginPath();c.strokeStyle=col;c.lineWidth=width
@@ -101,22 +101,19 @@ function paint8(c,big,g){
  c.strokeStyle='#b4bfb4';c.beginPath();c.arc(Xp(0),Zp(0),scale*23,0,2*pi);c.stroke()
  path([[x,z],...g.points,[g.lot.x,g.lot.z]],'#ffc552',big?5:3)
  if(big){
- c.fillStyle='#83e5d3';c.font='bold 15px sans-serif';c.textAlign='left';c.fillText('YATRA   /   NEPAL     •     649 STOPS',20,23)
+ c.fillStyle='#83e5d3';c.font='bold 15px sans-serif';c.textAlign='left';c.fillText('YATRA   /   NEPAL     •     '+lots.length+' STOPS',20,23)
  c.textAlign='right';c.fillStyle='#ffc552';c.fillText('GPS   →   '+stopName(r.goal),940,23)
  for(let p of sites15){let [sx,,sz]=coords15(roads[p.edge],p.s);c.fillStyle='#f99552';c.fillRect(Xp(sx)-4,Zp(sz)-4,8,8)}
  c.fillStyle='#baefff';c.font='italic 13px sans-serif';c.fillText('TRISHULI',Xp(0),Zp(-207))
  }
  c.textAlign='center';c.font='bold 16px sans-serif'
  // Place the destination first, then fit other labels around markers and one another.
- const pins=lots.map((v,i)=>({i,x:Xp(v.x),y:Zp(v.z)}))
+ const pins=lots.map((v,i)=>({i,x:Xp(v.x),y:Zp(v.z)})).filter(p=>p.x>=0&&p.y>=0&&p.x<=W&&p.y<=H)
  const occupied=big?pins.map(p=>[p.x-9,p.y-10,p.x+9,p.y+10]):[]
  if(big)occupied.push([Xp(x)-13,Zp(z)-13,Xp(x)+13,Zp(z)+13])
- for(let p of pins){
-  if(p.x<0||p.y<0||p.x>W||p.y>H)continue
-  c.fillStyle=r.goal===p.i?'#ffb737':heritage27.includes(p.i-first27)?'#f0a684':'#c8eee0';c.beginPath();c.arc(p.x,p.y,big?(r.goal===p.i?9:scale<.2?3:6):3,0,pi*2);c.fill()
- }
+ for(const [kind,color] of [[0,'#c8eee0'],[1,'#f0a684'],[2,'#ffb737']]){c.fillStyle=color;c.beginPath();for(const p of pins){if((r.goal===p.i?2:heritage27.includes(p.i-first27)?1:0)!==kind)continue;const rad=big?(kind===2?9:scale<.2?3:6):3;c.moveTo(p.x+rad,p.y);c.arc(p.x,p.y,rad,0,pi*2)}c.fill()}
  if(big){
-  for(const p of [pins[r.goal],...pins.filter(p=>p.i!==r.goal)]){
+  for(const p of [pins.find(p=>p.i===r.goal),...pins.filter(p=>p.i!==r.goal)]){
    if(p&&p.i!==r.goal&&scale<.21&&p.i>=first27&&![0,7,15,18,21,27,79,85,94,105,115,120,137,155,161].includes(p.i-first27))continue
    if(!p||p.x<0||p.x>W||p.y<37||p.y>H)continue
    const name=stopName(p.i),wid=min(69,c.measureText(name).width/2+4)
@@ -144,11 +141,18 @@ function choose8(){
 }
 function arrive8(){
  if(mode!=='drive'||!guide8().near||abs(tr.v)>.25)return
- tr.v=0;cruise=false;tr.visited[tr.goal]=true;if(check27())return;save();pause();destinations9()
+ tr.v=0;cruise=false;tr.visited[tr.goal]=true;if(check27())return
+ const step=advanceWorldPlan46(tr)
+ if(step==='next'){save();notice(L('Next stop · ','अर्को बिसौनी · ')+stopName(tr.goal));return}
+ save();pause();if(worldEligible46(tr))openWorldMenu46();else destinations9()
 }
 function hud8(){
  const r=tr,g=guide8();directions20(g)
  $('dest').innerHTML='<b class="to31">'+stopName(r.goal)+'</b><div class="route31"><span>'+g.text+'</span><strong>'+(g.dist<1000?Math.round(g.dist)+' m':(g.dist/1000).toFixed(2)+' km')+'</strong></div>'
+ const road44=typeof currentRoad44==='function'?currentRoad44(r):''
+ if(road44)$('dest').insertAdjacentHTML('beforeend','<small style="display:block;color:#c1d6d6">'+road44+'</small>')
+ if(typeof routeStyle48==='function'&&routeStyle48(r))$('dest').insertAdjacentHTML('beforeend','<small>'+routeLabel48(r)+'</small>')
+ if(typeof worldHud46==='function')worldHud46(r)
  paint8(map,false,g)
  $('action').textContent=L('Check in','दर्ता गर्नुहोस्')
  show('action',g.near&&abs(r.v)<=.25&&!walking)
@@ -164,6 +168,7 @@ function hud8(){
  $('service').textContent=L('Service','मर्मत');show('routeHint',false)
 }
 function launch8(){
+ if(!state.trip&&!canDrive41())return vehicle35(modelID());
  if(state.trip){if(state.trip.network)return start()
  panel(L('Shift in progress','काम जारी छ'),L('Finish your current shift or use another driver profile to explore without losing progress.','यात्रा पूरा गर्नुहोस् वा अर्को प्रोफाइल छान्नुहोस्।'),[[L('Continue shift','जारी राख्नुहोस्'),'start()'],[L('Profiles','प्रोफाइल'),'profiles()'],[L('Back','फर्कनुहोस्'),'closePanel()']]);return}
  state.trip={network:true,free:true,owner:!!owned()?.active,loaded:false,s:-372,x:-3.35,yaw:0,goal:2,visited:{},fuel:100,slides:[],gross:0}
@@ -399,11 +404,11 @@ function position8(a){
 function damage8(v,nx,nz){
  let r=tr
  if(r.cool>0||v<1.3)return
- let severity=min(42,Math.round((v-1)*1.55+v*v*.032))
+ let before=r.damage,severity=min(42,Math.round((v-1)*1.55+v*v*.032))
  r.side32=clamp(nz*sin(r.yaw)-nx*cos(r.yaw),-1,1)
  r.dent=(nx*sin(r.yaw)+nz*cos(r.yaw))>0?1:-1
  r.damage=min(100,r.damage+severity);r.cool=.72;r.shock=min(.19,v*.012)
- if(typeof reportHit32==='function')reportHit32(r);cruise=false;buzz9(100);tone(64,.41,.18,'sawtooth');notice(L('Impact · Damage ','ठक्कर · क्षति ')+r.damage+'%')
+ if(typeof reportHit32==='function')reportHit32(r);if(typeof vehicleImpact38==='function')vehicleImpact38(r,v,nx,nz,before,/vehicle|traffic/i.test(r.contact32||'')?'vehicle':'obstacle');cruise=false;buzz9(100);tone(64,.41,.18,'sawtooth');notice(L('Impact · Damage ','ठक्कर · क्षति ')+r.damage+'%')
 }
 function touches8(){
  const r=tr,q=car(),radius=q.w*.49,dx=-sin(r.yaw),dz=-cos(r.yaw)
@@ -411,11 +416,12 @@ function touches8(){
  for(let j=0;j<=n;j++){
  let along=(q.l/2-radius)*(1-2*j/n),x=r.x+dx*along,z=-r.s+dz*along
  let contact32='Median'
- function push(a,b,p,relative=0,solid=true){
+ function push(a,b,p,relative=0,solid=true,other=null){
  if(p<=0||!Number.isFinite(p))return
  const normal=dx*a+dz*b,closing=max(0,-normal*r.v+relative)
  r.x+=a*(p+.004);r.s-=b*(p+.004)
  if(closing>.02){
+ if(solid&&!lesson){resolvePlayerContact39(r,q,a,b,along,other,contact32);return}
  if(solid){r.contact32=contact32;damage8(closing,a,b)}
  const turnImpulse=clamp((dx*b-dz*a)*along*closing/(q.l*q.l)*.42,-.1,.1)
  r.yaw-=turnImpulse
@@ -432,7 +438,8 @@ function touches8(){
  contact32="Ramp rail";rampBarrier29(x,z,r.deck29||0,radius,push)
  for(const b of (typeof blocks32==="function"?blocks32(x,z,radius):cityBlocks28)){
  if(abs(b.x-x)>b.w+radius||abs(b.z-z)>b.d+radius||!blockVisible29(b))continue
- contact32=b.actor29?"Parked vehicle":b.special29?"Landmark":b.poly29?"Wall":"Roadside structure";hitShape29(b,x,z,radius,push)
+ if(b.park39&&Math.abs(b.actor29.position.y-rideY28(r.x,-r.s,r.yaw))>1.35)continue;
+ contact32=b.actor29?"Parked vehicle":b.special29?"Landmark":b.poly29?"Wall":"Roadside structure";hitShape29(b,x,z,radius,b.park39?(nx,nz,penetration)=>push(nx,nz,penetration,0,true,b):push)
  }
  }else for(let b of blockers){
  contact32="Roadside structure"
@@ -448,7 +455,7 @@ function touches8(){
  const nx=X-u*ca-v*sa,nz=Z+u*sa-v*ca,L=Math.hypot(nx,nz)
  if(L>.00001&&L<radius){
  const relative=a.wait?0:-(a.speed||0)*(sa*nx+ca*nz)/L
- contact32="Traffic";push(nx/L,nz/L,radius-L,relative);a.wait=2.4
+ contact32="Traffic";push(nx/L,nz/L,radius-L,relative,true,a)
  }
  }
  contact32="Barrier";if(x>380&&x<420&&z>340&&z<520&&abs(z-430)>9&&abs(z-430+(x-320)*.5)>9.82){
@@ -489,9 +496,9 @@ function worldMotion(dt,th,u,spd){
  levelMove32(r);touches8()
 }
 function recover8(){
- const r=tr,{e,s}=locate(r.x,-r.s),t=clamp(s,min(38,e.l*.45),max(e.l*.55,e.l-38))
- r.x=e.x+t*e.dx+e.dz*(e.narrow?2:3.5);r.s=-(e.z+t*e.dz-e.dx*(e.narrow?2:3.5))
- r.deck29=e.deck29||0;r.baggage32=false;r.right11=r.rear11=false;r.pump11=0;r.yaw=e.angle+pi;r.v=r.steer=r.yawRate=0;r.hand=r.rev=false;r.fuel=max(10,r.fuel)
+ const r=tr
+ restoreRoad34(r,!finiteDrive34(r))
+ r.baggage32=false;r.right11=r.rear11=false;r.pump11=0;r.v=r.steer=r.yawRate=0;r.hand=r.rev=false;r.fuel=max(10,r.fuel)
  resume();save()
 }
 function grade8(){

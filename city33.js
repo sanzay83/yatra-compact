@@ -85,7 +85,7 @@ function landmark33(c,l,x,z){
 }
 function clock33(c){
  if(!c.dials33)return
- const hour=hour32()+((tr.clock/60)%1)*(state.time===3?0:1)
+ const hour=hour32()
  for(const {hand,k} of c.dials33)hand.rotation.z=-2*pi*(k?hour%1:hour/12)
 }
 // Street-level variations on the existing mapped footprints.

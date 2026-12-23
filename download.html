@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yatra 4.1.0 Android download</title><style>
+body{margin:0;background:#10242b;color:#e9f6f2;font:17px/1.6 system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:1rem;box-sizing:border-box}
+main{width:min(560px,100%);background:#18363b;border:1px solid #42666a;border-radius:20px;padding:1.5rem;box-sizing:border-box}
+h1{font-size:2rem;margin:.25rem 0}small{color:#94dec9}button{width:100%;border:0;border-radius:12px;padding:.9rem;background:#98eacb;color:#12372f;font:700 17px system-ui;cursor:pointer}button:disabled{opacity:.6}
+a{color:#98eacb} progress{width:100%;accent-color:#98eacb}#status{min-height:3em;color:#fee3a4}
+</style></head><body><main><small>YATRA / यात्रा</small><h1>Android download</h1><p>Yatra 4.1.0 in-game driving simulator (approximately 33 MB). Existing Yatra 4.0 owners can install over their current app. Keep a driver backup first.</p>
+<button id="download">Download APK</button><p id="status" role="status" aria-live="polite">The file is assembled on this device, then checked against the release checksum before download.</p><progress id="progress" max="100" value="0" hidden></progress>
+<p><a href="./">Play in browser instead</a> · <a href="FEATURE-LEDGER.md">Release details</a></p><noscript>Enable JavaScript to download.</noscript>
+</main><script>
+const button=document.getElementById('download'), status=document.getElementById('status'), progress=document.getElementById('progress');
+button.addEventListener('click', async()=>{
+ button.disabled=true;progress.hidden=false;progress.value=0;status.textContent='Preparing download…';
+ try{
+ const meta=await fetch('downloads/manifest.json').then(r=>{if(!r.ok)throw Error();return r.json()});
+ const arrays=[];let received=0;
+ for(const part of meta.parts){
+ const response=await fetch('downloads/'+part.path);if(!response.ok)throw Error();
+ const data=new Uint8Array(await response.arrayBuffer());if(data.byteLength!==part.size)throw Error();
+ arrays.push(data);received+=data.length;progress.value=received/meta.size*95;status.textContent='Downloaded '+Math.round(received/meta.size*100)+'%';
+ }
+ if(received!==meta.size)throw Error();
+ const bytes=new Uint8Array(received);let offset=0;for(const p of arrays){bytes.set(p,offset);offset+=p.length}
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+ if(hash!==meta.sha256)throw Error();
+ const url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.android.package-archive'})),a=document.createElement('a');
+ a.href=url;a.download=meta.filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ progress.value=100;status.textContent='APK checksum verified. Open the downloaded file when ready.';
+ }catch{status.textContent='Download did not verify. Please try again.'}finally{button.disabled=false}
+});
+</script></body></html>

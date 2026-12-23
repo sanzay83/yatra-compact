@@ -192,7 +192,7 @@ function cabArt23(id){
  type(name28.toUpperCase(),289,418,23,trim)
  type(ev28?'ELECTRIC   /   REGEN':(state.k===2?'FREIGHT   •   '+car().load+' T':role24[id].toUpperCase()),289,447,18,'#d7d6c9')
  for(let k=0;k<3+id%6;k++)panel(94+k*46,467,39,4,2,trim)
- fascia32(c,id,trim);fascia33(c,id,trim,body,panel,grad,type,ix);const grain=c.getImageData(0,0,2048,512)
+ fascia32(c,id,trim);fascia33(c,id,trim,body,panel,grad,type,ix);fasciaMarks34(c,id,trim,panel);const grain=c.getImageData(0,0,2048,512)
  for(let j=0;j<grain.data.length;j+=4){
   let v=(Math.random()-.5)*10
   for(let k=0;k<3;k++)grain.data[j+k]+=v

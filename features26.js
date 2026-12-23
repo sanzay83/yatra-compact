@@ -178,17 +178,8 @@ function climb26(dt){
  walker21.pace=.54*sin(pi*p);walker21.stride=p*8
  if(a.t>=1){step26=null;if(a.enter)leaveCab(true)}
 }
-function diner26(){
- panel('खाजा घर · Khaja ghar',line('Cash',money(state.cash))+line('Fatigue',Math.round(tr.tired11||0)+'%'),[['Milk tea · NPR 20','break26(1)'],['Dal bhat · NPR 95','break26(2)'],['Back','life22()']])
-}
-function break26(i){
- const cost=[0,20,95][i]
- if(!walking||state.cash<cost)return panel('Khaja ghar','Insufficient balance',[['Back','life22()']])
- state.cash-=cost;tr.tired11=max(0,(tr.tired11||0)-[80,12,35][i])
- if(!i){tr.fatigue=0;tr.heat11=35;tr.clock+=120;leaveCab(true);cam=1}
- else tr.hunger15=i===1?max(0,(tr.hunger15||0)-18):0
- resume();save();if(i&&state.voice&&state.audio)talk20('tea26',3,true);notice(['Cab rest complete','Milk tea','Dal bhat'][i])
-}
+function diner26(){return walking&&driverLifeMenu46()}
+function break26(i){return walking&&driverLifeMenu46()}
 const load26=r=>clamp(1-mass13[modelID()][0]/(r.mass13||mass13[modelID()][0]),0,.8)
 function pull26(r,accel,v,th){
  const ev=[8,13,23].includes(modelID()),load=load26(r),g=r.gear||1

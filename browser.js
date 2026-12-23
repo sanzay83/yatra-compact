@@ -4,7 +4,7 @@
  $('menu').firstElementChild.append(entry)
  const help=document.createElement('dialog')
  help.id='webGuide'
- help.innerHTML='<form method="dialog"><button aria-label="Close">×</button></form><small>YATRA  /  यात्रा</small><h2>Driving on the web</h2><p>Turn your phone sideways and use the pedals or play with a keyboard. Choose Explore for a free drive.</p><div class="guideKeys"><b>W A S D / arrows</b> Drive <b>C / R</b> Camera / reverse <b>H / L</b> Horn / lights <b>M / X</b> Map / exit vehicle <b>Enter / Space</b> Board / pause</div><p>Progress stays in this browser. Use Import driver for an exported Android save. Export a backup in My Yatra → Save transfer.</p><button id="expandWeb">Fullscreen</button> <button id="motionWeb">Enable tilt</button><p id="feedbackWeb"></p><a href="MAP-LICENSE.txt" target="_blank" rel="noopener">© OpenStreetMap contributors &amp; credits</a>'
+ help.innerHTML='<form method="dialog"><button aria-label="Close">×</button></form><small>YATRA  /  यात्रा</small><h2>Driving on the web</h2><p>Turn your phone sideways and use the pedals or play with a keyboard. Choose Explore for a free drive.</p><div class="guideKeys"><b>W A S D / arrows</b> Drive <b>C / R</b> Camera / reverse <b>H / L</b> Horn / lights <b>M / X</b> Map / exit vehicle <b>Enter / Space</b> Board / pause</div><p>Progress stays in this browser. Use Import driver for an exported Android save. Export a backup in Settings → Save transfer. Android and browser progress stay separate unless you import a backup.</p><button id="expandWeb">Fullscreen</button> <button id="motionWeb">Enable tilt</button><p id="feedbackWeb"></p><a href="MAP-LICENSE.txt" target="_blank" rel="noopener">© OpenStreetMap contributors &amp; credits</a><p><a href="download.html" target="_blank" rel="noopener">Download Android APK</a></p>'
  document.body.append(help)
  entry.onclick=()=>help.showModal()
  // Keep fullscreen available in the garage, in the cab and on the portrait
@@ -83,7 +83,7 @@
  },true)
  addEventListener('blur',()=>{keys={};turn=0;cruise=false;for(const key of ['gas','brake'])release9(key)})
  if(!window.YatraRadio){
-  for(const b of $('tabs14').children)if(['fm','local'].includes(b.dataset.page))b.hidden=true
+  for(const b of $('tabs14').children)if(b.dataset.page==='fm')b.hidden=true
   tab14='offline'
  }
 })()

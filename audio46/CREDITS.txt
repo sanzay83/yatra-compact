@@ -1,0 +1,29 @@
+Yatra 4.0 recorded environmental audio — provenance and license notices
+These are representative field recordings, not exact recordings of every game vehicle; street.wav was recorded in Kathmandu. No provided dialogue clip is replaced by these environmental samples. Synthetic engine layer and EV whine remain.
+
+coach.wav and truck.wav
+Original: WWS City Bus MAN SG 220 – engine.oga (Work With Sounds / Technical Museum of Slovenia; sound recordist Dušan Oblak, 26 March 2015).
+Source: https://commons.wikimedia.org/wiki/File:WWS_City_Bus_MAN_SG_220_%E2%80%93_engine.oga
+Original licensed CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Adaptation: two different stable excerpts, coach 12–21.6 seconds, truck 69–75 seconds; mono downmix, 24 kHz resample, DC removal, level normalization and 0.3s overlap crossfade. Adaptation is CC BY 4.0 as well. This is a Slovenian bus recording, not a real Nepal truck.
+
+microbus.wav
+Original: M57.ogg (Jojhnjoy / Johannes Maximilian, 10 November 2015).
+Source: https://commons.wikimedia.org/wiki/File:M57.ogg
+Original licensed CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+Adaptation: 2–6.5 second excerpt with same downmix/resampling/DC removal/normalization/crossfade processing. Adapted audio file remains licensed CC BY-SA 4.0. BMW diesel sound used as representative microbus layer.
+
+taxi.wav
+Original: Triumph-I6 engine.ogg (Netlore / James Lewis, July 2007).
+Source: https://commons.wikimedia.org/wiki/File:Triumph-I6_engine.ogg
+Original licensed CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+Adaptation: 0.5–9 second excerpt with same processing. Adapted audio file remains licensed CC BY-SA 3.0. Representative petrol car recording.
+
+street.wav
+Original: AsanTol Kathmandu Nepal.webm (Timothée Flutre, 2 April 2017; video taken in Asan, Kathmandu).
+Source: https://commons.wikimedia.org/wiki/File:AsanTol_Kathmandu_Nepal.webm
+Original licensed CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+Source file SHA1: 9fa1ad86f4a52b0736d0931837ab797039884551 (matches original upload).
+Adaptation: audio only, 3–27 second excerpt with same processing; no video. Adapted audio file remains licensed CC BY-SA 4.0. General illustrative market/street soundscape, not live/current Kathmandu audio.
+
+All Creative Commons license conditions remain applicable to the individual audio files, including redistribution of adapted share-alike audio under its stated license. Credit does not imply creator endorsement. Optional player-imported human dialogue recordings remain local on the device; provenance is user-declared, not automatically verified or distributed.

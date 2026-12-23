@@ -7,10 +7,10 @@ function passengers24(r){
  if(!r?.loaded||freight9())return 0
  return min(car().load,r.contract?.line28?r.onboard28||0:r.contract?.count??r.onboard24??car().load)
 }
-function demand24(a,b){
+function demand24(a,b,r=scheduleTrip39()){
  let maxSeats=car().load
  if(modelID()===20||modelID()===9||modelID()===21)return maxSeats
- return max(1,Math.round(maxSeats*(.6+.4*((a*53+b*13+modelID()*11)%23)/22)))
+ return max(1,min(maxSeats,Math.round(maxSeats*(.6+.4*((a*53+b*13+modelID()*11)%23)/22)*demandScale39(r))))
 }
 function work24(){
  if(state.trip)return busy32()
@@ -22,7 +22,7 @@ function work24(){
 function routeOK24(id,n){
  if(reserved24(id))return false
  if(id===8)return n===3
- if([1,7,18,5,4].includes(id))return [1,2].includes(n)
+ if([1,7,18,5,4].includes(id))return [1,2,5,6,7,8,9,10,11].includes(n)
  return true
 }
 function dispatch24(){
@@ -31,7 +31,7 @@ function dispatch24(){
  else if(reserved24(id))list.push([role24[id],'duty22()'])
  else{
   list.push(['Terminal assignments','board9()'])
-  for(let n=1;n<=4;n++)if(routeOK24(id,n))list.push([corridorName(n),'routeSelect('+n+')'])
+  for(const n of corridorRows39())if(routeOK24(id,n))list.push([corridorName(n)+' · '+corridors[n].at(-1)[0]/1000+L(' km',' किमि'),'routeSelect('+n+')'])
   if(routeOK24(id,0))list.push(['Original routes','routeSelect(0)'])
   if([14,15,17,18,19].includes(id))list.push(['Special work','duty22()'])
  }

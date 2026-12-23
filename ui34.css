@@ -1,0 +1,3 @@
+#extras #roadbook34 { color: #b3f1dd; background: #174c42; }
+#dialog .readout34 { display:block; margin:.75rem 0; padding:.55rem; color:#c7fbe5; background:#0a1b24; border-radius:.5rem; font-weight:650; }
+@media(max-width:760px) { #extras button { padding:0 .48vw!important; } }

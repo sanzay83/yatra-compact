@@ -19,7 +19,10 @@ mat.onBeforeCompile=shader=>{
   float patch8=texture2D(grain,p*.0019).r;
   float stone8=texture2D(grain,p*.081).r;
   float glint8=pow(1.-abs(dot(normalize(vViewPosition),normalize(normal))),3.);
-  float pool8=smoothstep(.19,.72,patch8)*surfaceWater;
+  float basin45=texture2D(grain,p*vec2(.019,.047)).r;
+  float pool8=smoothstep(.33,.80,patch8*.63+basin45*.37)*surfaceWater;
+  float spread45=smoothstep(.28,.67,surfaceWater)*smoothstep(.51,.74,basin45);
+  pool8=clamp(pool8+spread45*.48,0.,1.);
   float ripple13=sin(p.x*19.+sin(p.y*31.)+time12*2.2)*stone8;
   glint8=clamp(glint8*(1.+.25*ripple13)+pool8*.13,0.,1.);
   vec3 sheen8=mix(vec3(.035,.068,.124),vec3(.42,.58,.64),daylight8);
@@ -106,20 +109,19 @@ function finish8(m,t){
  sun.castShadow=active
  const p=m.position
  sun.target.position.copy(p)
- let arc=driving?(state.time===3?r.clock*pi/180:state.time===1?1.18:sin(r.clock*.004)*.22):0;sun.position.set(p.x+47*cos(arc),p.y+64-40*abs(sin(arc)),p.z+32+22*sin(arc))
+ let arc=driving?(autoSchedule39(r)?(scheduleHour39(r)-12)*pi/12:state.time===1?1.18:sin(r.clock*.004)*.22):0;sun.position.set(p.x+47*cos(arc),p.y+64-40*abs(sin(arc)),p.z+32+22*sin(arc))
  sun.target.updateMatrixWorld()
  renderer.shadowMap.autoUpdate=false
- if(active)renderer.shadowMap.needsUpdate=true
+ if(active&&shadowDue42(t))renderer.shadowMap.needsUpdate=true
  if(!isWorld())for(let objects of sections.values())for(let mesh of objects){
  mesh.receiveShadow=true
  mesh.castShadow=state.quality>=2&&(mesh.material===mat||mesh.material.userData.shadow18)&&abs(mesh.chunk+p.z-50)<120
  }
  if(driving){
- const rain=wet(),dt=clamp((r.clock||0)-(r.wetClock28||0),0,.35)
- r.wetClock28=r.clock||0
- const target=rain*(state.weather===4?1:.68)
- r.pool28=clamp((r.pool28??0)+clamp(target-(r.pool28??0),-dt*.009,dt*(state.weather===4?.035:.012)),0,1)
- roadWet.value=clamp(.29*rain+.71*r.pool28,0,1)
+ const rain=wet()
+ // New pools advance in physics ticks. Render reads the same accumulated state
+ // as tyre physics, including standing water during a pause between showers.
+ roadWet.value=clamp(.29*rain+.71*(r.pool28??0),0,1)
  }else roadWet.value=0
  sunBlend.value=1-sky.material.uniforms.darkness.value
  if(driving){

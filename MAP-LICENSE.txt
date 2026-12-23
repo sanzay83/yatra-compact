@@ -63,3 +63,16 @@ Kathmandu Valley panorama, Mike from Vancouver, Canada, used for the 3.2 garage.
 https://commons.wikimedia.org/wiki/File:Kathmandu_Valley_panorama.jpg
 Creative Commons Attribution 2.0 https://creativecommons.org/licenses/by/2.0/
 Resized and converted to WebP. The game crops this image to fit a viewport.
+
+Yatra 3.8 Valley corridor wayfinding
+The NH34 (Araniko), NH39 (Kathmandu Ring Road) and NH41 (Tribhuvan Rajpath)
+road-label overlays are derived from the same bundled Geofabrik/OpenStreetMap
+snapshot under ODbL 1.0. The entrance links and stop IDs are unchanged. The
+Tinkune–Koteshwor overlap follows the bundled, simplified Ring Road graph.
+National highway numbers and the shared eastern alignment were checked
+against these public publications (textual facts only; no map image used):
+https://dor.gov.np/ridpd/publication/statistics-of-national-highway-snh/force/snh-2-2-21
+https://openjicareport.jica.go.jp/pdf/12382388_02.pdf
+https://openjicareport.jica.go.jp/pdf/12382388_03.pdf
+The original signs are in-game wayfinding, not copies of real sign faces.
+This is an offline simulation, not current road conditions or navigation.

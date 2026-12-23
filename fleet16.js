@@ -100,8 +100,8 @@ function wheel16(g,side,R,trucker,dual){
 function rebuild16(trafficBuild=false){
  const i=shape22(modelID()),q=car(),parent=fleet[state.k],d=q.l/2,w=q.w/2,h=q.h
  const bus=state.k===1,van=i===0||i===10,pick=i===6,truck=i!==11&&!bus&&!van&&!pick
- const custom=state.wraps[modelID()],c=Number.isInteger(custom.rgb17)?custom.rgb17:custom.color!=null?paints[custom.color]:owned()?.active?paints[owned().paint]:q.c
- const accent=Number.isInteger(custom.stripe17)?custom.stripe17:[0x14768b,0xffb929,0x118a91,0x852916,0xd85722,0xffc54e,0xb8c3c8,0xdf9740,0xa4d33d,black16,0xdf7837,0xffbb13][i]
+ const custom=state.wraps[modelID()],premium=!trafficBuild&&typeof palette46==='function'?palette46(owned()):null,c=premium?.[0]??(Number.isInteger(custom.rgb17)?custom.rgb17:custom.color!=null?paints[custom.color]:owned()?.active?paints[owned().paint]:q.c)
+ const accent=premium?.[1]??(Number.isInteger(custom.stripe17)?custom.stripe17:[0x14768b,0xffb929,0x118a91,0x852916,0xd85722,0xffc54e,0xb8c3c8,0xdf9740,0xa4d33d,black16,0xdf7837,0xffbb13][i])
  const f=-d,b=truck?f+2.45:pick?f+3.14:d
  let {sill,belt,top,rake,low,cap,lip}=dims20(i,bus,truck,van,pick,h)
  const profile23=designs23[modelID()];rake+=profile23[0];top+=profile23[1]
@@ -123,8 +123,9 @@ function rebuild16(trafficBuild=false){
  if(ref25(modelID()))build25(r,spec,axles)
  else if(i===11)sedan21(r,spec,axles)
  else {shell20(r,spec,axles);face20(parts,spec);mirrors20(parts,spec);finishCab16(r,spec);interior16(parts,spec);tailArt18(parts,spec);rear16(r,spec);vehicle19(r,spec)}
- if(!ref25(modelID())){equipment22(r,spec);style23(r,spec);nepal24(r,spec);frame20(r,spec);lampsFinish21(parts,spec)}compact16(parts,r.shell);addons26(r,spec);details28(r,spec);frameKit31(r,spec,axles);coachwork32(r,spec,trafficBuild);outfitting33(r,spec,trafficBuild)
+ if(!ref25(modelID())){equipment22(r,spec);style23(r,spec);nepal24(r,spec);frame20(r,spec);lampsFinish21(parts,spec)}compact16(parts,r.shell);addons26(r,spec);details28(r,spec);frameKit31(r,spec,axles);coachwork32(r,spec,trafficBuild);outfitting33(r,spec,trafficBuild);fittings34(r,spec,trafficBuild)
  if(trafficBuild)return
+ if(typeof buildFleet46==='function')buildFleet46(r,spec)
  surfaces12()
  pose16(parent)
 }
@@ -291,6 +292,7 @@ function pose16(m){
  hub.rotation.y=active&&z<0&&z< -q.l*.11?active.steer*.39:0
  wheel.rotation.x=-(active?.wheelDist||0)/R
  }
+ incidentWheels38(r.rollers,active)
  for(let {a,panel,start} of r.devices){
  const amount=a===1?+!!(active?.right11||walking&&nearDoor22()):state.k===2?0:active?.door?1:clamp(min(active?.handling||boarding||0,(active?.contract?.line28?4.5:2.65)-(active?.handling||boarding||0))/.42,0,1)
  panel.rotation.y+=((a===1?amount*1.12:i===11?-amount*1.072:0)-panel.rotation.y)*.21
@@ -308,10 +310,11 @@ function pose16(m){
  const damage=active?.damage||0,side=active?.dent||1
  if(r.damage!==damage||r.side!==side){
  r.damage=damage;r.side=side
+ const localized=active?.damage38&&damageProfile38(active)
  const v=r.shell.geometry.attributes.position;v.array.set(r.original)
  if(damage)for(let j=0;j<v.count;j++){
  let x=v.getX(j),y=v.getY(j),z=v.getZ(j),zone=state.k===1?.84:state.k===2?.68:.56,focus=active?.side32||0,fold=clamp((-side*z-q.l/2+zone)/zone,0,1)*min(state.k===2?.23:.36,damage*.008)*(1-.63*min(1,abs(x-focus*w)/max(.38,w)))*(y>q.h*.76?.18:1)
- v.setXYZ(j,x*(1-fold*.14),y+fold*.17*sin(9*x)+fold*.082*cos(25*y),z+side*fold*(.84+.15*cos(y*18+x*9)))
+ v.setXYZ(j,x*(1-fold*.14)-incidentPanelDent38(localized,x,y,z,w,q.l,q.h),y+fold*.17*sin(9*x)+fold*.082*cos(25*y),z+side*fold*(.84+.15*cos(y*18+x*9)))
  }
  v.needsUpdate=true;if(r.shell.geometry.attributes.normal)r.shell.geometry.computeVertexNormals()
  }
@@ -327,6 +330,7 @@ function pose16(m){
  }
  }
  }
+ if(typeof showCustom38==='function')showCustom38()
 }
 // Seal and bench details are inside the glass, never attached to the camera.
 function interior16(g,{i,f,b,d,w,h,top,belt,cap,rake,low,van,bus,truck,pick,c,accent,custom}){

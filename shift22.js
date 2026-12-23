@@ -43,13 +43,11 @@ function life22(){
  if(!walking)return
  walkDrive=turnWalk=0;keys={};mode='pause';mute();syncRadio13()
  const at=atPump(),id=isWorld()?terminal9():-1
- let rows=[['Vehicle inspection','life22detail()']]
+ let rows=[[L('Driver life · food & rest','चालक जीवन · खाना र आराम'),'driverLifeMenu46()'],[L('Vehicle inspection','सवारी जाँच'),'life22detail()']]
  if(state.k===1)rows.push([inside22?'Return to kerb':'Walk the aisle','aisle22()'])
- if(state.k===2)rows.push(['Sleep in cab','break26(0)'])
- if(at||id>=0||tea26())rows.push(['Khaja ghar','diner26()'])
- if(at)rows.push(['Fill 10%','visit22(0)'],['Repair · NPR 100','visit22(1)'],['Wash vehicle','visit22(2)'],['Tea & momo · NPR 45','visit22(3)'],['Lodge rest · NPR 120','visit22(4)'])
- rows.push(['Back to driver','resume()'])
- grid('Driver stop',line('Location',id>=0?stopName(id):at?'Fuel station':'Roadside')+line('Cash',money(state.cash))+(at?'':'Park at a terminal or fuel station to eat, rest or service the vehicle.'),rows)
+ if(at)rows.push([L('Fuel / charge station','इन्धन / चार्ज केन्द्र'),'resume();leaveCab(true);stationOpen45()'])
+ rows.push([L('Back to driver','चालकमा फर्कनुहोस्'),'resume()'])
+ grid(L('Driver stop','चालक विश्राम'),line(L('Location','स्थान'),id>=0?stopName(id):at?'Fuel station':'Roadside')+line('Cash',money(state.cash))+L('Walk to a shop or park at a service stop to eat and rest.','पसल नजिक हिँड्नुहोस् वा बिसौनीमा आराम गर्नुहोस्।'),rows)
 }
 function life22detail(){
  panel(modelName(modelID()),line('Fuel',Math.round(tr.fuel)+'%')+line('Damage',Math.round(tr.damage)+'%')+line('Tyres',Math.round(tr.tyre)+'%')+line('Brake heat',Math.round(tr.heat11)+'°C')+line('Fatigue',Math.round(tr.tired11)+'%'),[['Back','life22()']])
@@ -58,19 +56,7 @@ function aisle22(){
  inside22=!inside22;walkX=inside22?0:-car().w*.5-.78;walkZ=inside22?car().l*.5-1.88:-car().l*.5+1.92
  walkYaw=0;resume()
 }
-function visit22(i){
- if(!walking||!atPump())return
- const cost=[0,100,0,45,120][i]
- if(state.cash<cost)return panel('Driver stop','Insufficient balance',[['Back','life22()']])
- state.cash-=cost
- if(i===0){let add=min(10,100-tr.fuel);tr.fuel+=add;tr.replenished+=add}
- if(i===1){tr.damage=0;tr.tyre=100;tr.flat=false;tr.brakeWear=0;tr.gearWear13=0;tr.temp=68;tr.failed=false;tr.engine=true}
- if(i===2){tr.mud13=0;tr.rinse17=3}
- if(i===3){tr.hunger15=0;tr.tired11=max(0,tr.tired11-20)}
- if(i===4){tr.tired11=0;tr.fatigue=0;tr.heat11=35;tr.clock+=60}
- save();resume();notice(['Fuel added','Repairs complete','Washed','Tea break','Rested'][i])
- if(i===3&&state.audio&&state.voice)talk20('rest22',2,true)
-}
+function visit22(i){if(walking)return driverLifeMenu46()}
 function fleetMenu22(){
  if(state.trip)return choose(0)
  grid('Fleet • 24','Choose a vehicle. Use Special work to start its service.',catalogue.map((v,j)=>[String(j+1).padStart(2,'0')+' · '+modelName(j)+' · '+role24[j]+(seats24[j]?' • '+seats24[j]:''),'choose9('+j+');closePanel()']).concat([['Back','hub10()']]))
@@ -103,10 +89,10 @@ function offersDecor22(c,j,k){
   c.goal=n;c.order[1]=n;c.transfer22=n===15||n===first27+15?'Airport':c.origin>=first27?'City':'Hotel'
   c.distance=Math.round(route8(...junctions[lots[c.origin].id],lots[n].id).distance+125)
  }
- const night=state.time===2||state.time===3&&tr?.clock%360>120&&tr?.clock%360<240
- c.period22=night?'Night':state.time===1?'Peak':'Day'
+ const night=phaseSchedule39().name==='Night',peak=rushHours39()
+ c.period22=night?'Night':peak?'Peak':'Day'
  c.pay22=k%2?'Wallet':'Cash'
- c.gross=10*Math.round((149+c.distance*.46+(c.transfer22?90:0))*(night?1.35:state.time===1?1.2:1)*(modelID()===13?1.24:1)/10)
+ c.gross=10*Math.round((149+c.distance*.46+(c.transfer22?90:0))*(night?1.35:peak?1.2:1)*(modelID()===13?1.24:1)/10)
  c.limit=c.gross+10*(1+k%4)
  return quote31(c,k)
 }

@@ -64,7 +64,7 @@ function runLine28(i,reverse,hails=true){
 function board28(r,c){
  const n=c.index,end=c.order.length-1
  r.pass28=(r.pass28||[]).filter(j=>j>n)
- const room=car().load-r.pass28.length,k=min(room,c.requests28?.includes(r.goal)?1+n%3:1+Math.floor(car().load*(n? .12+.29*((n*13+c.line28)%7)/7:.62)))
+ const room=car().load-r.pass28.length,k=min(room,r.serviceQueue39?.index===n?r.serviceQueue39.board:lineBoardForecast39(r,c))
  let charge=0
  for(let j=0;j<k;j++){
  const to=min(end,n+1+(j*5+n*7+c.line28)%min(5,end-n))
@@ -91,7 +91,7 @@ function sights28(){
  grid('Kathmandu · Landmarks',L('Start at the approach bay. Locations and architecture are approximate.','नजिकको बिसौनीबाट सुरु गर्नुहोस्।'),site28.map((j,k)=>[stopName(j+first27),'go27('+j+','+site28[(k+1)%site28.length]+')']).concat([['Back','valleyMenu27()']]))
 }
 function credits28(){
- panel('Map credits','© OpenStreetMap contributors · ODbL 1.0<br>www.openstreetmap.org/copyright<br>Geofabrik Nepal · 18 Dec 2026 UTC<br>Mapzen terrain · USGS SRTM<br>Poly Haven · Rob Tuytel, Dimitrios Savva, Amal Kumar & Charlotte Baglioni<br>Offline, simplified game routes. Use real navigation for travel. Source database and credits are in assets/osm28.js, footprints29.js, compact30.js, compactLots30.js and MAP-LICENSE.txt. Mapped footprints use simulated façades.',[['Back','valleyMenu27()']])
+ panel('Map credits','© OpenStreetMap contributors · ODbL 1.0<br>www.openstreetmap.org/copyright<br>Geofabrik Nepal · 18 Dec 2026 UTC<br>Mapzen terrain · USGS SRTM<br>Poly Haven · Rob Tuytel, Dimitrios Savva, Amal Kumar & Charlotte Baglioni<br>Offline, simplified game routes. Use real navigation for travel. Source database and credits are in assets/osm28.js, footprints29.js, compact30.js, compactLots30.js and MAP-LICENSE.txt. Mapped footprints use simulated façades. Heritage references: UNESCO Kathmandu Valley World Heritage Site (list/121) and Nepal Tourism Board. Route research: Nepal Department of Roads and the JICA urban transport study. Maps are compressed and representative; no live navigation or photographic replicas.',[['Back','valleyMenu27()']])
 }
 function galaxy28(){
  if(window.safe11)return notice('Compatibility mode is active')
@@ -116,7 +116,7 @@ function hud28(){
  if(r.loaded&&r.waypoint==null&&delta<(short30?74:160)&&r.ann28!==c.index&&state.staff20!==false&&!r.handling){
  if(talk20(crewCalls28.has(goal)?'line28_'+goal:'arrive'+c.index%3,4))r.ann28=c.index
  }
- if(c.due32)timeHud32(r,c)
+ if(c.due32||c.depart39)timeHud32(r,c)
  $('condition').innerHTML+='<br>L'+c.line28+' · '+(c.index+1)+'/'+c.order.length+' · '+money(r.tickets)
  if(r.handling)$('dest').textContent=stopName(r.goal)+' · '+Math.ceil(r.handling)+'s'
  }
@@ -145,14 +145,14 @@ function crew28(t,m){
  conductor28.children[3].rotation.x=h?-1.17+.45*sin(t*.008):-.42
  conductor28.children[4].rotation.z=.28+.18*sin(t*.006)
  fare32(r,c,m,t,door,bus);if(h)for(const p of [...riders10,...queues15])p.visible=false
+ const plan=h>0?(r.serviceQueue39||servicePlan39(r,c)):null;
  for(let [j,o] of boarders28.entries()){
- const length=c.line28?4.5:2.6
- const leaving=end||c.line28&&j<(r.pass28?.filter(i=>i===c.index).length||0)
- const n=c.line28?(end?r.onboard28:4):min(car().load,c.count||1)
- const p=clamp((1-h/length-.052-j*.113)/.57,0,1),a=leaving?1-p:p
- o.visible=h>0&&j<n&&p<1&&(!leaving||p>0)
- if(!o.visible)continue
- place(o,-q.w/2-4.13-j*.91+(4.55+j*.91)*a,(bus?.92:.47)*smooth26((a-.74)/.26),door-(1-a)*(.73+j*.52))
+ const a39=plan&&boardActor39(j,plan,h,r.span32||(c.line28?4.5:2.6));
+ o.visible=!!a39;
+ if(!a39)continue;
+ const {a,leaving}=a39;
+ if(typeof passengerDoorPose48==='function')place(o,...passengerDoorPose48(a,q.w,bus?.92:.47,door,j))
+ else place(o,-q.w/2-4.13-j*.91+(4.55+j*.91)*a,(bus?.92:.47)*smooth26((a-.74)/.26),door-(1-a)*(.73+j*.52))
  o.rotation.y=r.yaw+(leaving?-1:1)*pi/2
  stride10(o,t*.012+j)
  }
@@ -243,7 +243,7 @@ function frame28(t,m){
  const s=.5+.5*sin(tr.x*.012-tr.s*.018+tr.clock*.065)
  sun.intensity*=1-.21*s*s*(.52+.48*wet())
  }
- if(state.time===3)sky.material.uniforms.east10.value=cos(tr.clock*pi/180)
+ if(autoSchedule39(tr))sky.material.uniforms.east10.value=cos((scheduleHour39(tr)-12)*pi/12)
  if(tr.x>14200)sky.material.uniforms.bend18.value=clamp((tr.x-east28)*.000008,-.088,.088)
  }
 }

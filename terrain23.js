@@ -41,7 +41,7 @@ function shoulders23(r,q,off,dt){
  const edge24=off< -24?cut24(r.s).wall-X(r.s):-27
  if(off<edge24+rad){
   const normal=ang(r.s),impact=r.v*sin(r.yaw-normal)
-  if(impact>0&&abs(height(r.s)-height(r.s+1))<1&&!(r.s>=780&&r.s<940||r.s>=2450&&r.s<2680||r.s>=4550&&r.s<4770||r.s>=6630&&r.s<6840||r.s>=9640&&r.s<9870||r.s>=12360&&r.s<12600||r.s>=19100&&r.s<19300||r.s>=26200&&r.s<26400)){
+  if(impact>0&&abs(height(r.s)-height(r.s+1))<1&&!routeBridge45(roadKind,r.s)){
    damage8(impact,cos(normal),-sin(normal))
   }
   r.x=X(r.s)+edge24+rad;r.v*=1-dt*2

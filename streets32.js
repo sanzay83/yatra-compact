@@ -186,24 +186,35 @@ function localLife32(c){
   actor32(c,e.i%4,x,y,z,e.angle,{type:0,e,s,k})
  }
 }
-function hour32(){return state.time===2?23:state.time===1?8:state.time===3?(12+(tr?.clock||0)/15)%24:13}
+function hour32(){return scheduleHour39()}
 function districtTick32(c,t,d){
  if(d>(saver31?202:271)||!c.cast32||state.city28===false){if(c.cast32&&c.was32){for(const a of c.cast32)if(a.o)a.o.visible=false;c.was32=false}return}
  c.was32=true
  let hour=hour32()
  for(const q of c.shop32||[]){
-  if(!q.shutter){
+  // Open shops don't require a closed-shutter GPU object at all. A shutter
+  // still appears immediately on the first frame after a shop closes.
+  q.closed38=hour<q.open||hour>=q.close
+  if(q.closed38&&!q.shutter){
    const o=new T.Mesh(new T.BoxGeometry(3.3,1.58,.11),new T.MeshStandardMaterial({color:0x5a717b,roughness:.86}))
    o.position.set(q.x,q.y+1.63,q.z+.78);o.userData.shutter32=true;c.g.add(o);q.shutter=o
   }
-  q.shutter.visible=hour<q.open||hour>=q.close
+  if(q.shutter)q.shutter.visible=q.closed38
  }
  for(const a of c.cast32){
   const near=abs(a.x-tr.x)<88&&abs(a.z+tr.s)<88
   if(!near||state.eco||saver31&&a.type===0){if(a.o)a.o.visible=false;continue}
   if(!a.o)a.o=stock28(a.style,c.g,a.x,a.y,a.z,a.yaw)
   const o=a.o,r=tr.clock
-  o.visible=true
+  const shop=a.type>=2?c.shop32?.find(q=>q.x===a.x):null
+  o.visible=!shop?.closed38
+  if(!o.visible)continue
+  // Lightweight cosmetic actor LOD only. Nearby people and the actual
+  // road users/signals remain full-rate, independent of this cadence.
+  const far=max(abs(a.x-tr.x),abs(a.z+tr.s))>51
+  const pressure=state.adapt&&(scale19<.83||load13>26)
+  if(far&&pressure&&Number.isFinite(a.lastPose38)&&t>=a.lastPose38&&t-a.lastPose38<90)continue
+  a.lastPose38=t
   if(a.type===0){
    let p=(r*1.13+a.e.i)%20,forward=p<10
    o.position.set(...lineSide28(a.e,a.s+(forward?p:20-p)-5,a.k,.072));o.rotation.y=a.yaw+(forward?0:pi);stride10(o,r*7.35)
@@ -211,8 +222,6 @@ function districtTick32(c,t,d){
    const q=.24*sin(r*.49-a.j*.4)
    o.position.x=a.x+q*cos(a.yaw);o.position.z=a.z-q*sin(a.yaw);o.rotation.y=a.yaw+.23*sin(r+a.j)
   }else{
-   const q=c.shop32.find(q=>q.x===a.x)
-   o.visible=!q?.shutter.visible
    let pass=(1+sin(r*1.8+a.phase+(a.type===2?0:.91)))*.5
    o.children[3].rotation.x=-.22-pass*1.07;o.children[4].rotation.x=-.45-pass*.62
    if(a.type===3){o.position.z=a.z+(r%10>6?min(r%10-6,10-r%10)*.62:0);if(r%10>6)stride10(o,r*6)}
@@ -282,7 +291,7 @@ function levelMove32(r){
   const d=decks29[previous||r.deck29]
   if(!d)return
   const p=project29(d,r.x,-r.s)
-  if(p.d<17&&abs(offset29(d,p.s))>.19)r.deck29=previous
+  if(p.d<17+Math.min(1.4,(typeof car==="function"?car().w:2)*.5)&&abs(offset29(d,p.s))>.14)r.deck29=previous
  }
 }
 const districtSigns32=[

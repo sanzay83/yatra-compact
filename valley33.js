@@ -83,7 +83,8 @@ function mirrorBudget33(t){
  if(!cab.visible||!tr)return
  if(mirrorTick<0||!state.adapt&&!saver31&&!state.eco){renderRear(t);sideViews(t);return}
  const low=saver31||state.eco||scale19<.81||load13>27
- const dt=low?278:state.quality<2?176:115
+ const maneuver=tr.rev||abs(tr.v)<3&&abs(tr.steer)>.2
+ const dt=maneuver?(low?177:110):low?330:state.quality<2?203:145
  if(t-rearTime>dt&&t-mirrorTick<=t-rearTime+(low?130:60)){renderRear(t);if(t===rearTime)return}
  if(!low||t-mirrorTick>152)sideViews(t)
 }

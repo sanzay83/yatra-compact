@@ -9,7 +9,8 @@ function mapPanel19(){
  const box=$('atlas'),el=$('chart'),note=box.querySelector('span')
  box.classList.add('large19')
  atlas19={x:tr.x,z:-tr.s,zoom:1}
- const route=guide8
+ let lastPan43=-Infinity,routeState43='',routeResult43=null
+ const route=()=>{const key=[tr.x,tr.s,tr.yaw,tr.goal,tr.closed,tr.deck29,tr.wideRoute48].join('|');if(key!==routeState43){routeState43=key;routeResult43=guide8()}return routeResult43}
  function redraw(){
   if(!atlas8)return
   let w=Math.round(innerWidth*1.68),h=Math.round(innerHeight*1.68*.866)
@@ -26,7 +27,7 @@ function mapPanel19(){
   c.fillText('YATRA   /   '+(g.dist/1000).toFixed(2)+' km   →   '+stopName(tr.goal),18,30,w*.61)
   c.textAlign='right';c.fillStyle='#ffce75'
   c.fillText(tr.closed>=0?'×   '+tr.event15+'  •  '+L('Detour','वैकल्पिक मार्ग'):g.text,w-18,30,w*.35)
-  note.textContent='© OpenStreetMap contributors · ODbL · openstreetmap.org/copyright'
+  note.textContent='© OpenStreetMap contributors · ODbL · openstreetmap.org/copyright'+(typeof routeLabel48==='function'?' · '+routeLabel48(tr):'')
   $('zoom19').textContent=atlas19.zoom===.05?'All':atlas19.zoom+'×'
  }
  const zoomIn=()=>{atlas19.zoom=atlas19.zoom===4?.05:atlas19.zoom===.05?.25:atlas19.zoom*2;if(atlas19.zoom===.05){atlas19.x=balanced31?5650:short30?3570:16600;atlas19.z=balanced31?780:short30?435:2200}else if(atlas19.zoom===.25){atlas19.x=tr.x;atlas19.z=-tr.s};redraw()}
@@ -48,7 +49,7 @@ function mapPanel19(){
   const {s}=mapTransform19(el.width,el.height)
   atlas19.x=clamp(drag[2]-dx*el.width/el.clientWidth/s,-1080,balanced31?12700:short30?8400:34900)
   atlas19.z=clamp(drag[3]-dy*el.height/el.clientHeight/s,balanced31?-4020:short30?-2500:-11500,balanced31?5460:short30?3400:15900)
-  redraw()
+  if(performance.now()-lastPan43>=40){lastPan43=performance.now();redraw()}
  }
  el.onpointercancel=el.onlostpointercapture=()=>{drag=null}
  el.onpointerup=e=>{
@@ -60,7 +61,7 @@ function mapPanel19(){
    lots.forEach((v,i)=>{let d=dist8(mx,my,x+v.x*s,y+v.z*s);if(d<best){best=d;pick=i}})
    if(pick>=0&&my>44){setPin9(pick);redraw()}
   }
-  drag=null
+  if(drag[5])redraw();drag=null
  }
  atlas19.redraw=redraw;redraw()
 }

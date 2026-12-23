@@ -185,7 +185,7 @@ function dock32(){
  if(key===lastDock32)return
  lastDock32=key
  const zones=list.map(id=>$(id)).filter(b=>b&&!b.hidden&&b.offsetWidth).map(b=>b.getBoundingClientRect())
- const W=max(el.offsetWidth,208),H=max(35,el.offsetHeight)
+ const W=max(el.offsetWidth,208),H=max(35,el.offsetHeight)+18
  for(const dy of [12,55,98,141,185])for(const k of [.536,.5,.45,.60,.38,.67]){
   const x=innerWidth*k,y=innerHeight-dy-H
   if(y<innerHeight*.42||zones.some(p=>p.left<x+W/2+3&&p.right>x-W/2-3&&p.top<y+H+4&&p.bottom>y-4))continue

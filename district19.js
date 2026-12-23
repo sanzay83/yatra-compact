@@ -19,6 +19,7 @@ function start19(i){
  if(i===4){
   let e=roads[82];[x,,z]=coords15(e,51,2.02);yaw=e.angle+pi
  }
+ if(!state.trip&&!canDrive41())return vehicle35(modelID());
  state.trip={network:true,free:true,owner:!!owned()?.active,loaded:false,s:-z,x,yaw,goal,visited:{},fuel:100,slides:[],gross:0,start19:i}
  start();notice(name)
 }

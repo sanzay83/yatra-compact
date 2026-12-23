@@ -20,6 +20,7 @@ const variantSpecs=catalogue.map(([en,np,k,load,hz,c,w,l,h,acc,top],i)=>i<3?spec
 let showroom=false,zoom9=1,elevation9=0,defaultChildren=fleet.map(g=>g.children.slice()),running9=null
 const custom9=[]
 function choose9(i){
+ if(!canDrive41(i)&&state.career35)return vehicle35(i)
  if(state.trip)return choose(0)
  state.variant=i>2?i:0;state.k=catalogue[i][2];zoom9=1;refresh();save()
 }

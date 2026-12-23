@@ -24,7 +24,7 @@ function ignition(){
  if(stating)return
  if(!tr.engine&&tr.temp>=100)return notice(L('Cool below 100°C','पहिले चिस्याउनुहोस्'))
  if(tr.engine){tr.stop32=.49;tr.engine=false;cruise=false;mute();tone(83,.4,.08)}
- else{initSound();if(heavy17())tr.air=min(tr.air,64);stating=.88;for(let i=0;i<4;i++)setTimeout(()=>tone(70+i*10,.2,.09,'sawtooth'),i*160)}
+ else{if(typeof starterOK48==='function'&&!starterOK48(tr))return;initSound();if(heavy17())tr.air=min(tr.air,64);stating=.88;for(let i=0;i<4;i++)setTimeout(()=>tone(70+i*10,.2,.09,'sawtooth'),i*160)}
 }
 function cabPanel(){
  if(mode!=='drive'||boarding||walking||tr.handling||tr.pump11>0)return
@@ -33,6 +33,7 @@ function cabPanel(){
  [L('Seat, mirrors & switches','सिट र ऐना'),'show("cabTools",false);pause();cabMenu32()'],
  ...([1,7,15,18].includes(modelID())?[[tr.baggage32?'Close luggage bay':'Open luggage bay','luggage32();cabPanel()']]:[]),
  [L('Driver console','ड्राइभर प्यानल'),'console22()'],
+ ...(typeof driveSetup48==='function'?[[L('Drivetrain settings','सवारी नियन्त्रण'),'show(\"cabTools\",false);pause();driveSetup48()']]:[]),
  [L('♫ Radio','♫ रेडियो'),'open13()'],
  [stating?L('Starting…','सुरु हुँदै'):tr.engine?L('Engine stop','इन्जिन बन्द'):L('Ignition','इन्जिन सुरु'),'ignition();cabPanel()'],
  [L('Wipers','वाइपर')+' • '+L(['OFF','AUTO','FAST'][wipe],['बन्द','स्वतः','छिटो'][wipe]),'wipe=(wipe+1)%3;cabPanel()'],
@@ -42,7 +43,7 @@ function cabPanel(){
  [L('Seat +','सिट +'),'adjustSeat(.07)'],[L('Seat −','सिट −'),'adjustSeat(-.07)'],
  [L('FOV','दृश्य')+' '+state.fov+'°','state.fov=state.fov>=75?45:state.fov+5;save();cabPanel()'],
  [L('Horn','हर्न')+' '+(state.horn+1),'state.horn=(state.horn+1)%3;honk();save();cabPanel()'],
- [L('Nepali voice','नेपाली आवाज')+' · '+(state.voice&&state.audio?L('On','चालु'):L('Off','बन्द')),'voiceMenu20(true)'],
+ [L('Voice packs','आवाज प्याक')+' · '+(state.voice&&state.audio?L('On','चालु'):L('Off','बन्द')),'voiceMenu20(true)'],
  [L('Brakes ','ब्रेक ')+Math.round(100-tr.brakeWear)+'%','notice(L("Service at a fuel station","पम्पमा मर्मत गर्नुहोस्"))'],
  [L('Mirrors','ऐना')+' '+state.mirror+'°','state.mirror=state.mirror>=15?-15:state.mirror+5;save();cabPanel()'],
  ...cab11(),...(tr.flat?[[L('Fit spare','जगेडा टायर'),'spare()']]:[]),
@@ -53,8 +54,10 @@ function cabPanel(){
 function adjustSeat(d){state.seats[state.k]=clamp(state.seats[state.k]+d,-.28,.42);notice(L('Seat ','सिट ')+Math.round(state.seats[state.k]*100)+L(' cm',' सेमि'));save()}
 function leaveCab(instant=false){
  if(tr.dump26)return
+ if(!walking&&instant!==true&&!lesson&&!tr.hand)return notice(L('Apply parking brake before exiting','बाहिरिनुअघि पार्किङ ब्रेक लगाउनुहोस्'))
  if(instant!==true&&walking&&!inside22&&Math.hypot(walkX-car().w/2-.65,walkZ+car().l*.28)<2.8){
  if(!step26)step26={enter:true,t:0,x:walkX,z:walkZ};return}
+ if(instant!==true&&walking&&!inside22)return notice(L('Walk back to the driver door','चालकको ढोकासम्म फर्कनुहोस्'))
  step26=null
  if(tr.pump11>0||tr.handling||tr.over10)return
  if(mode!=='drive'||boarding||abs(tr.v)>.21)return notice(L('Stop the vehicle first','पहिले रोक्नुहोस्'))
@@ -136,7 +139,7 @@ function pacing(t){
  if(t+.8<deadline){requestAnimationFrame(draw);return false}
  deadline=deadline>0&&t-deadline<ms*.85?deadline+ms:t+ms
  frames++
- if(t-stamp>=1000){$('fps').textContent=Math.round(1000*frames/(t-stamp))+' FPS'+(saver31?' · Power save':'')+' · '+renderer.domElement.width+'px · '+renderer.info.render.calls+' draws'+(isWorld()?' · '+active28.size+' cells':'')+(performance.memory?.usedJSHeapSize?' · '+Math.round(performance.memory.usedJSHeapSize/1048576)+' MB JS':' · '+renderer.info.memory.textures+' tex');tune(1000*frames/(t-stamp),t);stamp=t;frames=0}
+ if(t-stamp>=1000){$('fps').textContent=Math.round(1000*frames/(t-stamp))+' FPS'+(saver31?' · Power save':'')+' · '+renderer.domElement.width+'px · '+renderer.info.render.calls+' draws'+(isWorld()?' · '+active28.size+' cells':'')+(performance.memory?.usedJSHeapSize?' · '+Math.round(performance.memory.usedJSHeapSize/1048576)+' MB JS':' · '+renderer.info.memory.textures+' tex');perfSample42(1000*frames/(t-stamp));tune(1000*frames/(t-stamp),t);stamp=t;frames=0}
  show('fps',state.monitor===1)
  return true
 }
@@ -231,7 +234,7 @@ function wrapPreview(){
 }
 function workshop(){
  let w=state.wraps[modelID()]
- panel(L('Workshop','कार्यशाला'),'<div id="wrapPaint" class="paints">'+paints.map((a,i)=>'<button style="background:#'+a.toString(16).padStart(6,'0')+'" onclick="delete state.wraps[modelID()].rgb17;state.wraps[modelID()].color='+i+';refresh();save()">●</button>').join('')+'</div><p>'+L('Plate','नम्बर')+' <input id="plate" maxlength="16" placeholder="बा २ ख ०१"></p><p>'+L('Side sticker','स्टिकर')+' <input id="sticker" maxlength="24" placeholder="शुभ यात्रा"></p>',[[L('Save design','सुरक्षित गर्नुहोस्'),'storeWrap()'],[L('Reset','रिसेट'),'state.wraps[modelID()]={};refresh();save();closePanel()']])
+ panel(L('Workshop','कार्यशाला'),'<div id="wrapPaint" class="paints">'+paints.map((a,i)=>'<button style="background:#'+a.toString(16).padStart(6,'0')+'" onclick="delete state.wraps[modelID()].rgb17;state.wraps[modelID()].color='+i+';refresh();save()">●</button>').join('')+'</div><p>'+L('Plate','नम्बर')+' <input id="plate" maxlength="16" placeholder="बा २ ख ०१"></p><p>'+L('Side sticker','स्टिकर')+' <input id="sticker" maxlength="24" placeholder="शुभ यात्रा"></p>',[[L('Vehicle style','सजावट र हर्न'),'customization38()'],[L('Save design','सुरक्षित गर्नुहोस्'),'storeWrap()'],[L('Reset','रिसेट'),'state.wraps[modelID()]={};refresh();save();closePanel()']])
  $('plate').value=w.plate||'';$('sticker').value=w.sticker||''
 }
 function storeWrap(){let w=state.wraps[modelID()];w.plate=$('plate').value.trim();w.sticker=$('sticker').value.trim();refresh();save();closePanel()}

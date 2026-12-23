@@ -22,7 +22,8 @@ function approach29(id,dir){
  goal=lots.findIndex(v=>v.en===(id===1?'Kalanki Mandir':'Lamatar'))
  if(goal<0)goal=first27+(id===1?181:141)
  }
- const s=sign===1?16:e.l-16,k=sign*(e.narrow?1.9:2.32)
+ const inset=Math.min(16,e.l*.38),s=sign===1?inset:e.l-inset,k=sign*(e.narrow?1.9:2.32)
+ if(!state.trip&&!canDrive41())return vehicle35(modelID());
  state.trip={network:true,osm28:true,layers29:true,deck29:dir?id:0,free:true,owner:!!owned()?.active,loaded:false,x:e.x+s*e.dx+k*e.dz,s:-(e.z+s*e.dz-k*e.dx),yaw:e.angle+(sign>0?pi:0),goal,visited:{...prev?.visited},fuel:prev?.fuel??100,slides:[],gross:0,ring27:0,closed:-1}
  start();notice((id===1?'Kalanki':'Gwarko')+' → '+stopName(goal))
 }

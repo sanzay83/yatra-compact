@@ -41,13 +41,10 @@ function cab11(){
  let rows=[['Road log','log17()'],['Wash at station','wash17()'],toggle('Driver door','चालकको ढोका','right11'),toggle('Rear door','पछाडिको ढोका','rear11'),
  toggle('Diff lock','डिफ लक','lock11'),[L('Inspect','जाँच'),'inspect11()']]
  if(isWorld()&&!freight9())rows.push([L("Passenger feedback","यात्रु प्रतिक्रिया"),"ratings15()"]);if(isWorld()&&!freight9())rows.push([L('Tickets','टिकट'),'ledger11()'])
- if(!isWorld())rows.push([L('Rest 1 min','१ मिनेट आराम'),'rest11()'])
+ if(!lesson)rows.push([L('Driver life · food & rest','चालक जीवन · खाना र आराम'),'rest11()'])
  return rows
 }
-function rest11(){
- if(abs(tr.v)>.2)return notice(L('Stop first','पहिले रोक्नुहोस्'))
- tr.clock+=60;tr.tired11=0;tr.heat11=35;tr.comfort=100;save();show('cabTools',false);notice(L('Rested','आराम पूरा'))
-}
+function rest11(){return driverLifeMenu46()}
 function flip11(k){
  if(abs(tr.v)>.2||tr.handling||tr.pump11>0)return notice(L('Stop first','पहिले रोक्नुहोस्'))
  tr[k]=!tr[k];cruise=false;tr.v=0;save();cabPanel()
@@ -123,7 +120,7 @@ function limit11(a,i,id,d,v){
  if(i&&dist8(a.x,a.z,tr.x,-tr.s)<16&&a.speed<1&&abs(tr.v)<1&&tr.clock>(tr.horn11||7)){
  tone(315+i*4,.22,.045);tr.horn11=tr.clock+9
  }
- return v*(state.time===2||state.time===3&&cos(tr.clock*pi/180)<-.3?.78:1)
+ return v*(phaseSchedule39(scheduleHour39(tr)).name==='Night'?.78:1)
 }
 function police11(road){
  if(road.e.i!==12||abs(road.s-145)>35||road.d>9||tr.post11)return ''

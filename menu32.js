@@ -14,7 +14,7 @@ function routeButton32(){
  }
 }
 function busy32(){
- grid(L('Active shift','यात्रा जारी छ'),modelName(modelID())+' · '+L('Finish the shift before starting another job or changing maps.','नयाँ यात्रा सुरु गर्न हालको यात्रा सक्नुहोस्।'),[[L('Continue shift','जारी राख्नुहोस्'),'start()'],[L('Back','फर्कनुहोस्'),'return32()'],[L('Leave job…','काम छोड्नुहोस्…'),'choose(0)']])
+ grid(L('Active shift','यात्रा जारी छ'),modelName(modelID())+' · '+L('Finish the shift before starting another job or changing maps.','नयाँ यात्रा सुरु गर्न हालको यात्रा सक्नुहोस्।'),[[L('Continue shift','जारी राख्नुहोस्'),'start()'],[L('Back','फर्कनुहोस्'),'return32()'],[L('Leave job…','काम छोड्नुहोस्…'),'endShiftPrompt45()']])
 }
 function careerRoute32(){
  if(state.region||!routeOK24(modelID(),0))return dispatch()
@@ -35,7 +35,7 @@ function return32(){
  nav32.pop()
  const prev=nav32.at(-1)
  if(prev){const y=prev.scroll;prev.fn(...prev.args);$('panel').scrollTop=y;return}
- if(mode==='pause')resume();else if(mode==='result')menu();else closePanel()
+ if(mode==='pause'){main35();return;}else if(mode==='result')menu();else closePanel()
 }
 function reopenPause32(){
  if(mode==='pause'){mode='drive';pause()}
@@ -50,12 +50,12 @@ function androidBack32(){
 }
 let activePanel32=null
 function setupBack32(){
- for(const name of ('display33 handling33 map33 hub10 busMenu28 lineMenu28 crossings29 plan27 sights28 credits28 settings11 voiceMenu20 advanced9 brief10 base9 ledger22 centre31 renderMenu31 controlMenu31 transfer31 office31 livery31 company career fleetMenu22 workshop studio11 dispatch dispatch24 console22 scaleMenu30 valleyMenu27 list21 board9 duty22 emergency31 profiles history10 records10 fleet10 backups10 ledger26 toursMenu10 tours19 schoolMenu options guide pick27 preflight busy32 cabMenu32 depot32 used32 custom32 licences32 reports32 schedule32 yardInfo32').split(' ')){
+ for(const name of ('expansionMenu48 parkingMenu48 businessMenu48 driveSetup48 cabinMenu48 convoyMenu48 controlSetup48 replayMenu48 modMenu48 sandboxMenu48 licenceMenu42 premiumBoard42 premiumOffer42 maintenance42 maintenanceConfirm42 planMenu41 rentalHistory41 chooseClock42 corridorMenu44 corridorGuide44 company38 companyVehicle38 companyBook38 incidentMenu38 history35 main35 work35 garage35 market35 vehicle35 rentalAsk41 driver35 settings35 job35 roadbook34 papers34 inspection34 report34 journeys34 parking34 conditions34 tiltMenu34 display33 handling33 map33 hub10 busMenu28 lineMenu28 crossings29 plan27 sights28 credits28 settings11 voiceMenu20 advanced9 brief10 base9 ledger22 centre31 renderMenu31 controlMenu31 transfer31 office31 livery31 company career fleetMenu22 workshop studio11 dispatch dispatch24 console22 scaleMenu30 valleyMenu27 list21 board9 duty22 emergency31 profiles history10 records10 fleet10 backups10 ledger26 toursMenu10 tours19 schoolMenu options guide pick27 preflight busy32 cabMenu32 depot32 used32 custom32 licences32 reports32 schedule32 yardInfo32').split(' ')){
   const f=window[name];if(typeof f!=='function')continue
   const enter=function(...args){
    const parent=activePanel32
    if(parent&&nav32.at(-1)?.fn===parent)nav32.pop() // A redirected screen never appeared.
-   const keep=['plan27','lineMenu28','brief10','pick27','voiceMenu20'].includes(name)
+   const keep=['vehicle35','rentalAsk41','corridorGuide44','maintenance42','maintenanceConfirm42','premiumOffer42','planMenu41','job35','plan27','lineMenu28','brief10','pick27','voiceMenu20'].includes(name)
    const params=keep?args.filter(a=>['number','string','boolean'].includes(typeof a)):name==='career'?[args[0]||0]:[]
    remember32(enter,params);activePanel32=enter
    try{return f.apply(this,args)}finally{activePanel32=parent}

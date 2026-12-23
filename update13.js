@@ -2,7 +2,10 @@
 // already reversed for rotation 270. Positive steering in Yatra turns left.
 function tilt(v){
  if(!Number.isFinite(v))return
- raw22=v;v-=typeof state==='undefined'?0:(state.zero22||0);tiltInput=-Math.sign(v)*clamp((abs(v)-deadZones31[state.dead31??1])*tiltGains31[state.response31??1],0,1)
+ raw22=v;recordTilt34(v)
+ const goal=steeringTilt34(v,state.zero22||0,deadZones31[state.dead31??1],tiltGains31[state.response31??1])
+ tiltInput=goal===0?0:tiltInput+.58*(goal-tiltInput)
+ updateTiltReadout34(tiltInput)
 }
 function browserTilt13(beta,angle){
  if(!window.androidMotion&&Number.isFinite(beta))
@@ -11,15 +14,20 @@ function browserTilt13(beta,angle){
 // Approximate kerb mass, payload and longitudinal centre of mass for each model.
 const mass13=[[2150,1000],[7900,3600],[6200,9500],[5100,2600],[9300,4100],[8200,21000],[2190,1550],[11500,3500],[10200,3400],[7500,9500],[2600,1800],[1120,275]]
 function chassis13(r,dt,spd){
- const [tare,payload]=mass13[modelID()],load=r.loaded?freight9()?payload:passengers24(r)*73:0
+ const [tare,payload]=mass13[modelID()],defaultLoad=r.loaded?freight9()?payload:passengers24(r)*73:0
+ const extraLoad=typeof payloadMass48==='function'?payloadMass48(r,defaultLoad):defaultLoad
+ const load=Number.isFinite(extraLoad)?clamp(extraLoad,0,payload*1.2):defaultLoad
  r.mass13=tare+load
- r.front13=clamp(.52-.29*load/r.mass13-(r.acc13||0)*.026,.23,.77)
+ const cg=heavy17()?.030:.022
+ const targetFront=clamp(.52-.29*load/r.mass13-(r.acc13||0)*(lesson?.026:cg),.23,.77)
+ // Axle load response has finite settling time and is damped on rough roads.
+ r.front13=lesson||state.assist33?targetFront:(r.front13??targetFront)+(targetFront-(r.front13??targetFront))*(1-Math.exp(-dt*(heavy17()?9.0:12.0)))
  const worn=1-clamp((r.tyre??100)/100,0,1)
- const water=wet()*(state.weather===4?1:.73)
+ const water=lesson?wet()*(state.weather===4?1:.73):clamp(roadGripWater45(r.s,r)*.65+puddleDepth45(r)*.55,0,1)
  r.aqua13=water*clamp((spd-17+5*worn+(r.loaded?.7:0))/9,0,1)
  r.grip13=(1-.55*r.aqua13)*(1-.22*worn)*(1-.17*abs(r.front13-.5))
  const manual=state.gears===2
- r.coupling13=manual?clamp((r.coupling13??1)+dt*(keys.clutch?-9:2.1),0,1):1
+ r.coupling13=manual?clamp((r.coupling13??1)+dt*(keys.clutch?-9:(typeof d48active==='function'&&d48active()?2.45/(1+load/tare*.35):2.1)),0,1):1
  r.bite13=manual?clamp((r.coupling13-.32)/.55,0,1):1
  r.gearWear13??=0
  r.mud13=clamp((r.mud13||0)+dt*spd*(r.loose11||!isWorld()&&dirt(r.s)?.00056:.000016+wet()*.000056),0,1)
@@ -40,7 +48,9 @@ function steering13(r,input,spd,dt){
  const sense=[.7,1,1.3,1.6][state.sense]
  const resistance=1/(1+spd*.012+(r.mass13>12000?.07:0))
  const speed=input?6*sense*resistance:[3,6,11][state.center]*(1+spd*.022)*r.grip13
- r.steer+=(clamp(input*sense,-1,1)-r.steer)*min(1,dt*speed)
+ const d=r.damage38
+ const pull=!lesson&&!state.assist33&&d&&spd>1.0&&Math.abs(input)<.45?clamp(((d.tyreR||0)-(d.tyreL||0))*.00055,-.045,.045)*min(1,spd/8):0
+ r.steer+=(clamp(input*sense+pull,-1,1)-r.steer)*min(1,dt*speed)
 }
 const springs13=new WeakMap()
 function spring13(p,offset){
@@ -56,6 +66,11 @@ function spring13(p,offset){
 }
 function trailer13(r,dt){
  const angle=abs(r.hitch)
+ if(typeof d48active==='function'&&d48active()&&Number.isFinite(angle)){
+  const load=load26(r),risk=clamp((angle-.45)/.64,0,1)
+  r.hitchStress48=risk
+  if(risk>0&&abs(r.v)>2.0)r.v*=max(.98,1-dt*risk*(.38+.44*load))
+ }
  if(angle>1.09){
  if(!r.fold13)notice(L('Trailer angle • pull forward','ट्रेलर • अगाडि बढ्नुहोस्'))
  r.fold13=true

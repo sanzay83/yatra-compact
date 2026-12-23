@@ -17,15 +17,16 @@ function shelf24(s,t){
   for(let p of [u[0],v[0],u[1],u[1],v[0],v[1]])point(...p)
  }
  const line=(x,h)=>[s,t].map((p,j)=>[x(p,j?B:A),h(p,j?B:A),-p])
- const far=line((p,b)=>b.wall-47,(p,b)=>height(p)+24+8*sin(p/30))
+ const hillHeight=p=>(24+8*sin(p/30))*(1-bpPlain45(roadKind,p));
+ const far=line((p,b)=>b.wall-47,(p,b)=>height(p)+hillHeight(p))
  const wall=line((p,b)=>b.wall,(p,b)=>b.y)
  const lot=line(p=>X(p)-7.4,(p,b)=>b.y)
- surface(0x406847,line(p=>X(p)-230,p=>height(p)-25),far)
- if(roadKind===4||roadKind===3)surface(0x547341,far,wall)
+ surface(0x406847,line(p=>X(p)-230,p=>height(p)-25*(1-bpPlain45(roadKind,p))-.2*bpPlain45(roadKind,p)),far)
+ if(roadKind===4||roadKind===3||bpPlain45(roadKind,s)>.85)surface(0x547341,far,wall)
  else{
  let edge=wall
  for(let i=0;i<6;i++){
- const level=(p,b,j)=>b.y+(height(p)+24+8*sin(p/30)-b.y)*j/6
+ const level=(p,b,j)=>b.y+(height(p)+hillHeight(p)-b.y)*j/6
  const lip=line((p,b)=>b.wall-7.84*i-1.9,(p,b)=>level(p,b,i+1))
  const bed=i===5?far:line((p,b)=>b.wall-7.84*(i+1),(p,b)=>level(p,b,i+1))
  surface(0x71583c,lip,edge);surface([0x849940,0x9da44b,0x627f36][i%3],bed,lip);edge=bed

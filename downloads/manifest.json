@@ -1,0 +1,23 @@
+{
+  "filename": "Yatra-4.1.0.apk",
+  "sha256": "ce31b6256b67816be72e240c5a367bc194561aceaa2fc6a90f3546b23fda9249",
+  "size": 33307965,
+  "parts": [
+    {
+      "path": "Yatra-4.1.0.part-00.bin",
+      "size": 9000000
+    },
+    {
+      "path": "Yatra-4.1.0.part-01.bin",
+      "size": 9000000
+    },
+    {
+      "path": "Yatra-4.1.0.part-02.bin",
+      "size": 9000000
+    },
+    {
+      "path": "Yatra-4.1.0.part-03.bin",
+      "size": 6307965
+    }
+  ]
+}

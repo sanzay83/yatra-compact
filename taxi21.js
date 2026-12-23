@@ -3,6 +3,7 @@ let offers21=[],page21=0
 const names21=[['Asha','आशा'],['Nabin','नवीन'],['Pema','पेमा'],['Suman','सुमन'],['Rita','रीता'],['Amrit','अमृत'],['Tara','तारा'],['Milan','मिलन'],['Binita','बिनिता'],['Sujan','सुजन']]
 const guest21=c=>L(...names21[c.guest])
 function rides21(next=false,base=null){
+ if(!state.trip&&(!taxi22(modelID())&&!canDrive41(11)||taxi22(modelID())&&!canDrive41()))return vehicle35(taxi22(modelID())?modelID():11);
  if(state.trip&&!remote22)return busy32()
  if(next)page21++
  const home=remote22?lots.reduce((a,b,i)=>dist8(tr.x,-tr.s,b.x,b.z)<dist8(tr.x,-tr.s,lots[a].x,lots[a].z)?i:a,0):base??(next?offers21[0]?.home:null)??state.drop21??0,serial=page21+(state.rides21||0)
@@ -31,7 +32,7 @@ function bid21(i,add=0,send=false){
  personality32(c);remember32(bidBack32,[i])
  const fare=c.gross+add,offered=send?min(fare,c.limit):c.gross
  let msg=send?(fare>c.limit?L('Passenger counteroffer','यात्रुको प्रतिप्रस्ताव'):L('Passenger accepted','यात्रुले स्वीकार गर्नुभयो')):L('Passenger offer','यात्रुको प्रस्ताव')
- let d=line('Rider',moods32[c.mood32][0])+'<span class="bubble22">'+guest21(c)+' · '+(send?(fare>c.limit?'Could we settle on '+money(offered)+'?':'That works. See you there!'):'Please pick us up at '+stopName(c.origin)+'.')+'</span>'+line(L('Pick up','चढाउने'),stopName(c.origin))+line(L('Drop off','ओराल्ने'),stopName(c.goal))+line(msg,money(offered))+line('Offer valid for',Math.max(0,Math.ceil((c.expires31-Date.now())/1000))+' s')
+ let d=line('Rider',moods32[c.mood32][0])+'<span class="bubble22">'+guest21(c)+' · '+(send?(fare>c.limit?'Could we settle on '+money(offered)+'?':'That works. See you there!'):'Please pick us up at '+stopName(c.origin)+'.')+'</span>'+line(L('Pick up','चढाउने'),stopName(c.origin))+line(L('Drop off','ओराल्ने'),stopName(c.goal))+line(msg,money(offered))+line(L('Estimated running cost','अनुमानित खर्च'),money(estimated35(c.distance)))+line('Offer valid for',Math.max(0,Math.ceil((c.expires31-Date.now())/1000))+' s')
  let choices=[[L('Drive · ','चलाउनुहोस् · ')+money(offered),'take21('+i+','+offered+')'],[L('Other requests','अन्य अनुरोधहरू'),'list21()']]
  if(!send){
   d+=line(L('Your fare','तपाईंको भाडा'),money(fare))
@@ -49,6 +50,8 @@ function take21(i,fare){
   remote22=false;offers21=[];tr.care31=100;tr.start31=tr.clock;tr.issue31=0;tr.contract=c;tr.gross=c.gross;tr.goal=c.origin;tr.free=false;tr.loaded=false;tr.waypoint=null;tr.fines=tr.tickets=0;tr.replenished=tr.fixed=0;tr.closed=-1;tr.daily=null
   resume();save();updateHUD();return
  }
+ if(!taxi22(modelID())&&!canDrive41(11))return vehicle35(11)
+ if(taxi22(modelID())&&!canDrive41())return vehicle35(modelID());
  if(!taxi22(modelID()))choose9(11)
  state.trip={...quoteTrip(),network:true,free:false,owner:!!owned()?.active,s:-v.z,x:v.x,yaw:v.yaw27??v.a*pi/2,contract:c,loaded:false,goal:c.origin,visited:{},fuel:100,slides:[],gross:c.gross,closed:-1}
  offers21=[];start();save()

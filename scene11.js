@@ -103,7 +103,7 @@ function frame11(t,m){
  if(running9)for(let o of running9.wheels)o.position.y-=lift
  else for(let a of m.userData.axles)a.pivot.position.y-=lift
  driver11.visible=!!r&&!walking
- if(riders11){riders11.visible=!!r?.loaded;riders11.children.forEach((p,j)=>p.visible=j<passengers24(r))}
+ if(riders11){renderSeated39(r,riders11,t);if(typeof boardingSeats48==='function')boardingSeats48(r,riders11)}
  right11.rotation.y+=((r?.right11?1.22:0)-right11.rotation.y)*.14
  right11.visible=right11.rotation.y>.025
  back11.rotation.x+=((r?.rear11||r?.handling&&freight9()?-1.42:0)-back11.rotation.x)*.17

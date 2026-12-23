@@ -12,7 +12,7 @@ function toggleRoute(){
 function options(){
  const w=[L('Clear','सफा'),L('Rain','वर्षा'),L('Fog','कुहिरो'),L('Changing','परिवर्तनशील'),L('Monsoon','मनसुन')]
  panel(L('Drive setup','सेटिङ'),L('Settings apply immediately and are saved.','सेटिङ स्वतः सुरक्षित हुन्छ।'),[
- [L('Driver console','ड्राइभर प्यानल'),'console22()'],[L('Nepali voice','नेपाली आवाज'),'voiceMenu20(false)'],[L('Flagship','उच्चतम')+' · '+(state.flag19?'ON':'OFF'),'flagship19()'],[L('Controls & compatibility','नियन्त्रण र अनुकूलता'),'settings11()'],[L('Battery saver','ब्याट्री बचत')+' · '+(state.eco?'ON · 30':'OFF'),'power10()'],[L('Graphics • ','ग्राफिक्स • ')+L(['Low','Medium','High','Ultra'][state.quality],['न्यून','मध्यम','उच्च','अति उच्च'][state.quality]),"setting('quality',4)"],
+ [L('Driver console','ड्राइभर प्यानल'),'console22()'],[L('Voice packs','आवाज प्याक'),'voiceMenu20(false)'],[L('Flagship','उच्चतम')+' · '+(state.flag19?'ON':'OFF'),'flagship19()'],[L('Controls & compatibility','नियन्त्रण र अनुकूलता'),'settings11()'],[L('Battery saver','ब्याट्री बचत')+' · '+(state.eco?'ON · 30':'OFF'),'power10()'],[L('Graphics • ','ग्राफिक्स • ')+L(['Low','Medium','High','Ultra'][state.quality],['न्यून','मध्यम','उच्च','अति उच्च'][state.quality]),"setting('quality',4)"],
  [L('Gears • ','गियर • ')+[L('Automatic','स्वचालित'),L('Sequential','क्रमिक'),L('Manual + clutch','म्यानुअल र क्लच')][state.gears],"setting('gears',3)"],
  [L('Time • ','समय • ')+[L('Day','दिन'),L('Dusk','साँझ'),L('Night','रात'),L('Cycle','चक्र')][state.time],"setting('time',4)"],
  [L('Weather • ','मौसम • ')+w[state.weather],"setting('weather',5)"],
@@ -31,15 +31,20 @@ function bindWheel(){
  const d=$('dial')
  let origin=0
  d.onpointerdown=e=>{origin=e.clientX;d.setPointerCapture(e.pointerId)}
- d.onpointermove=e=>{if(d.hasPointerCapture(e.pointerId))turn=clamp((origin-e.clientX)/(d.offsetWidth*.42),-1,1)}
+ d.onpointermove=e=>{if(d.hasPointerCapture(e.pointerId))turn=wheelDrag46(origin-e.clientX,d.offsetWidth,lesson?0:state.wheel46)}
  d.onpointerup=d.onlostpointercapture=d.onpointercancel=()=>turn=0
 }
-function wet(at=tr?.s){if(state.weather===4)return 1;if(state.weather===1)return 1
- if(state.weather!==3||mode==='menu'||!tr)return 0
- let f=isWorld()?(tr.clock*13+150)%1700:(at+150)%1700
- return clamp(min((f-400)/170,(1280-f)/170),0,1)
+function wet(at=tr?.s){
+ if(lesson||typeof rainFront45!=='function'){
+  if(state.weather===4||state.weather===1)return 1
+  if(state.weather!==3||mode==='menu'||!tr)return 0
+  const f=isWorld()?(tr.clock*13+150)%1700:(at+150)%1700
+  return clamp(min((f-400)/170,(1280-f)/170),0,1)
+ }
+ if(mode==='menu'||!tr)return state.weather===4||state.weather===1?1:0
+ return rainFront45(state.weather,tr.clock,at,isWorld())
 }
-function stopping(at=tr.s){return car().stop*(tr.grip13??1)*(1-.20*abs((tr.front13??.52)-.52))*(1-.49*clamp(((tr?.heat11||0)-350)/260,0,1))*grip(at)*(1+.18*mod(1))*(1-.0016*(tr.brakeWear||0))*(tr.flat?.71:1)*(tr.fade17?0:1)*(1-.31*wet(at))*(tr.loaded?[.94,.88,.8][state.k]:1)*(1-tr.damage*.0012)}
+function stopping(at=tr.s){return car().stop*(tr.grip13??1)*(1-.20*abs((tr.front13??.52)-.52))*(1-.49*clamp(((tr?.heat11||0)-350)/260,0,1))*grip(at)*(1+.18*mod(1))*(1-.0016*(tr.brakeWear||0))*(tr.flat?.71:1)*(tr.fade17?0:1)*(1-.31*(typeof roadGripWater45==="function"?roadGripWater45(at):wet(at)))*(tr.loaded?[.94,.88,.8][state.k]:1)*(1-tr.damage*.0012)}
 function autoPress(id){
  if(id==='brake'){cruise=false;return}
  if(id==='gas'&&state.auto&&!tr.rev&&!keys.brake)cruise=!cruise
@@ -47,9 +52,9 @@ function autoPress(id){
 let wiped13=new Float64Array(285),drizzle=[],lastWeather=''
 function climate(t){
  let a=wet(),fog=state.weather===2,c=fog?.83:a
- let id=String(c)+fog
- if(id!==lastWeather){
+ let id=String(Math.round(c*40))+fog
  scene.fog.density=fog?.014:.00285+a*.0046
+ if(id!==lastWeather){
  scene.fog.color.set(fog?0xd0dcdf:a>.2?0x9aafbc:0xc5dedc)
  sky.material.uniforms.cloud.value=c
  sun.intensity=2.05-1.66*c
@@ -70,15 +75,17 @@ function climate(t){
  cx.clip('evenodd')
  }
  cx.strokeStyle='rgba(225,245,255,'+(.48*a)+')';cx.lineWidth=1.1;cx.beginPath()
- for(let [x,y,z] of drizzle){
+ const streaks=Math.min(drizzle.length,rainBudget46(Math.round((state.eco?130:280)*(.18+.82*a)),perfTier42()))
+ for(let i=0;i<streaks;i++){
+ const [x,y,z]=drizzle[i]
  let py=(y+t*(.54+z*.25))%500,px=x-py*(.16+.09*sin(t*.0017))
- cx.moveTo(px,py);cx.lineTo(px-2,py+6+z*(state.weather===4?35:12))
+ cx.moveTo(px,py);cx.lineTo(px-2,py+6+z*(state.weather===4?13+22*a:12))
  }
  cx.stroke()
  if(cab.visible){
  glass31(cx,t,a)
  let f=wipe===0?0:(1-cos(t*(wipe===2?.009:.005)))*.5
- for(let i=0;i<(state.eco?88:state.weather===4?285:190);i++){
+ for(let i=0;i<rainBudget46(Math.round((state.eco?88:state.weather===4?285:190)*(.24+.76*a)),perfTier42());i++){
  let x=(i*197.3)%995,y=(i*103.6+t*(.004+.002*(i%6)+.00032*abs(tr.v)))%402,dx=490+(x>=490?410:0)-x,dy=310-y
  let radius=Math.hypot(dx,dy)
  if(wipe&&radius>60&&radius<350&&abs(Math.atan2(dy,dx)-.095-f*.91)<.21)wiped13[i]=t
@@ -109,7 +116,7 @@ rearGlass.position.set(-.49,.35,-.893)
 cab.add(rearGlass)
 let rearTime=-200
 function renderRear(t){
- if(!cab.visible||t-rearTime<[220,145,100,70][state.quality])return
+ if(state.rearCam45===false||!cab.visible||t-rearTime<[220,145,100,70][state.quality])return
  rearTime=t
  rearCam.position.set(tr.x,(isWorld()?rideY28(tr.x,-tr.s,tr.yaw):height(tr.s))+car().h*.78,-tr.s)
  rearCam.position.add(new V(0,0,car().l*.5+.1).applyAxisAngle(new V(0,1,0),tr.yaw))

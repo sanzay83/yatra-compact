@@ -5,6 +5,9 @@ function valid10(d){
  const o=JSON.parse(d)
  if(o&&o.variant===undefined&&Array.isArray(o.owned)&&o.owned.length===3){o.quality??=2;o.wraps??=[{},{},{}];o.log??=[];o.layout??={};o.seats??=[0,0,0]}
  if(![0,1,2,3].includes(o?.quality)||!Number.isInteger(o?.variant??0)||(o.variant??0)<0||(o.variant??0)>=catalogue.length||!Array.isArray(o?.owned)||!Array.isArray(o.wraps)||!Array.isArray(o.log)||!Number.isFinite(o.cash)||![0,1,2].includes(o.k))return null
+ if(!rentalStateValid41(o))return null;
+ if(o.region!=null&&(!Number.isInteger(o.region)||o.region<0||!corridors[o.region]))return null
+ if(typeof validRoadEvents39==='function'&&!validRoadEvents39(o.trip))return null
  if(o.trip&&(!Number.isFinite(o.trip.s)||!Number.isFinite(o.trip.x)||o.trip.network&&!lots[o.trip.goal]))return null
  if(o?.variant>=3&&catalogue[o.variant][2]!==o.k||o.wraps.some(x=>!x||typeof x!=='object')||!Number.isFinite(o.done)||!o.layout||!Array.isArray(o.seats))return null
  if(o.trip?.contract&&(!Array.isArray(o.trip.contract.order)||!o.trip.contract.order.every(i=>lots[i])||!Number.isInteger(o.trip.contract.index)))return null
@@ -108,7 +111,7 @@ function awards10(r){
 const rank10=()=>state.xp>=250&&state.clean10>=3?2:state.xp>=60&&state.clean10?1:0
 function hub10(){
  grid(L('My Yatra','मेरो यात्रा'),'<b class="record10">'+['Learner','Commercial','Mountain'][rank10()]+' licence · '+state.xp+' XP</b> · '+money(state.cash),[
- [L('Depot & jobs','डिपो र काम'),'depot32()'],[L('Kathmandu Valley','काठमाडौं उपत्यका'),'valleyMenu27()'],[L('Drive settings · 3.2','यात्रा सेटिङ · ३.२'),'centre31()'],[L('Save transfer','सेभ सार्नुहोस्'),'transfer31()'],['Daily accounts','ledger26()'],['Fleet • 24','fleetMenu22()'],['Special work','duty22()'],['Driver console','console22()'],['Taxi earnings','ledger22()'],
+ [L('Depot & jobs','डिपो र काम'),'depot32()'],[L('Kathmandu Valley','काठमाडौं उपत्यका'),'valleyMenu27()'],[L('Drive settings · 3.4','यात्रा सेटिङ · ३.४'),'centre31()'],[L('Save transfer','सेभ सार्नुहोस्'),'transfer31()'],['Daily accounts','ledger26()'],['Fleet • 24','fleetMenu22()'],['Special work','duty22()'],['Driver console','console22()'],['Taxi earnings','ledger22()'],
  [state.trip?'Resume active job':L('Scenic contracts','विशेष यात्रा'), 'toursMenu10()'],
  ...(!state.trip?[[L('Scenic starts','दृश्य यात्रा'),'tours19()']]:[]),[L('Vehicle studio','सवारी सजावट'),'studio11()'],['Company & hiring','company()'],['Fleet dispatch','fleet10()'],['Service history','history10()'],['Driver awards','records10()'],['Save manager','backups10()'],[L('Garage','ग्यारेज'),'closePanel()']])
 }
@@ -138,6 +141,8 @@ function marks10(){
 }
 function rpm10(){
  if(!tr?.engine)return 0
+ const advancedRPM=typeof engineRev48==='function'?engineRev48(tr):null
+ if(advancedRPM!==null)return advancedRPM
  let v=abs(tr.v),ratio=state.gears&&!tr.rev?v/speedCap(max(1,tr.gear)):min(1,v/7)*.45+v%4.6/9
  return clamp(680+ratio*1910+(keys.gas?90:0),680,2950)
 }

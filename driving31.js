@@ -23,9 +23,8 @@ function suspension31(r,q,v,dt){
 function brakeLoad31(r){return clamp((1-.32*load26(r))*(1-.28*(r.aqua13||0)),.59,1)}
 function pressure31(r){
  if(!r||!state.density)return 0
- const hour=r.clock%360
- let demand=state.time===1?1:state.time===2?.04:state.time===3?
- Math.max(0,1-abs(hour-83)/47,1-abs(hour-289)/43):.34
+ const phase=phaseSchedule39(scheduleHour39(r))
+ let demand=phase.name==='Peak'?1:phase.name==='Night'?.12:phase.name==='Quiet'?.24:.34
  if(r.x>1160&&[7,15,17,18,20,27].some(i=>{let l=lots[first27+i];return (l.x-r.x)**2+(l.z+r.s)**2<180**2}))demand+=.21
  return min(1.17,demand)
 }
@@ -68,8 +67,8 @@ function sky31(t,m){
   const gust=.5+.5*sin(tr.clock*.108+tr.x*.003+tr.s*.004)
   scene.fog.density*=1+gust*(state.weather===4?.47:.24)
  }
- if(state.time===3){
-  const a=tr.clock*pi/180
+ if(autoSchedule39(tr)){
+  const a=(scheduleHour39(tr)-12)*pi/12
   sun.position.copy(m.position).add(new V(sin(a)*77,max(9,cos(a)*79),-41))
   sun.target.position.copy(m.position);sun.target.updateMatrixWorld()
  }

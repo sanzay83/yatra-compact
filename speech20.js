@@ -1,4 +1,15 @@
 // All phrases are pre-rendered speech, available without a device TTS engine or an internet connection.
+const voiceLang36=()=>['ne','hi','en'].includes(state.voiceLang36)?state.voiceLang36:'ne'
+const voiceLangLabel36=()=>({ne:L('Nepali','नेपाली'),hi:L('Hindi','हिन्दी'),en:L('English','अङ्ग्रेजी')})[voiceLang36()]
+function voicePath36(name){
+ const lang=voiceLang36();
+ if(lang!=='ne')return 'voices36/'+lang+'/'+name+'.mp3';
+ return 'nepali/'+(name.startsWith('chat')?'':(state.voice20===1?'1/':'0/'))+name+'.mp3';
+}
+function chooseVoice36(lang){
+ if(!['ne','hi','en'].includes(lang))return;
+ quiet20();state.voiceLang36=lang;save();voiceMenu20();demo20('hello');
+}
 const voices20=()=>[L('Sajilo','सजिलो'),L('Kala','कला')]
 let call20=null,preview20=false,priority20=0,repeat20={}
 const canTalk20=()=>mode==='drive'&&state.audio&&state.voice&&!walking&&!lesson&&!document.hidden
@@ -9,11 +20,36 @@ function quiet20(){
  const label=$('sample20');if(label)label.textContent=L('▶  Listen','▶  सुन्नुहोस्')
  if(channel13)levels14()
 }
+// San requested the previous audio be restored. Verified human packs still take precedence.
+function humanPack38(){return typeof HUMAN38!=='undefined'?HUMAN38[voiceLang36()]:null}
+function humanVoicePath38(name){return humanPack38()?.clips?.[name+'.mp3']?'humanvoices38/'+voiceLang36()+'/'+name+'.mp3':null}
+const neuralVoices40={hi:['hf_alpha','hm_omega','legacy'],en:['bf_emma','bm_george','legacy']}
+const neuralNames40={hf_alpha:'Alpha',hm_omega:'Omega',bf_emma:'Emma',bm_george:'George',legacy:'Legacy'}
+const neuralCues40=new Set(["airport22","arrive0","arrive1","arrive2","bay","board0","board1","board2","cargo","chat0","chat1","chat10","chat11","chat2","chat3","chat4","chat5","chat6","chat7","chat8","chat9","detour","done","door26","fare26","finish0","finish1","finish2","fuel","hello","leave0","leave1","leave2","left","line28_0","line28_1","line28_10","line28_11","line28_116","line28_117","line28_119","line28_12","line28_120","line28_121","line28_13","line28_134","line28_135","line28_136","line28_137","line28_14","line28_142","line28_143","line28_144","line28_145","line28_146","line28_147","line28_15","line28_155","line28_16","line28_167","line28_17","line28_18","line28_19","line28_2","line28_20","line28_21","line28_22","line28_23","line28_24","line28_25","line28_26","line28_27","line28_28","line28_29","line28_3","line28_38","line28_4","line28_5","line28_57","line28_58","line28_59","line28_6","line28_60","line28_7","line28_8","line28_85","line28_86","line28_9","line28_91","line28_94","med22","paid22","rest22","ride22","rider22","right","round","school22","stop0","stop1","stop10","stop11","stop12","stop13","stop14","stop15","stop16","stop17","stop18","stop19","stop2","stop20","stop21","stop22","stop23","stop24","stop25","stop26","stop27","stop28","stop29","stop3","stop4","stop5","stop6","stop7","stop8","stop9","tea26","tip26","uturn","wind22"])
+function voiceChoice40(lang=voiceLang36()){
+ const v=state.voiceChoice40?.[lang];return neuralVoices40[lang]?.includes(v)?v:neuralVoices40[lang]?.[0]
+}
+function setNeural40(){
+ const lang=voiceLang36(),options=neuralVoices40[lang];if(!options)return
+ quiet20();if(!state.voiceChoice40||typeof state.voiceChoice40!=='object'||Array.isArray(state.voiceChoice40))state.voiceChoice40={}
+ state.voiceChoice40[lang]=options[(options.indexOf(voiceChoice40(lang))+1)%options.length]
+ save();voiceMenu20();demo20('hello')
+}
+function activeVoicePath39(name){
+ const lang=voiceLang36(),voice=voiceChoice40(lang),human=humanVoicePath38(name)
+ const local=typeof activeLocalVoice46==='function'?activeLocalVoice46(lang,name):null
+ if(local)return local
+ if(human)return human
+ if(state.recordedOnly48?.[lang]===true)return null
+ if(voice&&voice!=='legacy'&&neuralCues40.has(name))return 'neural40/'+voice+'/'+name+'.mp3'
+ return voicePath36(name)
+}
 function talk20(name,rank=2,test=false){
+ const source38=activeVoicePath39(name);
+ if(!source38){if(test){quiet20();notice(L('No recording for this cue · import authorized clips','यो आवाज उपलब्ध छैन · रेकर्ड आयात गर्नुहोस्'))}return false}
  if(!test&&(!canTalk20()||voiceClip&&priority20>=rank))return false
- const folder=name.startsWith('chat')?'':(state.voice20===1?'1/':'0/')
  quiet20()
- const clip=voiceClip=new Audio('nepali/'+folder+name+'.mp3')
+ const clip=voiceClip=new Audio(source38)
  preview20=test;priority20=rank
  clip.volume=Math.max(.01,Math.min(1,(state.loud20??85)/100))*(rank===1?.36:1)
  function finish(failed){
@@ -109,13 +145,19 @@ function voiceMenu20(from){
  const flip=(title,key)=>[title+' · '+((key==='voice'?state.audio&&state.voice:state[key]!==false)?L('On','चालु'):L('Off','बन्द')),"setSpeech20('"+key+"')"]
  const level=state.loud20??85
  const meter='<label id="volume20">'+L('Voice volume','आवाजको स्तर')+' <input id="volumeVoice20" type="range" min="10" max="100" step="5" value="'+level+'" oninput="volume20change(this)" onchange="save()"><b id="level20">'+level+'%</b></label>'
- grid(L('Nepali voice','नेपाली आवाज'),L('Offline · Choose a voice and listen before driving.','अफलाइन · यात्रा सुरु गर्नुअघि आवाज छानेर सुन्नुहोस्।')+meter,[
+ grid(L('Voice packs','आवाज प्याक'),(typeof recordedVoiceTitle48==='function'?recordedVoiceTitle48():(humanPack38()?L('Human recording pack: ','मानव आवाज: '):L('Offline synthesized voice: ','अफलाइन कृत्रिम आवाज: '))+voiceLangLabel36())+meter,[
+  ...['ne','hi','en'].map((lang,i)=>[(voiceLang36()===lang?'✓ ':'')+[L('Nepali','नेपाली'),L('Hindi','हिन्दी'),L('English','अङ्ग्रेजी')][i],"chooseVoice36('"+lang+"')"]),
   ['<span id="sample20">'+L('▶  Listen','▶  सुन्नुहोस्')+'</span>',"demo20('hello')"],
-  [L('Voice','आवाज')+' · '+voices20()[state.voice20===1?1:0]+'  ›',"setSpeech20('speaker')"],
+
+  ...(voiceLang36()==='ne'&&!humanPack38()?[[L('Voice','आवाज')+' · '+voices20()[state.voice20===1?1:0]+'  ›',"setSpeech20('speaker')"]]:[]),
+  ...(neuralVoices40[voiceLang36()]&&!humanPack38()?[[L('Voice','आवाज')+' · '+neuralNames40[voiceChoice40()]+'  ›',"setNeural40()"]]:[]),
+  [L('▶  Turn','▶  मोडको नमुना'),"demo20('left')"],
+  [L('▶  Board','▶  चढ्ने नमुना'),"demo20('board0')"],
   [L('▶  Stop call','▶  बिसौनीको नमुना'),"demo20('stop2')"],
   [L('▶  Passengers','▶  कुराकानीको नमुना'),"demo20('chat2')"],
   flip(L('Assistant','सहायक'),'voice'),flip(L('GPS directions','बाटो निर्देशन'),'gps20'),
   flip(L('Crew calls','सहयोगीको आवाज'),'staff20'),flip(L('Passenger chat','यात्रुको कुराकानी'),'chat20'),
+  ...(typeof localVoiceMenu46==='function'?[[L('My recorded clips','मेरो रेकर्ड क्लिप')+' · '+countLocalVoice46(voiceLang36())+'/132','localVoiceMenu46()'],[L('Engine & street sound','इन्जिन र सडक ध्वनि'),'audioSettings46()']]:[]),
   [L('Voice credits','आवाजको श्रेय'),'credits20()'],
   [voiceFrom20?L('Resume','जारी राख्नुहोस्'):L('Back','पछाडि'),'quiet20();if(voiceFrom20)resume();else options()']
  ])
@@ -127,7 +169,7 @@ function volume20change(x){
 }
 function credits20(){
  quiet20()
- grid(L('Voice credits','आवाजको श्रेय'),'Yatra · Original Nepali dialogue<br>Ampixa · Kala v0.2 · kala, slr143_F, barsha<br>huggingface.co/ampixa/real-nepali-v0.2-kala<br>OpenSLR 143 & 43 · Synthesized, edited and mixed for Yatra<br>CC BY-SA 4.0 · creativecommons.org/licenses/by-sa/4.0/',[[L('Back','पछाडि'),'voiceMenu20()']])
+ grid(L('Voice credits','आवाजको श्रेय'),humanPack38()?L('Human recording credit is included in the installed pack.','मानव आवाजको श्रेय प्याकमा छ।'):L('Synthesized voices: Kokoro-82M (Alpha/Omega Hindi, Emma/George English); legacy Hindi eSpeak NG and English CMU Flite; Nepali Sajilo/Kala (Ampixa). No bundled human dialogue recordings are installed. Optional on-device imported recordings are user-declared and may override individual cues.','पुनःस्थापित कृत्रिम आवाज: नेपाली सजिलो/कला, हिन्दी र अङ्ग्रेजी। मानव आवाज उपलब्ध छैन।'),[[L('Back','पछाडि'),'voiceMenu20()']])
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet20()})
 window.addEventListener('pagehide',quiet20)

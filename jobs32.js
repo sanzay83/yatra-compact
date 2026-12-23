@@ -42,7 +42,7 @@ function offerUsed32(i){
 }
 function confirmUsed32(i,price){
  if(state.trip||state.owned[i]||!state.firm||usedOffer32(i).price!==price||state.cash<price)return used32()
- choose9(i);invest(0)
+ browse39(i);invest(0)
 }
 const moods32=[['Budget conscious',0],['Flexible',20],['In a hurry',60],['Travelling with bags',40]]
 function personality32(c){
@@ -90,47 +90,48 @@ function requestFare32(){
  personality32(c);offers21=[c];bid21(0)
 }
 function stamp32(ms){return new Date(ms+20700000).toISOString().slice(11,19)}
-function slot32(i){return Math.ceil((Date.now()+8000-i*5000)/30000)*30000+i*5000}
 function schedule32(){
  if(state.trip)return busy32()
  const ok=!reserved24(modelID())&&state.k!==2
- const lines=lines28.map(([name],i)=>[stamp32(slot32(i))+'  ·  '+name,'timed32('+i+',false,true)'])
- grid(L('Scheduled departures','प्रस्थान समय'),'Nepal time · '+stamp32(Date.now())+'<br>Simulated slots every 30 seconds. The service clock pauses with your trip. '+(ok?modelName(modelID()):'Select a passenger vehicle first.'),[...(ok?lines:[['Use city bus','choose9(8);schedule32()']]),['Refresh','schedule32()'],['Back','return32()']])
+ const lines=lines28.map(([name],i)=>[formatTime39(departureHour39(i))+'  ·  '+name,'timed32('+i+',false,true)'])
+ grid(L('Scheduled departures','प्रस्थान समय'),scheduleLabel39()+'<br>'+
+ L('Depart immediately at the listed game time. No real-time wait.','देखाइएको खेलको समयमा तुरुन्त प्रस्थान गर्नुहोस्। पर्खनुपर्दैन।')+
+ '<br>'+(ok?modelName(modelID()):L('Select a passenger vehicle first.','पहिले यात्रुवाहक सवारी छान्नुहोस्।')),
+ [...(ok?lines:[[L('Use city bus','सिटी बस प्रयोग गर्नुहोस्'),'canDrive41(8)?(choose9(8),schedule32()):vehicle35(8)']]),[L('Back','फर्कनुहोस्'),'return32()']])
 }
 function timed32(i,reverse,hails){
- if(state.trip||reserved24(modelID())||state.k===2)return schedule32()
- const p=linePlan28(i,reverse,hails),times=[slot32(i)]
- for(const d of p.legs)times.push(times.at(-1)+1000*Math.ceil(12+d/7.65))
- const rows=p.order.map((id,j)=>line(stopName(id),stamp32(times[j]))).join('')
- grid('L'+(i+1)+' · '+stamp32(times[0]),'Board in the last 5 seconds. Reach stops within 20 seconds of the timetable to earn NPR 25 each. A passed departure rolls to the next slot.'+rows,[
- ['Take this departure','startTimed32('+[i,reverse,hails,times[0]].join(',')+')'],['Back','schedule32()']])
+ if(state.trip||reserved24(modelID())||state.k===2||!lines28[i])return schedule32()
+ const p=linePlan28(i,reverse,hails),plan={hour:departureHour39(i),offsets:serviceTimes39(p.legs)};
+ const rows=p.order.map((id,j)=>line(stopName(id),departureStamp39(plan,j))).join('')
+ grid('L'+(i+1)+' · '+departureStamp39(plan,0),L('Start now at the listed game time. Earn NPR 25 for reaching stops within 20 simulation seconds of schedule. Time pauses with the trip.','देखाइएको खेलको समयमा अहिले सुरु गर्नुहोस्। समयभन्दा २० सिमुलेसन सेकेन्डभित्र पुगेमा रु २५ पाउनुहोस्। यात्रा रोक्दा समय पनि रोकिन्छ।')+rows,[
+ [L('Take this departure','यो प्रस्थान लिनुहोस्'),'startTimed32('+[i,reverse,hails,plan.hour].join(',')+')'],[L('Back','फर्कनुहोस्'),'schedule32()']])
 }
 function startTimed32(i,reverse,hails,start){
- if(state.trip||reserved24(modelID())||state.k===2)return
- const p=linePlan28(i,reverse,hails)
- while(start<Date.now()-1500)start+=30000
- p.due32=[start]
- for(const d of p.legs)p.due32.push(p.due32.at(-1)+1000*Math.ceil(12+d/7.65))
+ if(state.trip||reserved24(modelID())||state.k===2||!lines28[i])return
+ const p=linePlan28(i,reverse,hails),hour=validHour39(start)?start:departureHour39(i);
+ p.depart39={hour,offsets:serviceTimes39(p.legs)};
  accept9(p.origin,p.goal,p)
 }
 function scheduleTick32(r,dt){
- if(r.contract?.due32&&r.loaded)r.serviceMS32=(r.serviceMS32||0)+dt*1000
- if(r.handling&&r.contract?.due32&&!r.loaded)r.serviceMS32=0
+ if((r.contract?.due32||r.contract?.depart39)&&r.loaded)r.serviceMS32=(r.serviceMS32||0)+dt*1000
+ if(r.handling&&(r.contract?.due32||r.contract?.depart39)&&!r.loaded)r.serviceMS32=0
 }
 function checkTime32(r,c){
- if(!c.due32)return
- if(c.index===0)r.serviceMS32=Date.now()-c.due32[0]
- const diff=(c.due32[0]+r.serviceMS32-c.due32[c.index])/1000
+ if(!c.due32&&!c.depart39)return
+ if(c.index===0)r.serviceMS32=0;
+ const due=c.depart39?c.depart39.offsets[c.index]:(c.due32[c.index]-c.due32[0])/1000;
+ const diff=(r.serviceMS32||0)/1000-due;
  if(abs(diff)<=20)r.onTime32=(r.onTime32||0)+1
 }
 function timeHud32(r,c){
- const now=r.loaded?c.due32[0]+(r.serviceMS32||0):Date.now(),d=Math.ceil((c.due32[c.index]-now)/1000)
- $('condition').innerHTML+='<br>'+stamp32(c.due32[c.index])+' · '+(d>=0?d+'s':-d+'s late')
+ const due=c.depart39?c.depart39.offsets[c.index]:(c.due32[c.index]-c.due32[0])/1000;
+ const d=Math.ceil(due-(r.serviceMS32||0)/1000);
+ $('condition').innerHTML+='<br>'+(c.depart39?departureStamp39(c.depart39,c.index):stamp32(c.due32[c.index]))+' · '+(d>=0?d+'s':-d+L('s late',' सेकेन्ड ढिलो'))
 }
 function settle32(r,d){
  let pay=0
- if(r.contract?.due32){d.timing32=(r.onTime32||0)+'/'+r.contract.order.length;pay=d.reward32=25*(r.onTime32||0);d.extra+=pay}
- d.claim32=!!(r.claim32&&d.cover)
+ if(r.contract?.due32||r.contract?.depart39){d.timing32=(r.onTime32||0)+'/'+r.contract.order.length;pay=d.reward32=25*(r.onTime32||0);d.extra+=pay}
+ d.claim32=!!(r.claim32&&r.cover)
  return pay
 }
 function licences32(){

@@ -11,6 +11,7 @@ function office31(){
 }
 function comfort31(r,dt,v){
  const freight=freight9(),lateral=v*abs(r.yawRate||r.steer*v*.046)
+ if(!freight)samplePassenger38(r,dt,v);
  const harsh=r.acc13< -4.36&&v>3,turning=lateral>4.4,dirty=r.mud13>.8
  const impact=r.damage>(r.lastDamage31??0)+.5
  r.lastDamage31=r.damage
@@ -72,7 +73,7 @@ function emergency31(){
  const rows=[]
  if(idle&&!lesson){
  if(at){
-  rows.push([ev?'Charge 25%':'Fill 25%','fuelStop31(25)'],[ev?'Charge & repair':'Fill & repair','pump11()'],['Wash vehicle','wash17();resume()'])
+  rows.push([ev?'Charge station':'Fuel station','stationOpen45()'],[ev?'Combined charge & repair':'Combined fill & repair','pump11()'],['Wash vehicle','wash17();resume()'])
  }
  if(r.damage>0||r.flat||r.tyre<45||r.failed||r.temp>100||r.fuel<10||r.gearWear13>15){
   rows.push(['Call technician · NPR 180','call31()'])

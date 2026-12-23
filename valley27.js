@@ -5,22 +5,23 @@ function match27(l,s){
 }
 function valleyMenu27(){
  const active=state.trip
- if(active&&(!active.network||active.contract))return busy32()
+ if(active){if(!worldEligible46(active))return busy32();return openWorldMenu46()}
  const rows=[[L('Choose start & destination','सुरु र गन्तव्य छान्नुहोस्'),'pick27()'],[L('Ring Road · 27 stops','चक्रपथ · २७ बिसौनी'),'go27(0,1,true)']]
  for(const [a,b] of [[27,155],[7,15],[121,137],[85,94],[108,115],[155,161],[38,79],[36,120]])rows.push([stopName(first27+a)+' → '+stopName(first27+b),'go27('+a+','+b+')'])
  rows.push([L('Back','फर्कनुहोस्'),'hub10()'])
  rows.splice(1,0,[L('Ring Road crossings','चक्रपथका मार्ग'),'crossings29()'],[L('Airport transfers','विमानस्थल ट्याक्सी'),'airport28()'],[L('Valley bus lines','उपत्यका बस सेवा'),'busMenu28()'],[L('Landmark drives','सम्पदा यात्रा'),'sights28()'],[L('Map credits','नक्सा स्रोत'),'credits28()'])
+ rows.unshift([L('Explore Open World Nepal','खुला नेपाल यात्रा'),'openWorldMenu46()'])
  rows.splice(1,0,[L('Map length','नक्साको दूरी')+' · '+scaleName31(),'scaleMenu30()'])
+ if(typeof corridorMenu44==='function')rows.splice(2,0,[L('Named road corridors','मुख्य सडक मार्ग'),'corridorMenu44()'])
  grid(L('Kathmandu Valley','काठमाडौं उपत्यका'),(scaleName31()+' · ')+L('619 destinations · © OpenStreetMap contributors<br>Choose a drive. Starting here moves your free drive and keeps check-ins.','६१९ गन्तव्य · © OpenStreetMap contributors<br>स्थान बदल्दा पुरानो दर्ता सुरक्षित रहन्छ।'),rows)
 }
 function pick27(origin=-1,area=''){
- const rows=[[L('Back','फर्कनुहोस्'),origin<0?'valleyMenu27()':'pick27()']]
+ if(state.trip)return worldEligible46(state.trip)?pickWorld46(false,area):busy32()
  const choices=lots.slice(first27).map((l,i)=>[l,i]).filter(([l,i])=>i!==origin&&(!area||l.area===area)).sort(([a],[b])=>a.en.localeCompare(b.en))
- for(const [l,i] of choices)rows.push([stopName(first27+i),origin<0?'pick27('+i+')':'plan27('+origin+','+i+')'])
- const sel='<select style="max-width:45%;padding:7px" onchange="pick27('+origin+',this.value)">'+['','K','L','B'].map(k=>'<option value="'+k+'" '+(area===k?'selected':'')+'>'+(k?L(...districts27[k]):L('All districts','सबै जिल्ला'))+'</option>').join('')+'</select>'
- grid(origin<0?L('Start from','सुरु'):stopName(origin+first27)+' →',sel+' <input id="look27" style="max-width:50%;padding:7px" placeholder="Search / खोज">',rows)
- const btn=$('panel').querySelectorAll('button')
- $('look27').oninput=e=>choices.forEach(([l],i)=>btn[i+1].hidden=!match27(l,e.target.value))
+ const sel='<select style="max-width:45%;padding:7px" id="area27">'+['','K','L','B'].map(k=>'<option value="'+k+'" '+(area===k?'selected':'')+'>'+(k?L(...districts27[k]):L('All districts','सबै जिल्ला'))+'</option>').join('')+'</select>'
+ grid(origin<0?L('Start from','सुरु'):stopName(origin+first27)+' →',sel+' <input id="look27" style="max-width:50%;padding:7px" placeholder="Search / खोज" autocomplete="off">'+pickerBar43('stop43'),[[L('Back','फर्कनुहोस्'),origin<0?'valleyMenu27()':'pick27()']])
+ $('area27').onchange=e=>pick27(origin,e.target.value)
+ bindPicker43('stop43',$('look27'),choices,([l],q)=>match27(l,q),([,i])=>stopName(first27+i),([,i])=>origin<0?pick27(i):plan27(origin,i))
 }
 function plan27(a,b){
  const A=a+first27,B=b+first27,p=path27(...junctions[lots[A].id],lots[B].id)
@@ -31,10 +32,17 @@ function plan27(a,b){
  grid(stopName(A)+' → '+stopName(B),(p.distance/1000).toFixed(2)+' km · '+L('Game roads','खेलको दूरी')+'<canvas id="preview27" width="840" height="294" style="display:block;width:100%;max-height:27vh;object-fit:contain;margin:6px 0"></canvas>'+p.seq.filter(n=>lotAt28.has(n)).map(n=>stopName(lotAt28.get(n))).join(' › '),rows)
  preview27(p.seq)
 }
-function go27(a,b,ring=false){
- if(state.trip&&(!state.trip.network||state.trip.contract))return busy32()
+function go27(a,b,ring=false,corridor=0,itinerary=null){
+ if(!state.trip&&!canDrive41())return vehicle35(modelID());
+ if(state.trip){
+  if(!worldEligible46(state.trip))return busy32()
+  const stops=itinerary||(ring?[...Array.from({length:27},(_,i)=>first27+i),first27]:[first27+b])
+  if(!retargetWorld46(stops,ring?39:corridor))openWorldMenu46()
+  return
+ }
  let v=lots[a+first27],prev=state.trip
- state.trip={osm28:true,network:true,free:true,owner:!!owned()?.active,loaded:false,s:-v.z,x:v.x,yaw:v.yaw27,goal:first27+b,visited:{...prev?.visited,[a+first27]:true},fuel:prev?.fuel??100,slides:[],gross:0,ring27:ring?1:0,closed:-1}
+ state.trip={osm28:true,network:true,free:true,owner:!!owned()?.active,loaded:false,s:-v.z,x:v.x,yaw:v.yaw27,goal:first27+b,visited:{...prev?.visited,[a+first27]:true},fuel:prev?.fuel??100,slides:[],gross:0,ring27:ring?1:0,closed:-1,...([34,39,41].includes(corridor)?{corridor44:corridor}:{})}
+ if(itinerary)assignWorldPlan46(state.trip,itinerary,corridor)
  start();notice(v.en+' → '+stopName(tr.goal))
 }
 function check27(){
@@ -51,7 +59,14 @@ function preview27(path){
  function line(a,b,color,w){
  c.strokeStyle=color;c.lineWidth=w;c.beginPath();c.moveTo(X(a[0]),Z(a[1]));c.lineTo(X(b[0]),Z(b[1]));c.stroke()
  }
- for(let e of roads.slice(oldRoads27))if((s>.08||e.rank>=2)&&X(e.x)>-s*400&&X(e.x)<840+s*400&&Z(e.z)>-s*400&&Z(e.z)<294+s*400)line(junctions[e.a],junctions[e.b],e.ring27?'#39a998':'#46656b',e.ring27?5:3)
+ const groups=[[],[],[]]
+ for(let j=oldRoads27;j<roads.length;j++){
+  const e=roads[j];if(s<=.08&&e.rank<2)continue
+  const a=junctions[e.a],b=junctions[e.b],ax=X(a[0]),az=Z(a[1]),bx=X(b[0]),bz=Z(b[1])
+  if(Math.max(ax,bx)<-8||Math.min(ax,bx)>848||Math.max(az,bz)<-8||Math.min(az,bz)>302)continue
+  groups[e.ring27?2:e.rank>=3?1:0].push([ax,az,bx,bz])
+ }
+ groups.forEach((g,i)=>{if(!g.length)return;c.beginPath();c.lineWidth=[2,3,5][i];c.strokeStyle=['#46656b','#779396','#39a998'][i];for(const [ax,az,bx,bz]of g){c.moveTo(ax,az);c.lineTo(bx,bz)}c.stroke()})
  ps.slice(1).forEach((q,j)=>line(ps[j],q,'#ffd062',7))
  for(let j=0;j<ps.length;j++){
  let [x,z]=ps[j],end=j===ps.length-1;if(j&&!end&&!lotAt28.has(path[j]))continue

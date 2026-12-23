@@ -95,9 +95,10 @@ const hemi=scene.children.find(o=>o.isHemisphereLight)
 let signal='',beams=0
 function lightWorld(t){
  const home=mode==='menu',r=tr
- let darkness=home?0:state.time===1?.53:state.time===2?1:state.time===3?clamp(.5-.72*cos(r.clock*pi/180),0,1):0
+ const dynamic=!home&&autoSchedule39(r),hourAngle=dynamic?(scheduleHour39(r)-12)*pi/12:0
+ let darkness=home?0:dynamic?clamp(.5-.72*cos(hourAngle),0,1):state.time===1?.53:state.time===2?1:0
  let mist=state.weather===2?.83:wet()
- sky.material.uniforms.east10.value=!home&&state.time===3?sin(r.clock*pi/180):1;sky.material.uniforms.darkness.value=darkness
+ sky.material.uniforms.east10.value=dynamic?sin(hourAngle):1;sky.material.uniforms.darkness.value=darkness
  sun.color.setRGB(1,.89-.27*sin(pi*darkness),.76-.42*sin(pi*darkness));sun.intensity=(2.05-1.66*mist)*(1-darkness)
  hemi.intensity=1.77-1.41*darkness
  hemi.color.setRGB(1-.53*darkness,.97-.35*darkness,1)
@@ -115,7 +116,7 @@ function lightWorld(t){
  let lights=fleet[state.k].userData.lights
  lights.beam.visible=on;lights.brake.visible=!home&&(!!keys.brake||padBrake||tr.hand||on)
  for(let lamp of lights.brake.children)lamp.material.color.set(keys.brake||padBrake||tr?.hand?0xff3028:0x991c15)
- for(let a of ['L','R'])lights[a].visible=!home&&signal===a&&t%880<440
+ for(let a of ['L','R'])lights[a].visible=!home&&(signal===a||r?.hazard42)&&t%880<440
 }
 function tone(freq,duration,volume,type='sine'){
  if(!ctx||!state.audio)return
@@ -123,12 +124,12 @@ function tone(freq,duration,volume,type='sine'){
  voice.type=type;voice.frequency.value=freq;env.gain.value=volume;env.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+duration)
  voice.connect(env);env.connect(ctx.destination);voice.start();voice.stop(ctx.currentTime+duration)
 }
-function honk(){if(tr)tr.horn26=tr.clock+2.4;if(isWorld()){reply15();flash17()};initSound();if([2,3,4,5,19,22].includes(modelID())){if(state.music31===4)airHorn19();else music23();return}if(state.horn){melody();return}airHorn19()}
-function flash(a){signal=signal===a?'':a;tone(680,.045,.08)}
+function honk(){if(tr)tr.horn26=tr.clock+2.4;if(isWorld()){reply15();flash17()};initSound();if(festivalHorn34())return;if(customHorn38())return;if([2,3,4,5,19,22].includes(modelID())){if(state.music31===4)airHorn19();else music23();return}if(state.horn){melody();return}airHorn19()}
+function flash(a){if(tr)tr.hazard42=false;signal=signal===a?'':a;tone(680,.045,.08)}
 function lamps(){beams=(beams+1)%4;notice(L('Headlights ','बत्ती ')+L(['AUTO','ON','OFF','HIGH'][beams],['स्वतः','चालु','बन्द','तेज'][beams]))}
 function impact(speed){
  if(tr.cool>0||speed<1)return
- tr.cool=2;tr.damage=min(100,tr.damage+Math.ceil(speed*1.13));tr.contact32='Route obstacle';reportHit32(tr)
+ const before=tr.damage;tr.cool=2;tr.damage=min(100,tr.damage+Math.ceil(speed*1.13));tr.contact32='Route obstacle';reportHit32(tr);vehicleImpact38(tr,speed,sin(tr.yaw),cos(tr.yaw),before,'obstacle')
  tone(57,.55,.3,'sawtooth');cruise=false
  notice(L('Damage ','क्षति ')+tr.damage+'%')
 }
@@ -163,13 +164,14 @@ function board(){
  if(!tr.engine||walking)return
  if(startTip26(tr.loaded&&target()===endpoint()))return
  announce(!tr.loaded?"board":target()===endpoint()?"finish":"leave")
- tr.v=0;keys={};cruise=false;boarding=2.65;tone(780,.26,.09)
+ tr.v=0;keys={};cruise=false;boarding=2.65;if(!freight9())beginBoarding39(tr);tone(780,.26,.09)
 }
 function passengers(){
  const active=mode!=='menu'&&state.k!==2&&abs(target()-tr.s)<110&&target()<endpoint()
+ const count=active?Math.min(walkers.length,(boarding?(tr.serviceQueue39||servicePlan39(tr)):servicePlan39(tr)).board):0
  walkers.forEach(({g,legs},i)=>{
  let u=boarding?clamp((2.65-boarding-i*.29)/1.39,0,1):0
- g.visible=active&&u<1
+ g.visible=active&&i<count&&u<1
  if(!g.visible)return
  let a=target()+i*.77-2,entrance=new V(-car().w*.45,0,fleet[state.k].userData.door.z).applyAxisAngle(new V(0,1,0),tr.yaw),b=tr.s-entrance.z
  g.position.set((X(a)-5.9)*(1-u)+(tr.x+entrance.x)*u,height(a)*(1-u)+height(b)*u+.32*u*u,-a*(1-u)-b*u)

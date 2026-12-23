@@ -1,0 +1,14 @@
+#dash32{max-width:calc(100vw - 12px);align-items:center;white-space:nowrap}
+#dash32 button{min-width:32px;padding-inline:4px}
+#dash32 #hazard42.lit32{color:#ffb1a0;border-bottom-color:#f95139}
+#dash32 #park42.lit32{color:#ff905e;border-bottom-color:#f95139}
+#indicator42{position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);font:600 clamp(9px,1.2vw,12px) system-ui;letter-spacing:.035em;color:#d8eeef;background:#080c12d9;padding:4px 8px;border-radius:4px;pointer-events:none}
+@media(max-width:650px){#dash32 button{min-width:25px;font-size:9px;padding-inline:3px}}
+
+#dash32 #moreCab45{min-width:34px;font-size:clamp(9px,1.2vw,12px)}
+#dash32 #moreCab45.lit32{color:#ffd48b;border-bottom-color:#e6a548}
+#dash32 #indicator42{opacity:var(--dim45,1);white-space:nowrap;max-width:calc(100vw - 18px)}
+@media(max-width:650px){#dash32 #moreCab45{min-width:27px}}
+#fog48{position:fixed;inset:8vh 13vw 31vh;background:radial-gradient(ellipse at center,rgba(234,242,244,.24) 0%,rgba(220,233,237,.76) 100%);border-radius:33%;pointer-events:none;z-index:1}
+#park48{position:fixed;left:50%;top:14vh;transform:translateX(-50%);pointer-events:none;color:#c7ffe5;background:#172427ee;border:1px solid #81d4be;border-radius:7px;padding:.5em 1em;font:600 clamp(10px,1.7vw,14px) system-ui;z-index:5}
+#park48[data-near=true]{color:#ffcab8;border-color:#ff5134;background:#471c19ee}

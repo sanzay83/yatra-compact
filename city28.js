@@ -9,7 +9,7 @@ const signs28=['खाजा घर','तरकारी बजार','मो�
 const shopColors28=['#116359','#a33228','#1a4271','#674027']
 const glow28=new T.MeshBasicMaterial({vertexColors:true,toneMapped:false}),poi28=new Map()
 const dispose28=c=>{
- c.g.removeFromParent()
+ disposeCity38(c);disposeStreet45(c);c.g.removeFromParent()
  c.g.traverse(o=>{
  if(o.userData.stock28)return
  if(o.isMesh){o.geometry.dispose();if(o.userData.shutter32||o.userData.disposable33)o.material.dispose();if(o.userData.label28){o.material.map.dispose();o.material.dispose()}}
@@ -156,7 +156,7 @@ function road28(c,e){
  const sign=e.i%2?1:-1,h=.051+(i%5)*.001
  const ptside=(s,k,r)=>lineSide28(e,s,k,r)
  if(e.deck29){span29(c,e);return}
- roadSkin30(c,e);roadFinish33(c,e);marker33(c,e);if(!state.eco&&!e.bridge)paving32(c,e)
+ roadSkin30(c,e);roadFinish33(c,e);streetWear34(e);marker33(c,e);if(!state.eco&&!e.bridge)paving32(c,e)
  if(e.bridge)return
  for(let a of [-1,1]){
  const d=a*(w+2.36),X=(s,h)=>ptside(s,d,h)
@@ -278,7 +278,7 @@ function bays28(c,l){
  }
  if(site28.includes(l.num)){
  const fp=poi28.get(l.num)
- if(fp){structure28(c,l,...fp);site31(c,l,...fp);detailSite32(c,l,...fp);landmark33(c,l,...fp)}
+ if(fp&&!heritageSite43(c,l,...fp)){structure28(c,l,...fp);site31(c,l,...fp);detailSite32(c,l,...fp);landmark33(c,l,...fp);temple38(c,l,...fp)}
  }
  if(l.num===27)crossing31(c,l)
  if(l.num===167||l.num===18){
@@ -309,9 +309,11 @@ function cell28(i,j){
  for(let id of data.ps)junction28(c,id)
  for(let l of data.st)bays28(c,l)
  buildLots29(c,structures29.get(k))
+ transitArchitecture43(c);
  for(let e of data.es){road28(c,e);roadDetails31(c,e);gardens31(c,e)}
  for(const l of data.st)fuelKiosk31(c,l)
  if(!state.eco){streetLife30(c);localLife32(c)}
+ streetLayout45(c);
  if(c.trees.length)finishPlants18(c.g,0,c)
  const main=c.main31=batch(c.g)
  if(main){main.castShadow=main.receiveShadow=true;pack13(main)}
@@ -330,63 +332,78 @@ function cell28(i,j){
  c.people.push({x,y,z,style:t,o})
  }
  for(const b of c.blocks)b.cell29=c.g
- active28.set(k,c)
+ finishCity38(c);finishStreet45(c);c.peopleBounds42=peopleBounds42(c.people);c.peopleShown42=true;freezeCityMatrices42(c);active28.set(k,c)
+ addCityCell42(c,cityBlocks28,bucketIndex32,lights9)
 }
-let baseLights28=null,tileX28=-1,tileZ28=-1,cityRange28=0,waiting28=[]
+let baseLights28=null,tileX28=-1,tileZ28=-1,cityRange28=0,waiting28=[],planX46=Infinity,planZ46=Infinity,planYaw46=0
 function clearCells28(){
  for(const c of active28.values())dispose28(c)
  active28.clear();bucketIndex32.clear();cityBlocks28.length=0;waiting28=[];tileX28=tileZ28=-1
  if(baseLights28)lights9.splice(0,lights9.length,...baseLights28)
 }
 function stream28(force=false){
- const x=tr.x,z=-tr.s,at=x>805,u=stamp28(x),v=stamp28(z),r=at?(range31()===2?3:2):0
+ const x=tr.x,z=-tr.s,at=x>805,u=stamp28(x),v=stamp28(z),r=at?streamRadius42(range31()):0
  const changed=force||u!==tileX28||v!==tileZ28||cityRange28!==r
  if(!changed&&!waiting28.length)return
+ baseLights28??=lights9.slice()
  if(changed){
  tileX28=u;tileZ28=v;cityRange28=r
  if(!poi28.size&&at)placeSites28()
- for(let [k,c] of active28)if(force||!r||abs(c.i-u)>r||abs(c.j-v)>r){dispose28(c);active28.delete(k)}
+ const retired=[]
+ for(let [k,c] of active28)if(force||!r||abs(c.i-u)>r||abs(c.j-v)>r){retired.push(c);dispose28(c);active28.delete(k)}
+ removeCityCells42(retired,cityBlocks28,bucketIndex32,lights9)
  waiting28=[]
  if(r)for(let i=max(5,u-r);i<=u+r;i++)for(let j=v-r;j<=v+r;j++){
  if(active28.has(key28(i,j)))continue
- if(abs(i-u)<=1&&abs(j-v)<=1&&Math.hypot(max(0,abs(i*200+100-x)-100),max(0,abs(j*200+100-z)-100))<112)cell28(i,j)
+ if(i===u&&j===v)cell28(i,j)
  else waiting28.push([i,j,dist8(i*200+100,j*200+100,x,z)])
  }
- waiting28.sort((a,b)=>b[2]-a[2])
+ prioritizeStream46(waiting28,x,z,tr.yaw,tr.v);planX46=x;planZ46=z;planYaw46=tr.yaw
  }else{
- const end=performance.now()+(saver31||scale19<.84||state.eco?.92:load13>23?1.69:3.55)
+ if(Math.hypot(x-planX46,z-planZ46)>=18||Math.abs(Math.sin((tr.yaw-planYaw46)/2))>.24){prioritizeStream46(waiting28,x,z,tr.yaw,tr.v);planX46=x;planZ46=z;planYaw46=tr.yaw}
+ const end=performance.now()+Math.min(streamBudget42(),saver31||scale19<.84||state.eco?.92:load13>23?1.69:3.55)
  do{
  const [i,j]=waiting28.pop()
  cell28(i,j)
  }while(waiting28.length&&performance.now()<end)
  }
- cityBlocks28.length=0;baseLights28??=lights9.slice();lights9.splice(0,lights9.length,...baseLights28)
- for(let c of active28.values()){cityBlocks28.push(...c.blocks);lights9.push(...c.light)}
- indexBlocks32();town8.last9=-9999
+ town8.last9=-9999
 }
 const lenses28=[0x42fd8d,0xffc031,0xff3934].map(color=>new T.MeshBasicMaterial({color,toneMapped:false}))
 function draw28(t){
  stream28()
  if(faces29)faces29.emissiveIntensity=.83*dusk18.value
- const x=tr.x,z=-tr.s,night=dusk18.value>.34
+ const x=tr.x,z=-tr.s,night=dusk18.value>.34,range=range31(),band46=cityDetail46([402,560,749][range],[236,338,439][range],state.eco||saver31||load13>28?106:218,perfTier42()),visibleD=band46.visible,houseD=band46.house,shadowD=band46.shadow
+ const cityPeople=state.city28!==false,eco=state.eco
  for(let c of active28.values()){
- const d=Math.hypot(c.i*200+100-x,c.j*200+100-z)
- const range=range31()
- c.g.visible=d<[402,560,749][range]
+ const dx=c.i*200+100-x,dz=c.j*200+100-z,S=dx*dx+dz*dz
+ c.g.visible=S<visibleD*visibleD
  if(c.far31){
- const detail=d<[236,338,439][range]
+ const detail=S<houseD*houseD
  c.far31.visible=!detail;c.houses29.visible=detail
  }
- if(c.main31)c.main31.castShadow=d<218
+ if(c.main31)c.main31.castShadow=S<shadowD*shadowD
  if(!c.g.visible)continue
- if(c.night)c.night.visible=night;clock33(c);districtTick32(c,t,d);openShops32(c,d)
- for(let r of c.signals){
- const f=phase21(r.id,r.e);r.lens.position.y=r.y+4.68+.61*(f-1);r.lens.material=lenses28[f]
+ drawCity38(c,x,z,t);drawStreet45(c,x,z)
+ if(c.night)c.night.visible=night;clock33(c)
+ if(c.cast32||c.gates32){
+  if(cosmeticCityDue45(c,x,z,t,perfTier42())){const d=Math.sqrt(S);districtTick32(c,t,d);openShops32(c,d);cityPerf42.decorTicks45++}
+  else cityPerf42.decorSkipped45++
  }
+ for(let r of c.signals){
+ const f=phase21(r.id,r.e)
+ if(r.displayPhase42!==f){r.displayPhase42=f;r.lens.position.y=r.y+4.68+.61*(f-1);r.lens.material=lenses28[f]}
+ }
+ if(!cityPeople||!peopleNear42(c.peopleBounds42,x,z)){
+  if(c.peopleShown42)for(const a of c.people){a.o.visible=false;if(a.companion45)a.companion45.visible=false}
+  c.peopleShown42=false;cityPerf42.actorGroupsSkipped++;continue
+ }
+ c.peopleShown42=true
  for(let a of c.people){
- const o=a.o
- o.visible=state.city28!==false&&!(state.eco&&a.style>7)&&Math.hypot(a.x-x,a.z-z)<(a.style>7?147:108)
- if(!o.visible)continue
+ const o=a.o,px=a.x-x,pz=a.z-z,limit=a.style>7?147:108
+ cityPerf42.actorChecks++
+ o.visible=!(eco&&a.style>7)&&px*px+pz*pz<limit*limit
+ if(!o.visible){if(a.companion45)a.companion45.visible=false;continue}
  if(a.id!=null){
  const f=(tr.clock+a.id*3)%28
  if(a.style===4){
@@ -394,9 +411,9 @@ function draw28(t){
  const hold=f>=24||f>=9&&f<12||f>=21
  o.rotation.y=f<12?pi:pi/2;o.children[4].rotation.z=hold?1.71:.73+.44*sin(t*.006);o.children[3].rotation.x=hold?-1.67:-.43-.39*cos(t*.006)
  }else{
- walking33(a,t)
+ walking45(a,t)
  }
- }else if(a.style===6||a.style===7){o.rotation.y=sin(t*.00067);o.children[1].rotation.x=.17+.26*sin(t*.002)}
+ }else if(a.style===6||a.style===7)moveAnimal36(a,o,a.style===6,tr.clock)
  }
  }
 }

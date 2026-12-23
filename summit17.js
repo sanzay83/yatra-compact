@@ -27,8 +27,11 @@ function airSystem17(r,dt){
  let p=keys.brake?pedals9.brake:padBrake?padLevel9[1]:0
  if(heavy17()){
  let old=r.line17||0
- r.line17=old+(p-old)*min(1,dt*(p>old?9:16))
+ if(typeof d48active==='function'&&d48active())reservoir48(r,dt,p)
+ else{
+ r.line17=old+(p-old)*min(1,dt*(p>old?(lesson?9:10.5):16))
  r.air=100*clamp(((r.air??100)/100)-max(0,r.line17-old)*.154+dt*((r.engine?.061:0)-p*.058),0,1)
+ }
  if(old>.24&&!p&&!r.burst17){noise17(.18+old*.32,.059+old*.085,2200);noise17(.14+old*.17,.043,810);r.burst17=true}
  if(p)r.burst17=false
  }
@@ -74,6 +77,7 @@ function flash17(){
 let spray17,fall17,probe17,nextProbe17=0
 function build17(){
  for(const [i,a] of shuttles.entries()){
+ if(a.bike45){a.bulbs17=[glow9(a.m,0xfff3bc,.22,.17,.08,0,.96,-.92)];continue}
  const {w,l,h}=specs[a.k],b=l/2
  for(let side of [-1,1]){
  box(0x303638,side*(w*.5+.12),h*.68,-b+.18,.21,.41,.15)

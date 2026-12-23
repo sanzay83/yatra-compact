@@ -12,8 +12,9 @@ function streetScene9(){
  }
  shuttles.forEach((a,i)=>{
  assign24(a,i,a.k)
- let d=specs[a.k].l/2,w=specs[a.k].w*.39
- a.led=[-1,1].map(j=>[glow9(a.m,0xf72715,.33,.18,.1,w*j,.95,d+.11),glow9(a.m,0xffb224,.25,.15,.1,w*j,1.17,d+.11)])
+ makeMotorcycle45(a,i)
+ let d=a.spec24.l/2,w=a.spec24.w*.39
+ a.led=[-1,1].map(j=>[glow9(a.m,0xf72715,a.bike45?.13:.33,a.bike45?.08:.18,.1,w*j,a.bike45?.76:.95,d+.11),glow9(a.m,0xffb224,a.bike45?.12:.25,a.bike45?.07:.15,.1,w*j,a.bike45?.91:1.17,d+.11)])
  if(i===0){
  box(0xf3eedb,0,2.04,.6,2.12,1.99,4.42)
  for(let j of [-1,1]){
@@ -47,7 +48,7 @@ function streetScene9(){
  lamps9.push({node,e,red,amber,green})
  for(let j=-5;j<=5;j++)box(0xeadfc9,x+dx*13-dz*j*1.28,y+.087,z+dz*13+dx*j*1.28,.65,.034,3.25,0,e.angle)
  }
- let p=walkers[node%5].g.clone();p.visible=false;town8.add(p);walk9.push({node,p})
+ let p=walkers[node%5].g.clone();p.visible=false;town8.add(p);walk9.push({node,p,id:node,style:node%4,o:p})
  }
  flush()
  lots.forEach(({x,z,a},i)=>{
@@ -85,6 +86,7 @@ function streetScene9(){
  }
  label(closure9,'DIVERSION ↶',5,1.04,0,2.04,.14,'#d47417','#202020')
  batch(closure9)
+ makeRoadProps39(closure9)
  crash9=vehicle(0,false);town8.add(crash9);crash9.position.set(186,0,425);crash9.rotation.y=.6
  passenger9=walkers[2].g.clone();town8.add(passenger9)
  luggage9=new T.Group();town8.add(luggage9)
@@ -119,12 +121,12 @@ function phase21(id,e){
  return t<9?0:t<12?1:2
 }
 function red9(id,e){return signals9.includes(id)&&phase21(id,e)===2}
-function rush9(){const t=(tr?.clock||0)%360;return state.time===1||state.time===3&&(t>58&&t<107||t>269&&t<307)}
-function school28(){const t=(tr?.clock||0)%360;return state.time===1||state.time===3&&(t>34&&t<79||t>285&&t<326)}
+function rush9(){if(typeof rushHours39==='function')return rushHours39();const t=(tr?.clock||0)%360;return state.time===1||state.time===3&&(t>58&&t<107||t>269&&t<307)}
+function school28(){if(typeof schoolHours39==='function')return schoolHours39();const t=(tr?.clock||0)%360;return state.time===1||state.time===3&&(t>34&&t<79||t>285&&t<326)}
 function schoolZone28(x,z){return [109,198,312].some(j=>{const l=lots[first27+j];return dist8(l.x,l.z,x,z)<(balanced31?90:short30?67:210)})}
-function count9(){return min(58,[0,21,39,53][state.density]+(state.density&&isWorld()&&abs(tr.x)<210&&abs(tr.s+250)<168?3:0)+Math.round(pressure31(tr)*7)-(state.eco&&state.density>1?6:0))}
+function count9(){return min(58,[0,21,39,53][state.density]+(state.density&&isWorld()&&abs(tr.x)<210&&abs(tr.s+250)<168?3:0)+Math.round(pressure31(tr)*7*(typeof trafficFactor39==='function'?trafficFactor39():1))-(state.eco&&state.density>1?6:0))}
 function resetTraffic9(){
- crossingHolds33.clear()
+ crossingHolds33.clear();propStep39(tr,0,-1)
  shuttles.forEach((a,i)=>{
  a.active=i<count9()
  if(dist8(a.x||0,a.z||0,tr.x,-tr.s)<65||a.e.i===tr.closed){
@@ -134,7 +136,7 @@ function resetTraffic9(){
  let e=roads[31],u=(e.l-26-(i-21)*15)/e.l
  if(tr.closed!==31&&dist8(e.x+u*e.l*e.dx,e.z+u*e.l*e.dz,tr.x,-tr.s)>55){a.e=e;a.u=u;a.sign=1}
  }
- a.flash17=0;a.junction11=null;a.park10=false;a.served10=false;a.wait=a.pass=a.lane=a.speed=0;a.path=null;a.next=null
+ a.flash17=0;a.junction11=null;a.park10=false;a.served10=false;a.wait=a.pass=a.lane=a.speed=0;a.path=null;a.next=null;a.want39=a.queue39=a.release39=a.hitUntil39=a.hitFlash39=0;resetFilter45(a)
  if(a.e.i===tr.closed)a.e=roads[12]
  position8(a)
  })
@@ -147,26 +149,53 @@ function plan9(a,id){
  a.next={edge,sign}
  a.blink=Math.sign((a.e.dx*edge.dz-a.e.dz*edge.dx)*a.sign*sign)
 }
+function junctionGap36(a,dx,dz){
+ let result=Infinity
+ for(const b of shuttles){
+  if(a===b||!b.active||abs(a.m.position.y-b.m.position.y)>1.35)continue
+  const x=b.x-a.x,z=b.z-a.z,along=x*dx+z*dz
+  if(along<=0||along>22||abs(x*dz-z*dx)>(a.spec24.w+b.spec24.w)*.5+.45)continue
+  const turn=(b.path?b.m.rotation.y:b.e.angle+(b.sign>0?pi:0))
+  const parallel=abs(sin(turn)*dx+cos(turn)*dz)
+  // Give one already-entered vehicle priority through an intersecting conflict.
+  if(b.path&&parallel<.63&&along>2.8&&a.junction11===b.junction11&&(a.path.t>b.path.t+.13||abs(a.path.t-b.path.t)<=.13&&a.trafficOrder36<b.trafficOrder36))continue
+  const projected=(b.spec24.l*parallel+b.spec24.w*(1-parallel))*.5
+  result=min(result,max(0,along-a.spec24.l*.5-projected-.95))
+ }
+ return result
+}
 function cars9(dt){
- const r=tr,limit=count9(),rush31=pressure31(tr);populate23();priorities11();incident32(r,dt)
+ const r=tr,limit=count9(),rush31=pressure31(tr);populate23();priorities11();incident32(r,dt);propStep39(r,dt,r.closed)
  for(let [i,a] of shuttles.entries()){
- a.active=i<limit
+ a.active=i<limit;a.trafficOrder36=i
  if(!a.active)continue
+ if(a.hitUntil39>r.clock){
+  a.speed=Math.max(0,a.speed-7.8*dt);a.brake=true;a.turn15=0;
+  if(!a.path){a.u+=a.speed*dt*.22*a.sign/a.e.l;position8(a)}
+  continue;
+ }
  if(a.path){
- if(!crossLevel29(a,r)&&dist8(a.x,a.z,r.x,-r.s)<10&&dist8(a.path.tx,a.path.tz,r.x,-r.s)<dist8(a.x,a.z,r.x,-r.s)){a.brake=true;continue}
- a.brake=false;let p=a.path,u=p.t=min(1,p.t+dt*(p.rate33??=arcRate33(a,p.x,p.z,a.junction11))),b=1-u,oldX=a.x,oldZ=a.z
+ a.brake=false;let p=a.path,u=min(1,p.t+dt*(p.rate33??=arcRate33(a,p.x,p.z,a.junction11))),b=1-u,oldX=a.x,oldZ=a.z
+ const nx=b*b*p.x+2*u*b*p.cx+u*u*p.tx,nz=b*b*p.z+2*u*b*p.cz+u*u*p.tz,step=Math.hypot(nx-oldX,nz-oldZ)
+ if(step>0){
+  const dx=(nx-oldX)/step,dz=(nz-oldZ)/step
+  const clearance=min(actorGap37(a,dx,dz),playerGap34(a,r,dx,dz),junctionGap36(a,dx,dz))
+  if(clearance<step){a.brake=true;a.speed=0;continue}
+ }
+ p.t=u
  a.x=b*b*p.x+2*u*b*p.cx+u*u*p.tx
  a.z=b*b*p.z+2*u*b*p.cz+u*u*p.tz
  a.speed=min(14,Math.hypot(a.x-oldX,a.z-oldZ)/dt)
- a.m.position.set(a.x,roadY28(a.e,a.x,a.z),a.z);a.m.rotation.y=Math.atan2(oldX-a.x,oldZ-a.z)
+ a.m.position.set(a.x,p.y+(p.ty-p.y)*u,a.z);a.m.rotation.y=Math.atan2(oldX-a.x,oldZ-a.z)
  if(u===1){a.path=null;a.blink=0}
  continue
  }
  const e=a.e,dx=e.dx*a.sign,dz=e.dz*a.sign,id=a.sign>0?e.b:e.a
  let dist=(a.sign>0?1-a.u:a.u)*e.l
  if(dist<56&&!a.next)plan9(a,id)
- let maxV=i===0?15:a.v*(1-.206*rush31)*(1-.076*wet()),front=null,clear=true
- maxV=flow15(a,i,e,id,dist,maxV,dt);if(maxV<0)continue;maxV=limit11(a,i,id,dist,maxV);maxV=lanes19(a,e,id,dist,maxV);stop10(a,e,dist,dt,i);if(a.wait>0){maxV=0;a.wait-=dt}
+ let maxV=i===0?15:a.v*(1-.206*rush31)*(1-.076*wet()),front=null
+ if(typeof trafficSpeed48==='function')maxV*=trafficSpeed48(e,r.clock,scheduleHour39(r));
+ maxV=flow15(a,i,e,id,dist,maxV,dt);if(maxV<0)continue;maxV=limit11(a,i,id,dist,maxV);maxV=lanes19(a,e,id,dist,maxV);if(!a.bike45)stop10(a,e,dist,dt,i);if(a.wait>0){maxV=0;a.wait-=dt}
  if(id<base27&&signals9.includes(id)&&dist<45&&dist>13&&((r.clock+id*3)%28)>=24)maxV=min(maxV,max(0,dist-19))
  if(signals9.includes(id)&&dist<48&&dist>13.3&&(phase21(id,e)===2||phase21(id,e)===1&&dist>19+a.speed*a.speed/12))maxV=min(maxV,max(0,(dist-20)*.86))
  for(let b of shuttles){
@@ -177,44 +206,47 @@ function cars9(dt){
  continue
  }
  let delta=(b.u-a.u)*a.sign*e.l
- if(b.sign!==a.sign&&delta>0&&delta<max(135,9*(a.speed+b.speed)))clear=false
- if(b.sign===a.sign&&delta>0&&delta<34&&abs(b.lane-a.lane)<2.4&&(!front||delta<front.delta))front={delta,b}
+ if(b.sign===a.sign&&delta>0&&delta<max(50,a.speed*2.6+28)&&abs(b.lane-a.lane)<(a.spec24.w+b.spec24.w)*.5+.60&&(!front||delta<front.delta))front={delta,b}
  }
- const ahead=(r.x-a.x)*dx+(-r.s-a.z)*dz
- if(ahead>0&&ahead<122&&abs((r.x-a.x)*dz-(-r.s-a.z)*dx)>3.8&&dist8(r.x,-r.s,a.x,a.z)<120)clear=false
- if(a.park10||a.fuel15||a.wait>0||a.yield11||signals9.includes(id)&&dist<145)clear=false
- const wide31=e.w>=7.5
- if(wide31&&dist>90&&pass31(a,front,dist))a.pass=clamp(1.65+(front.delta+15)/max(2.6,a.v*1.15-front.b.speed),3.4,9)
- if(!wide31&&front&&!front.b.pass&&!front.b.blink&&front.b.wait<=0&&(i===0||a.v>front.b.v+1)&&clear&&dist>115&&!a.pass&&front.delta>13&&legalPass19(a,front.b,dist,i)&&!gates9.includes(e.i))a.pass=e.narrow||e.ridge?0:clamp(3+24/max(1,a.v-front.b.v),5,10)
- if((!wide31&&(!clear||dist<78))||dist<25||wet()>.65)a.pass=0;else if(a.pass)maxV*=1.16
- if(front&&(!a.pass||a.lane<3.2))maxV=min(maxV,max(0,spacing33(a,front.b,front.delta)))
- if(!wide31&&i===0&&wet()<=.65&&front&&front.b.yield11&&clear&&dist>50&&!e.narrow&&!gates9.includes(e.i))a.pass=max(a.pass,2)
- if(a.pass>0)a.pass=max(0,a.pass-dt)
+ const wide31=e.w>=7.5,wetRoad=wet(),peopleLine=actorGap37(a,dx,dz)
+ const exitLine=downstreamLine45(a,id,dist);
+ const controls=min(peopleLine,playerGap34(a,r,dx,dz),lamps24(a,id,dist,e),gate33(a,id,dist),exitLine)
+ const filter=a.bike45?filterIntent45(a,front,dist,dt,dx,dz,wetRoad,controls):null;
+ const passing=!a.bike45&&passIntent39(a,front,dist,dt,dx,dz,wetRoad,controls)
+ if(filter)maxV=min(maxV,filter.cap)
+ if(passing)maxV*=1.14
+ if(front)maxV=min(maxV,safeFollowing39(a,front.b,front.delta,wetRoad,rush31))
  const margin31=wide31?.39:1
- let lane=a.yield11?-1.85*margin31:a.park10?-2.7*margin31:a.pass?(wide31?e.w*.49:6.5):a.edge19||0
- if(wide31&&a.lane>2&&lane<1&&dist>17&&!returnClear31(a)){lane=e.w*.49;if(dist<33)maxV=min(maxV,5)}
- if(!wide31&&!a.pass&&!a.park10&&a.lane>2&&shuttles.some(b=>b!==a&&b.active&&b.e===e&&b.sign===a.sign&&abs(b.u-a.u)*e.l<12&&abs(b.lane)<1))lane=clear?6.5:0
+ let lane=a.yield11?-1.85*margin31:a.park10?-2.7*margin31:passing?e.w*.49:filter?filter.lane:a.edge19||0
+ if(!a.bike45&&wide31&&a.lane>1.75&&lane<1&&!returnClear31(a)){
+  lane=e.w*.49;maxV=min(maxV,dist<58?5:8)
+ }
  if(e.rank!=null){
-  if(e.i%23===1&&e.l>119&&!e.narrow&&!e.deck29&&!e.bridge&&Math.abs(a.u-.5)*e.l<25&&a.sign===(e.i%2?1:-1)){lane=max(1.48,lane);maxV=min(maxV,5)}
+  if(!a.bike45&&e.i%23===1&&e.l>119&&!e.narrow&&!e.deck29&&!e.bridge&&Math.abs(a.u-.5)*e.l<25&&a.sign===(e.i%2?1:-1)){lane=max(1.48,lane);maxV=min(maxV,5)}
   if(a.clear32){lane=-min(1.06,max(.23,e.w-4.56));maxV=min(maxV,2.25)}
   if(a.scene32)maxV=0
  }
- a.turn15=abs(lane-a.lane)>.45?Math.sign(lane-a.lane):0
- a.lane+=clamp((lane-a.lane)*2.55,-4.5,4.5)*dt
- const gap=(r.x-a.x)*dx+(-r.s-a.z)*dz
- if(!crossLevel29(a,r)&&gap>0&&gap<max(25,a.speed*a.speed/11+13)&&abs((r.x-a.x)*dz-(-r.s-a.z)*dx)<2.7)maxV=min(maxV,max(0,gap-11))
- maxV=driver28(a,i,e,id,dist,maxV);maxV=approach33(a,dist,maxV);const line24=min(lamps24(a,id,dist,e),gate33(a,id,dist))
+ a.turn15=a.want39>0||a.filterWait45>0&&!a.filter45?1:abs(lane-a.lane)>.35?Math.sign(lane-a.lane):0
+ a.lane+=clamp((lane-a.lane)*1.9,-2.5,2.5)*dt
+ const px=r.x-a.x,pz=-r.s-a.z,playerAlong=px*dx+pz*dz
+ if(!crossLevel29(a,r)&&playerAlong>0&&playerAlong<max(42,a.speed*2.6+25)&&abs(px*dz-pz*dx)<(a.spec24.w+car().w)*.5+.48){
+  const projected=max(0,-r.v*(sin(r.yaw)*dx+cos(r.yaw)*dz))
+  maxV=min(maxV,spacing33(a,{spec24:car(),speed:projected},playerAlong))
+ }
+ maxV=driver28(a,i,e,id,dist,maxV);maxV=approach33(a,dist,maxV);const leadLine=front?max(0,front.delta-(a.spec24.l+front.b.spec24.l)*.5-1.1):Infinity,line24=min(lamps24(a,id,dist,e),gate33(a,id,dist),playerGap34(a,r,dx,dz),peopleLine,leadLine,exitLine,filter?.stop??Infinity)
  maxV=min(approach24(line24),traffic22(a,i,e,dist,maxV,dx,dz))
- if(front&&!a.pass)maxV=min(maxV,front.b.speed+approach24(max(0,front.delta-(a.spec24.l+front.b.spec24.l)*.5-2.4-.65*a.speed)))
+ maxV=trafficQueue39(a,maxV,dt,rush31)
+ const profile=trafficProfile36(a)
+ if(peopleLine<14){a.pass=0;maxV=min(maxV,4.3)}
  a.brake=maxV<a.speed-.2||maxV<1
- a.speed+=clamp(maxV-a.speed,-7*dt,dt*(a.spec24.l>7?1.68:2.62)*(1-.15*wet()))
+ a.speed+=clamp(maxV-a.speed,-7*dt,dt*profile.accel*(1-.15*wet()))
  a.u+=min(line24,dt*a.speed)*a.sign/e.l;if(line24<.02)a.speed=0
  position8(a)
- if(dist<13.3&&a.next&&line24>0&&!a.block11&&(!signals9.includes(id)||phase21(id,e)===0||dist<14.95+a.spec24.l*.5-1.1)){a.junction11=id;
- let x=a.x,z=a.z
+ if(dist<13.3&&a.next&&line24>0&&!a.block11&&(!a.bike45||a.lane<1.35)&&(!signals9.includes(id)||phase21(id,e)===0||dist<14.95+a.spec24.l*.5-1.1)){a.junction11=id;
+ let x=a.x,z=a.z,y=a.m.position.y,yaw=a.m.rotation.y
  a.served10=false;a.e=a.next.edge;a.sign=a.next.sign;a.next=null;a.u=a.sign===1?13/a.e.l:1-13/a.e.l;a.pass=a.lane=0
  position8(a)
- a.path={x,z,cx:junctions[id][0],cz:junctions[id][1],tx:a.x,tz:a.z,t:0}
+ a.path={x,z,y,cx:junctions[id][0],cz:junctions[id][1],tx:a.x,tz:a.z,ty:a.m.position.y,t:0};a.x=x;a.z=z;a.m.position.set(x,y,z);a.m.rotation.y=yaw
  }
  }
 }
@@ -253,14 +285,14 @@ function trafficRules9(dt,road){
 }
 function showTraffic9(t){
  for(let {red,amber,green,node,e} of lamps9){const p=phase21(node,e);green.visible=p===0;amber.visible=p===1;red.visible=p===2}
- for(let {node,p} of walk9){
- let u=((tr.clock+node*3)%28-24)/4,[x,z]=junctions[node]
- p.visible=u>=0&&dist8(x,z,tr.x,-tr.s)<170
- if(p.visible){p.position.set(x+15*u-7.5,ground8(x,z),z+13);p.rotation.y=pi/2;stride10(p,t*.008)}
+ for(const a of walk9){
+ const [x,z]=junctions[a.node]
+ a.p.visible=dist8(x,z,tr.x,-tr.s)<128
+ if(a.p.visible)walking45(a,t);else if(a.companion45)a.companion45.visible=false
  }
  for(let a of shuttles){
  traffic13(a)
- if(a.m.visible)a.led.forEach(([br,bl],j)=>{br.visible=!!a.brake;bl.visible=((a.turn15||a.blink)===(j?1:-1))&&t%800<400})
+ if(a.m.visible)a.led.forEach(([br,bl],j)=>{br.visible=!!a.brake;bl.visible=(a.hitFlash39>tr.clock||(a.turn15||a.blink)===(j?1:-1))&&t%800<400})
  }
  ambulance9.forEach((o,i)=>o.visible=(t%460<230)===!!i);reflect32(t)
  for(let g of barriers9)g.visible=!tr.paidToll&&dist8(tr.x,-tr.s,g.position.x,g.position.z)<80

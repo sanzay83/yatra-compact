@@ -45,8 +45,7 @@ function yardFloor32(y){
   for(let i=-2;i<=2;i++)for(const side of [-1,1])box(i===0?0xf8c556:0xf1e7cc,i*7.1+side*y.width,.017,17.8-len*.5,.14,.023,len)
   box(0xffba31,0,.022,17.8,y.width*2,.02,.22)
   for(let n=0;n<11;n++)box(0xe4d5a6,0,.018,-10+n*2.4,.087,.018,1.28)
-  for(const side of [-1,1])for(let i=0;i<5;i++){
-   const x=side*(y.width+.54),z=17.6-i*len*.24
+  for(const [x,z] of parkCones48(y)){
    part(cone,0xea6f25,x,.37,z,.47,.76,.47);part(cyl,0xfff8ea,x,.44,z,.235,.096,.235)
   }
   for(let j=0;j<4;j++)for(let a of [-1,1])for(let h=0;h<3;h++){
@@ -79,7 +78,7 @@ function startYard32(kind,offset=0){
  if(parking&&id===5) return grid('Warehouse practice','The articulated container needs a longer dock. Choose a rigid truck for this bay.',[['Use cargo truck','choose9(2);startYard32(1)'],['Back','depot32()']])
  const g=new T.Scene(),cam=new T.PerspectiveCamera(parking?54:61,innerWidth/innerHeight,.08,130)
  g.background=new T.Color(0xbcd2db)
- const y=yard32={kind,parking,ids,offset,keys:{},cam,g,models:[],x:parking?-2.45:0,z:parking?-6:9,yaw:0,v:0,len:car().l,width:car().w*.5+.83,clock:0,last:performance.now(),id,aim:id,hold:0}
+ const y=yard32={kind,parking,ids,offset,keys:{},cam,g,models:[],x:parking?parkCourse48(offset).offset:0,z:parking?-6:9,yaw:parking?parkCourse48(offset).angle:0,v:0,len:car().l,halfWidth:car().w*.5,width:car().w*.5+parkCourse48(offset).clear,clock:0,last:performance.now(),id,aim:id,hold:0}
  g.environment=scene.environment
  g.add(new T.HemisphereLight(0xfff9e8,0xb6c9cc,1.78))
  const light=new T.DirectionalLight(0xfff5cf,1.65);light.position.set(-6,9,4);g.add(light)
@@ -100,7 +99,7 @@ function startYard32(kind,offset=0){
   }
   y.avatar=stock28(0,g,0,.02,8,pi)
  }
- $('yardName32').textContent=parking?'Warehouse   /   Bay 03':kind===2?'Company garage':'Showroom   /   '+(offset/3+1)+' of '+Math.ceil(ids.length/3)
+ $('yardName32').textContent=parking?parkCourse48(offset).name:kind===2?'Company garage':'Showroom   /   '+(offset/3+1)+' of '+Math.ceil(ids.length/3)
  $('yardMove32').textContent=parking?'Reset':'Next row ›'
  show('yardMove32',parking||ids.length>3)
  $('up32').textContent=parking?'Drive':'Walk';$('down32').textContent=parking?'Reverse':'Back'
@@ -109,7 +108,7 @@ function startYard32(kind,offset=0){
 }
 function turnPage32(){
  const y=yard32
- if(y)startYard32(y.kind,y.offset+3<y.ids.length?y.offset+3:0)
+ if(y)startYard32(y.kind,y.parking?y.offset:y.offset+3<y.ids.length?y.offset+3:0)
 }
 function cleanYard32(){
  if(yard32){dispose28({g:yard32.g});yard32=null}
@@ -125,7 +124,7 @@ function chooseYard32(){
   y.v=0;y.hold=1.4;return
  }
  const id=y.aim
- exitYard32();choose9(id);closePanel()
+ exitYard32();browse39(id);if(canDrive41(id))closePanel();else vehicle35(id)
 }
 function drawYard32(t){
  const y=yard32;if(!y)return
@@ -141,23 +140,18 @@ function drawYard32(t){
    y.clock+=dt
    y.hold=max(0,y.hold-dt)
    y.v=y.hold?0:move?clamp(y.v+move*dt*3.15,-3.39,4.22):y.v*Math.exp(-4.05*dt)
+   const oldPose=[y.x,y.z,y.yaw];
    y.yaw=clamp(y.yaw+turn*dt*y.v/max(2.95,y.len*.64)*.8,-1.17,1.17)
    y.x=clamp(y.x-y.v*dt*sin(y.yaw),-14,14);y.z=clamp(y.z-y.v*dt*cos(y.yaw),-15+y.len*.5,18.2-y.len*.5)
-   const q=car(),w=q.w*.5
-   let hit=false
-   for(const a of [-1,1])for(const b of [-1,1]){
-    const x=y.x+a*w*cos(y.yaw)+b*y.len*.5*sin(y.yaw),z=y.z-a*w*sin(y.yaw)+b*y.len*.5*cos(y.yaw)
-    if(z>18.38||z>11.74&&abs(x)>9.25||z>=15.83-y.len&&abs(abs(x)-y.width-.54)<.24)hit=true
-   }
-   if(hit){y.z-=.28;y.v=0;y.clock+=1.25}
+   if(!parkIsClear48(y)){[y.x,y.z,y.yaw]=oldPose;y.v=0;y.clock+=1.25;y.hold=.25;y.hits=(y.hits||0)+1}
    y.truck.position.set(y.x,.035,y.z);y.truck.rotation.y=y.yaw
    if(y.v<-.38)y.backed=true
-   if(y.backed&&abs(y.x)<.58&&abs(y.z-y.goal)<.76&&abs(y.yaw)<.096&&abs(y.v)<.084){
-    y.won=true;y.v=0;state.parkBest32=min(state.parkBest32||1e8,Math.round(y.clock*10));save();$('yardSelect32').textContent='Try again'
+   if(parkComplete48(y)){
+    y.won=true;y.v=0;state.parkBest32=min(state.parkBest32||1e8,Math.round(y.clock*10));state.parkRecords48??={};state.parkRecords48[y.offset]=min(state.parkRecords48[y.offset]||1e8,Math.round(y.clock*10));save();$('yardSelect32').textContent='Try again'
    }
   }
   cam.position.set(y.x*.73,8.04,max(-17.34,y.z-9.75));cam.lookAt(y.x*.72,1.12,y.z+2.92)
-  const msg=y.won?'Parked in '+y.clock.toFixed(1)+' s  ·  Best '+(state.parkBest32/10).toFixed(1)+' s':'Reverse into 03  ·  '+(y.goal-y.z).toFixed(1)+' m  ·  '+(y.x<0?'←':'→')+' '+abs(y.x).toFixed(1)+' m  ·  '+Math.round(y.yaw*180/pi)+'°'
+  const msg=y.won?'Parked in '+y.clock.toFixed(1)+' s  ·  Best '+(state.parkRecords48[y.offset]/10).toFixed(1)+' s · Contacts '+(y.hits||0):'Reverse into 03  ·  '+(y.goal-y.z).toFixed(1)+' m  ·  '+(y.x<0?'←':'→')+' '+abs(y.x).toFixed(1)+' m  ·  '+Math.round(y.yaw*180/pi)+'° · Contacts '+(y.hits||0)
   if($('yardMessage32').textContent!==msg)$('yardMessage32').textContent=msg
  }else{
   y.yaw+=turn*dt*1.87

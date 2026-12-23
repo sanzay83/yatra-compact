@@ -22,7 +22,7 @@ function descent19(r,grade,gas,spd,dt){
 const horns19=[[386,482],[246,311],[195,246],[212,268],[220,293],[173,219],[402,504],[238,318],[526,658],[312,390],[363,450],[435,526]]
 function airHorn19(){
  if(!state.audio||!ctx)return
- const [f,g]=horns19[modelID()],brass=heavy17()&&![8,13,23].includes(modelID())
+ const [f,g]=typeof hornProfile48==='function'?hornProfile48(modelID()):horns19[modelID()%horns19.length],brass=heavy17()&&![8,13,23].includes(modelID())
  const at=ctx.currentTime,stop=at+(brass?.876:.566)
  for(let [j,pitch] of [f,g,f*2.006,g*1.998].entries()){
   const bell=ctx.createOscillator(),amp=ctx.createGain()

@@ -1,5 +1,5 @@
 // Eye location from the front bumper. The seat and the windscreen framing are independent.
-function seat21(q){const a=seatBase26(q);a[0]+=((state.slide32??2)-2)*.041;a[2]+=[0,-.18,.22][state.depth26||0];return a}
+function seat21(q){const a=seatBase26(q),id=modelID();if(id===0){a[0]+=.035;a[1]-=.075;a[2]+=.08}else if(id===1){a[0]+=.068;a[1]+=.14;a[2]-=.15}else if(id===2){a[0]+=.075;a[1]+=.21;a[2]+=.14};a[0]+=((state.slide32??2)-2)*.041;a[2]+=[0,-.18,.22][state.depth26||0];return a}
 function seatBase26(q){
  const i=shape22(modelID())
  if(modelID()===3)return [q.w*.246,2.156+state.seats[2],-q.l*.5+2.33]
@@ -61,7 +61,7 @@ function fitCab21(){
  panel21.scale.set(factor,factor,1)
  // Each strip is half the atlas. Map the actual radio and instrument recesses.
  maps21.cabin.repeat.set(1,.497);maps21.cabin.offset.y=bus?.001:.501
- const w=max(3.46,wide*2.13),right=wide*.944,left=right-w,top=bus?-.221:-.266,h=bus?1.024:1.002
+ const w=max(3.46,wide*(i===0?2.04:i===1?2.23:2.13)),right=wide*.944,left=right-w,top=i===0?-.304:i===1?-.248:i===2?-.164:bus?-.221:-.266,h=bus?1.024:1.002
  const layout=designs23[i],mid=left+w*hub23(i),y=top-h*(layout[7]===2?.296:.259)
  project21(backing21,0,-.798,wide*2.1,1.076,1.106)
  project21(dash21,left+w*.5,top-h*.5,w,h,1);cockpit26(wide,bus,top)
@@ -88,8 +88,9 @@ function fitCab21(){
   edge.position.set(dir*wide*(j?.903:.993)*1.16,.34,-1.16);edge.rotation.z=dir*(j?.192:.099)
  }
  for(const {body,sign} of mirrors){
-  let d=.82,scale=bus?1.18:.87
+  let d=.82,scale=i===2?1.27:i===1?1.15:i===0?.91:bus?1.18:.87
   body.position.set(sign*(wide-.178*scale)*d,-.024*d,-d)
   body.scale.setScalar(d*scale)
  }
+ if(typeof layoutCab46==='function')layoutCab46(i,wide,top)
 }
