@@ -88,7 +88,7 @@ function fmControls19(){
  const active=tab14==='fm'
  show('fm19',active)
  if(!active)return
- let fav=fast24.has(state.star19)?state.star19:0,live=channel13>=4&&channel13<firstSong21
+ let fav=(typeof webFM14==='function'&&webFM14()?state.star19>=4&&state.star19<firstSong21:fast24.has(state.star19))?state.star19:0,live=channel13>=4&&channel13<firstSong21
  $('favorite19').textContent=(live&&fav===channel13?'★ ':'☆ ')+L('Favourite','मनपर्ने')
  $('favorite19').disabled=!live
  $('recall19').disabled=!fav

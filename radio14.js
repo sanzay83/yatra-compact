@@ -18,6 +18,10 @@ let songs14=[],token14=0,held14=false,status14='',volume14=-1,tab14='fm'
 try{songs14=JSON.parse(localStorage.yatraTracks14||'[]').filter(t=>typeof t.name==='string'&&/^song:[a-f0-9-]+$/.test(t.src))}catch{}
 const stations13=['','Himal • Folk','Ring Road • Beats','Phewa • Chill',...fm14.map(t=>t.name),...songs14.map(t=>t.name)]
 let deck13=new Audio(),channel13=0
+// Browser streams use HTMLAudioElement. Native Android keeps its original scan and playback clock.
+const webFM14=()=>!window.YatraRadio;
+const browserFMStatus14=new Map();
+const fmWait14=()=>webFM14()?20000:3000;
 function levels14(){
  const v=(state.volume13??45)/100*(cam===1?1:walking?.28:.75)*(talking20()?(priority20===1?.72:.31):1)
  if(v===volume14)return
@@ -28,6 +32,14 @@ function event14(id,what){
  if(!id){status14='No compatible app found';syncRadio13();return}
  if(id!==token14||!channel13)return
  if(channel13>=4&&channel13<firstSong21){
+  if(webFM14()){
+   if(what==='playing'){started24=0;fast24.add(channel13);browserFMStatus14.set(channel13,'live');status14='LIVE FM';syncRadio13();if(tab14==='fm'&&!$('tuner13').hidden)tabs14('fm');return}
+   if(what==='buffering'){if(!started24){started24=performance.now();setTimeout(()=>{if(token14===id&&started24)event14(id,'error')},fmWait14())}status14='Buffering…';syncRadio13();return}
+   if(what==='error'||what==='ended'){
+    const last=channel13;fast24.delete(last);browserFMStatus14.set(last,'retry');
+    radio13(0);status14='Station unavailable · tap to retry';syncRadio13();if(tab14==='fm'&&!$('tuner13').hidden)tabs14('fm');reconnect19(last);return
+   }
+  }
   if(what==='playing'){
    if(started24&&performance.now()-started24>3000)what='error'
    else started24=0
@@ -69,15 +81,15 @@ let retry17=false
 function radio13(n,retry=false){
  retry17=retry;if(n&&!retry)fmTried19.clear()
  if(mode!=='drive'&&n)return
- if(n>=4&&n<firstSong21&&!fast24.has(n)){tabs14('fm');return}
+ if(n>=4&&n<firstSong21&&!webFM14()&&!fast24.has(n)){tabs14('fm');return}
  if(!stations13[n]&&n)n=1
  let id=++token14
  started24=0
  if(n>=4&&n<firstSong21){
   started24=performance.now()
-  setTimeout(()=>{if(id===token14&&started24)event14(id,'error')},3000)
+  setTimeout(()=>{if(id===token14&&started24)event14(id,'error')},fmWait14())
  }
- deck13.onerror=null;deck13.onended=null;deck13.pause()
+ deck13.onerror=null;deck13.onended=null;deck13.onwaiting=null;deck13.onplaying=null;deck13.pause()
  if(window.YatraRadio)YatraRadio.stop()
  if(deck13.hasAttribute('src')){deck13.removeAttribute('src');deck13.load()}
  held14=false;channel13=n;status14=''
@@ -91,6 +103,7 @@ function radio13(n,retry=false){
  deck13.loop=n<4
  deck13.onerror=()=>event14(id,'error')
  deck13.onended=()=>event14(id,'ended')
+ if(webFM14()&&n>=4&&n<firstSong21){deck13.onwaiting=()=>event14(id,'buffering');deck13.onplaying=()=>event14(id,'playing')}
  const playable=n>=firstSong21&&typeof radioTrack48==='function'?radioTrack48(source):source
  if(!playable){event14(id,'error');return}
  deck13.src=playable
@@ -101,7 +114,7 @@ function radio13(n,retry=false){
 }
 function step14(delta){
  if(tab14==='fm'){
-  const keys=[...fast24].sort((a,b)=>a-b),idx=keys.indexOf(channel13||state.station13)
+  const keys=webFM14()?fm14.map((_,i)=>i+4):[...fast24].sort((a,b)=>a-b),idx=keys.indexOf(channel13||state.station13)
   if(!keys.length)return tabs14('fm')
   return radio13(keys[idx<0?0:(idx+delta+keys.length)%keys.length])
  }
@@ -159,9 +172,9 @@ function tabs14(tab){
  const list=$('tracks14');list.replaceChildren()
  let start=local?firstSong21:tab==='fm'?4:1,end=local?stations13.length:start===4?firstSong21:start+3
  for(let i=start;i<end;i++){
- if(tab==='fm'&&!fast24.has(i))continue
+ if(tab==='fm'&&!webFM14()&&!fast24.has(i))continue
  const b=document.createElement('button')
- b.textContent=(channel13===i?'▶  ':'')+stations13[i]
+ b.textContent=(channel13===i?'▶  ':'')+stations13[i]+(tab==='fm'&&webFM14()&&browserFMStatus14.get(i)==='retry'?' · retry':'')
  b.className=channel13===i?'sel14':''
  b.onclick=()=>radio13(i);list.append(b)
  }
@@ -194,6 +207,10 @@ function rescan24(){
  round24++;next24=4;fast24.clear();tabs14('fm')
 }
 function fmList24(el){
+ if(webFM14()){
+  const note=document.createElement('small');note.textContent='Internet Live FM · tap a station to tune. Requires an internet connection.';el.append(note);
+  const f=document.createElement('button');f.textContent='Play offline music';f.onclick=()=>radio13(1);el.append(f);return
+ }
  scan24()
  const busy=probe24.size>0||next24<firstSong21
  const b=document.createElement('button')

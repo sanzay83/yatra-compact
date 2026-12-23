@@ -4,7 +4,7 @@
  $('menu').firstElementChild.append(entry)
  const help=document.createElement('dialog')
  help.id='webGuide'
- help.innerHTML='<form method="dialog"><button aria-label="Close">×</button></form><small>YATRA  /  यात्रा</small><h2>Driving on the web</h2><p>Turn your phone sideways and use the pedals or play with a keyboard. Choose Explore for a free drive.</p><div class="guideKeys"><b>W A S D / arrows</b> Drive <b>C / R</b> Camera / reverse <b>H / L</b> Horn / lights <b>M / X</b> Map / exit vehicle <b>Enter / Space</b> Board / pause</div><p>Progress stays in this browser. Use Import driver for an exported Android save. Export a backup in Settings → Save transfer. Android and browser progress stay separate unless you import a backup.</p><button id="expandWeb">Fullscreen</button> <button id="motionWeb">Enable tilt</button> <button id="installWeb">Install Yatra</button><p id="offlineWeb">Preparing offline game…</p><p id="feedbackWeb"></p><a href="MAP-LICENSE.txt" target="_blank" rel="noopener">© OpenStreetMap contributors &amp; credits</a><p><a href="download.html" target="_blank" rel="noopener">Download Android APK</a></p>'
+ help.innerHTML='<form method="dialog"><button aria-label="Close">×</button></form><small>YATRA  /  यात्रा</small><h2>Driving on the web</h2><p>Turn your phone sideways and use the pedals or play with a keyboard. Choose Explore for a free drive.</p><div class="guideKeys"><b>W A S D / arrows</b> Drive <b>C / R</b> Camera / reverse <b>H / L</b> Horn / lights <b>M / X</b> Map / exit vehicle <b>Enter / Space</b> Board / pause</div><p>Progress stays in this browser. Use Import driver for an exported Android save. Export a backup in Settings → Save transfer. Android and browser progress stay separate unless you import a backup. Live FM is available while driving: tap Radio, then Live FM, and select a station. Internet required.</p><button id="expandWeb">Fullscreen</button> <button id="motionWeb">Enable tilt</button> <button id="installWeb">Install Yatra</button><p id="offlineWeb">Preparing offline game…</p><p id="feedbackWeb"></p><a href="MAP-LICENSE.txt" target="_blank" rel="noopener">© OpenStreetMap contributors &amp; credits</a><p><a href="download.html" target="_blank" rel="noopener">Download Android APK</a></p>'
  document.body.append(help)
  entry.onclick=()=>help.showModal()
  let installPrompt=null;
@@ -88,7 +88,7 @@
  },true)
  addEventListener('blur',()=>{keys={};turn=0;cruise=false;for(const key of ['gas','brake'])release9(key)})
  if(!window.YatraRadio){
-  for(const b of $('tabs14').children)if(b.dataset.page==='fm')b.hidden=true
-  tab14='offline'
+  for(const b of $('tabs14').children)if(b.dataset.page==='fm')b.hidden=false
+  tab14='fm'
  }
 })()

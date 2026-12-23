@@ -26,3 +26,6 @@ See FEATURE-LEDGER.md for the exact 50-feature status. The web edition is instal
 
 ## 4.3.1 visual realism
 Photographic CC0 surface atlases, photo sky/reflections, filmic tonemapping, rounded pedestrians and more detailed fuel pumps. Settings > Display > Visual realism offers Battery, Balanced and Cinematic (Ultra). Not a literal photo-reconstruction of Nepal. See realism51/CREDITS.txt.
+
+## Browser live FM
+While driving, tap Radio → Live FM and select a station. The browser plays the existing approved HTTPS internet-radio streams directly using its local audio element; no native bridge is needed. Requires connectivity to the station. Stations with playback errors remain available to retry. Android FM behaviour is unchanged.
