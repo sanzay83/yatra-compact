@@ -1,7 +1,7 @@
 'use strict';
 // Static self-owned audio bundle. No user tracking or private uploads.
 const ROOT=new URL(self.registration.scope);
-const APP_CACHE='yatra-shell-4.5.1', MEDIA_CACHE='yatra-media-v1';
+const APP_CACHE='yatra-shell-4.5.2', MEDIA_CACHE='yatra-media-v1';
 const packPrefix=new URL('web-media/',ROOT);
 const chunks=new Map();
 let mapping=null;
@@ -25,7 +25,7 @@ function byteRange(header,total){
  return {start,end}
 }
 async function voiceResponse(request,path){
- const map=await packMap(),name=map[path];
+ const name=path.startsWith('voices36/te/')?'pack-06.json':(await packMap())[path];
  if(!name)return new Response('Voice clip not found',{status:404})
  const pack=await packGet(name),encoded=pack[path];
  if(typeof encoded!=='string')return new Response('Voice clip not found',{status:404})
@@ -42,6 +42,8 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  const manifest=await fetch(new URL('pwa-assets.json',ROOT),{cache:'no-store'});if(!manifest.ok)throw Error('App cache manifest unavailable');
  const names=await manifest.json();const cache=await caches.open(APP_CACHE);
  for(let i=0;i<names.length;i+=8)await cache.addAll(names.slice(i,i+8).map(n=>new URL(n,ROOT).href));
+ // Telugu media is a separate immutable pack. Cache it for offline announcements.
+ await packGet('pack-06.json').catch(()=>{});
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith('yatra-shell-')&&name!==APP_CACHE)await caches.delete(name);await self.clients.claim()})()));

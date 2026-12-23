@@ -1,13 +1,13 @@
 // All phrases are pre-rendered speech, available without a device TTS engine or an internet connection.
-const voiceLang36=()=>['ne','hi','en'].includes(state.voiceLang36)?state.voiceLang36:'ne'
-const voiceLangLabel36=()=>({ne:L('Nepali','नेपाली'),hi:L('Hindi','हिन्दी'),en:L('English','अङ्ग्रेजी')})[voiceLang36()]
+const voiceLang36=()=>['ne','hi','en','te'].includes(state.voiceLang36)?state.voiceLang36:'ne'
+const voiceLangLabel36=()=>({ne:L('Nepali','नेपाली'),hi:L('Hindi','हिन्दी'),en:L('English','अङ्ग्रेजी'),te:'Telugu · తెలుగు'})[voiceLang36()]
 function voicePath36(name){
  const lang=voiceLang36();
  if(lang!=='ne')return 'voices36/'+lang+'/'+name+'.mp3';
  return 'nepali/'+(name.startsWith('chat')?'':(state.voice20===1?'1/':'0/'))+name+'.mp3';
 }
 function chooseVoice36(lang){
- if(!['ne','hi','en'].includes(lang))return;
+ if(!['ne','hi','en','te'].includes(lang))return;
  quiet20();state.voiceLang36=lang;save();voiceMenu20();demo20('hello');
 }
 const voices20=()=>[L('Sajilo','सजिलो'),L('Kala','कला')]
@@ -146,7 +146,7 @@ function voiceMenu20(from){
  const level=state.loud20??85
  const meter='<label id="volume20">'+L('Voice volume','आवाजको स्तर')+' <input id="volumeVoice20" type="range" min="10" max="100" step="5" value="'+level+'" oninput="volume20change(this)" onchange="save()"><b id="level20">'+level+'%</b></label>'
  grid(L('Voice packs','आवाज प्याक'),(typeof recordedVoiceTitle48==='function'?recordedVoiceTitle48():(humanPack38()?L('Human recording pack: ','मानव आवाज: '):L('Offline synthesized voice: ','अफलाइन कृत्रिम आवाज: '))+voiceLangLabel36())+meter,[
-  ...['ne','hi','en'].map((lang,i)=>[(voiceLang36()===lang?'✓ ':'')+[L('Nepali','नेपाली'),L('Hindi','हिन्दी'),L('English','अङ्ग्रेजी')][i],"chooseVoice36('"+lang+"')"]),
+  ...['ne','hi','en','te'].map((lang,i)=>[(voiceLang36()===lang?'✓ ':'')+[L('Nepali','नेपाली'),L('Hindi','हिन्दी'),L('English','अङ्ग्रेजी'),'Telugu · తెలుగు'][i],"chooseVoice36('"+lang+"')"]),
   ['<span id="sample20">'+L('▶  Listen','▶  सुन्नुहोस्')+'</span>',"demo20('hello')"],
 
   ...(voiceLang36()==='ne'&&!humanPack38()?[[L('Voice','आवाज')+' · '+voices20()[state.voice20===1?1:0]+'  ›',"setSpeech20('speaker')"]]:[]),
@@ -169,7 +169,7 @@ function volume20change(x){
 }
 function credits20(){
  quiet20()
- grid(L('Voice credits','आवाजको श्रेय'),humanPack38()?L('Human recording credit is included in the installed pack.','मानव आवाजको श्रेय प्याकमा छ।'):L('Synthesized voices: Kokoro-82M (Alpha/Omega Hindi, Emma/George English); legacy Hindi eSpeak NG and English CMU Flite; Nepali Sajilo/Kala (Ampixa). No bundled human dialogue recordings are installed. Optional on-device imported recordings are user-declared and may override individual cues.','पुनःस्थापित कृत्रिम आवाज: नेपाली सजिलो/कला, हिन्दी र अङ्ग्रेजी। मानव आवाज उपलब्ध छैन।'),[[L('Back','पछाडि'),'voiceMenu20()']])
+ grid(L('Voice credits','आवाजको श्रेय'),humanPack38()?L('Human recording credit is included in the installed pack.','मानव आवाजको श्रेय प्याकमा छ।'):L('Synthesized voices: Kokoro-82M (Alpha/Omega Hindi, Emma/George English); legacy Hindi eSpeak NG and English CMU Flite; Nepali Sajilo/Kala (Ampixa); Telugu Venkatesh (Piper, trained by PravalX on AI4Bharat IndicVoices-R, CC BY 4.0). No bundled human dialogue recordings are installed. Optional on-device imported recordings are user-declared and may override individual cues.','पुनःस्थापित कृत्रिम आवाज: नेपाली सजिलो/कला, हिन्दी, अङ्ग्रेजी र तेलुगु। मानव आवाज उपलब्ध छैन।'),[[L('Back','पछाडि'),'voiceMenu20()']])
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet20()})
 window.addEventListener('pagehide',quiet20)

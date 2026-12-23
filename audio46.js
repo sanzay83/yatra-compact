@@ -56,7 +56,7 @@ window.addEventListener('pagehide',()=>audioSilence46(true))
 // Optional user-authorized recordings. IndexedDB keeps audio on this device;
 // an imported partial set overrides only its own language and known cue names.
 const uploaded46=new Map()
-const voiceLangs46=['ne','hi','en']
+const voiceLangs46=['ne','hi','en','te']
 function localVoiceKey46(lang,name){return voiceLangs46.includes(lang)&&neuralCues40.has(name)?lang+'/'+name:null}
 function activeLocalVoice46(lang,name){return state.localHuman46?.[lang]===true?uploaded46.get(localVoiceKey46(lang,name))||null:null}
 function countLocalVoice46(lang){return [...uploaded46.keys()].filter(n=>n.startsWith(lang+'/')).length}
