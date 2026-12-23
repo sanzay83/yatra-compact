@@ -16,9 +16,22 @@ button.addEventListener('click', async()=>{
  const meta=await fetch('downloads/manifest.json').then(r=>{if(!r.ok)throw Error();return r.json()});
  const arrays=[];let received=0;
  for(const part of meta.parts){
- const response=await fetch('downloads/'+part.path);if(!response.ok)throw Error();
- const data=new Uint8Array(await response.arrayBuffer());if(data.byteLength!==part.size)throw Error();
- arrays.push(data);received+=data.length;progress.value=received/meta.size*95;status.textContent='Downloaded '+Math.round(received/meta.size*100)+'%';
+ // Small range reads reduce failed transfers on slow mobile connections.
+ let offset=0;
+ while(offset<part.size){
+  const end=Math.min(part.size-1,offset+1999999);let accepted=null;
+  for(let attempt=0;attempt<3&&!accepted;attempt++){
+   try{
+    const response=await fetch('downloads/'+part.path,{headers:{Range:'bytes='+offset+'-'+end},cache:attempt?'reload':'default'});
+    if(!response.ok)throw Error();
+    const data=new Uint8Array(await response.arrayBuffer());
+    if(response.status===206&&data.length===end-offset+1&&response.headers.get('Content-Range')==='bytes '+offset+'-'+end+'/'+part.size)accepted=data;
+    else if(response.status===200&&offset===0&&data.length===part.size)accepted=data;
+    else throw Error();
+   }catch(e){if(attempt===2)throw e}
+  }
+  arrays.push(accepted);offset+=accepted.length;received+=accepted.length;progress.value=received/meta.size*95;status.textContent='Downloaded '+Math.round(received/meta.size*100)+'%';
+ }
  }
  if(received!==meta.size)throw Error();
  const bytes=new Uint8Array(received);let offset=0;for(const p of arrays){bytes.set(p,offset);offset+=p.length}
