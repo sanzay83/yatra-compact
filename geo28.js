@@ -4,7 +4,7 @@ const first27=lots.length,base27=junctions.length,oldRoads27=roads.length
 const east28=balanced31?5600:short30?4000:14000,stamp28=p=>Math.floor(p/200),key28=(i,j)=>i*2048+j,tiles28=new Map()
 const lotAt28=new Map(lots.map((l,i)=>[l.id,i])),near28=new Map()
 const districts27={K:['Kathmandu','काठमाडौं'],L:['Lalitpur','ललितपुर'],B:['Bhaktapur','भक्तपुर']}
-const heritage27=[3,36,85,100,120,155,158],site28=[...heritage27,7,15,172,200,201,202]
+const heritage27=[3,36,85,100,120,155,158],site28=[...heritage27,7,15,172,200,201,202,171,137]
 function bucket28(x,z){
  const i=stamp28(x),j=stamp28(z),k=key28(i,j)
  if(!tiles28.has(k))tiles28.set(k,{i,j,es:[],ps:[],st:[],water:[]})

@@ -153,7 +153,7 @@ function legacyBoardFrame48(r,t,m){
  if(!r||isWorld()||mode!=='drive'||freight9()||lesson||!boarding||!r.serviceQueue39)return
  const q=car(),size=r.serviceQueue39
  walkers.forEach(({g,legs},j)=>{
-  const actor=boardActor39(j,size,boarding,2.65);g.visible=!!actor;if(!actor)return
+  const actor=boardActor39(j,size,boarding,2.65);g.visible=!!actor;if(typeof boardingLuggage53==='function')boardingLuggage53(g,j,actor,t);if(!actor)return
   const p=passengerDoorPose48(actor.a,q.w,state.k===1?.91:.45,m.userData.door.z,j)
   g.position.copy(m.position).add(new V(...p).applyAxisAngle(new V(0,1,0),r.yaw));g.rotation.y=r.yaw+(actor.leaving?-1:1)*Math.PI/2
   const stride=Math.sin(t*.014+j*.4)*.5;legs[0].rotation.x=stride;legs[1].rotation.x=-stride

@@ -1,10 +1,10 @@
-# Yatra — Nepal Driving Simulator 4.4.0
+# Yatra — Nepal Driving Simulator 4.5.0
 Play the Nepal-based driving simulator in your browser:
 https://sanzay83.github.io/yatra-compact/
 
-Android APK download: https://sanzay83.github.io/yatra-compact/download.html (checksum-verified, assembled from four repository parts).
+Android APK download: https://sanzay83.github.io/yatra-compact/download.html (checksum-verified, assembled from five repository parts).
 
-The current browser edition brings the tested Yatra 4.4.0 game to GitHub Pages, including 24 vehicles, career mode, rental/purchase, mapped routes, driving physics, cabin controls, parking training, sandbox, replay, local voice imports and offline convoy exchange.
+The current browser edition brings the tested Yatra 4.5.0 game to GitHub Pages, including 24 vehicles, career mode, rental/purchase, mapped routes, driving physics, cabin controls, parking training, sandbox, replay, local voice imports and offline convoy exchange. This stage adds dual headlights, attached boarding luggage, spatial traffic audio and two additional garden landmark scenes.
 
 ## Controls
 Phone: rotate landscape, tap Fullscreen in the garage or driving toolbar. Desktop: WASD/arrows, C camera, R reverse at a stop, Space pause, Enter board, F fullscreen. Progress is local to the browser/origin; export/import a driver save through Settings to transfer Android progress. Browser hardware and WebGL support vary.
@@ -13,7 +13,7 @@ Phone: rotate landscape, tap Fullscreen in the garage or driving toolbar. Deskto
 ```sh
 python3 -m http.server 8000 --directory .
 ```
-Open http://localhost:8000/. Bundled Hindi and English speech is delivered by a same-origin service worker (HTTPS or localhost required); the original recordings are preserved byte for byte in local voice bundles. They are synthesized, not human voice performances. User-authorized imported dialogue and music remain local. Nepali audio and ambient sound are retained. Live FM requires the native app. Offline convoy ghosts are not live multiplayer.
+Open http://localhost:8000/. Bundled Hindi and English speech is delivered by a same-origin service worker (HTTPS or localhost required); the original recordings are preserved byte for byte in local voice bundles. They are synthesized, not human voice performances. User-authorized imported dialogue and music remain local. Nepali audio and ambient sound are retained. Live FM supports 12 online station streams in the browser and Android app. Offline convoy ghosts are not live multiplayer.
 
 ## Credits
 Keep MAP-LICENSE.txt, THREE-LICENSE.txt, NEPALI-VOICE.txt and audio46/CREDITS.txt with the game. Map data © OpenStreetMap contributors, ODbL, with stylized game-specific adaptation. We have not included Android signing keys or private driver profiles.
@@ -30,5 +30,5 @@ Photographic CC0 surface atlases, photo sky/reflections, filmic tonemapping, rou
 ## Browser live FM
 While driving, tap Radio → Live FM and select a station. The browser plays the existing approved HTTPS internet-radio streams directly using its local audio element; no native bridge is needed. Requires connectivity to the station. Stations with playback errors remain available to retry. Android FM behaviour is unchanged.
 
-## 4.4.0 Immersive Transport Empire
+## 4.5.0 Immersive Transport Empire
 Actual interactive 3D service rooms, warehouse forklift, terminal rig coupling, visual recovery loading, per-mode driving settings, manual rollback, animated pedals, physical paint, sidewalk pacing and event detail. Continuous main-road detachment/towing and new geographic topology remain incomplete. Browser FM is retained.

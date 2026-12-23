@@ -57,3 +57,19 @@ This tracks stage 2 in 4.4.0 following 4.3 and its visual upgrade. Implemented m
 Out of scope claims: This is stylized simulation, not a perfect physical or real-world Nepal match. No new human recordings, public network server, live traffic, physical handset or hardware verification.
 
 4.3.1 photographic material atlases, real sky/reflections, rounded pedestrians and pumps retained. 4.4 adds true physical layered rendering on the selected vehicle, actual interactive service scenes, and simulation mechanisms above. True online matchmaking, new geographic expansion/alternate regional topology and full unlimited roadside detachment remain larger separate tasks.
+
+
+# Yatra 4.5 stage one feature ledger
+Baseline: successfully delivered Yatra 4.4.0. Existing source folder name remains historical. The local signed version is 4.5.0; deployment is verified separately.
+San approved all these features (Dec 23, 2026):
+1. Photorealistic vehicle interiors and exterior models — pending deeper original/licensed geometry; 4.4 physical paint/reflective atlas already available.
+2. Kathmandu Valley map expansion with recognizable landmarks — Garden of Dreams and Godawari Botanical Garden scenery modeled from cited public primary sources; existing stop approaches and road graph preserved. Broader geographic graph expansion pending.
+3. Fully functional trailers, coupling and road towing — 4.4 bay and recovery transfer remain; continuous road rig and towing pending.
+4. Realistic traffic AI, lane changes and overtaking — existing guarded passing simulation, deeper lane changes pending.
+5. Dynamic monsoon weather, fog and road flooding — existing bounded rain/pool persistence/fog; localized flood depths, passability and gameplay integration pending.
+6. Walkable bus terminals, garages and fuel stations — existing service centre/forklift 3D rooms; distinct walkable spaces require more work.
+7. Passenger boarding and luggage animations — DEVELOPMENT: original luggage meshes attach to actual boarding actors, lift as passengers step inside; existing seating and fare logic unchanged. Unit tests passed; actual paid boarding browser smoke passed.
+8. Improved engine sounds and spatial 3D audio — DEVELOPMENT: existing recorded per-class audio loop pitch follows simulated RPM with smoothing; one modest synthetic passing engine with Web Audio HRTF spatial positioning relative to camera and cabin/window attenuation. FM and recordings unchanged. Browser HRTF graph initialized and paid-stop regression passed; physical listening not verified.
+9. Realistic night lighting and headlights — DEVELOPMENT: head and existing fill spotlights align to both actual lamp positions in detailed mode, distinct near/far patterns and beam attenuation in fog. Existing single light fallback on battery or adaptive high-load. Verified browser render low/high/fog/off/Battery and no JS/shader errors; see qa53_night_browser.py.
+10. Better mobile performance and adaptive graphics — existing 4.4 adaptive/cosmetic budgets; new night optics respects adaptive tier, old performance estimates not real handset FPS. More work pending.
+Tests: 290 Node checks passed (qa450-development.txt). Browser night test passed (qa450-night-browser.txt). QA browser runner uses /tmp/chromium extracted from browser-tools/node_modules/@sparticuz/chromium/build/index.js default export. Re-run all tests on final packaged release. Respect prior 4.4 published APK SHA, signature and existing saves; do not publish this partial snapshot until tested and versioned. Source changes only in assets/night53.js, passenger53.js, sound53.js, index.html, valley.js, driving31.js, service28.js, audio48.js, audio46.js and game.js; tests qa53_*.cjs and browser checks. No signing secrets in deliverables.

@@ -56,8 +56,10 @@ function sky31(t,m){
  if(home){if(fill31)fill31.intensity=0;return}
  if(!saver31&&!state.eco&&state.quality>=2){
   if(!fill31){fill31=new T.SpotLight(0xffdda7,0,31,.67,.86,1.5);scene.add(fill31,fill31.target)}
+  fill31.angle=.67;fill31.penumbra=.86;fill31.distance=31;
   fill31.intensity=head.intensity>0?(wet()>.6?95:136):0
-  if(fill31.intensity){
+  if(typeof nightOptics53==="function"&&nightOptics53(m,tr)){}
+  else if(fill31.intensity){
    fill31.position.copy(head.position)
    const angle=tr.yaw+tr.steer*.24+.075
    fill31.target.position.copy(fill31.position).add(new V(-sin(angle)*9,-1.72+9*(isWorld()?grade8():roadGrade(tr.s)),-cos(angle)*9))

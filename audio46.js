@@ -28,7 +28,7 @@ function setAudioLoop46(key,file,volume,rate=1){
  if(a.paused&&!s.pending&&performance.now()>s.attempt){s.attempt=performance.now()+1800;s.pending=true;a.play().catch(()=>{}).finally(()=>s.pending=false)}
  return !a.paused&&a.readyState>=2
 }
-function audioSilence46(force=false){for(const [key,s] of Object.entries(loops46)){if((force||key==='engine'||mode!=='drive'||!state.audio||document.hidden)&&!s.clip.paused)s.clip.pause()}if(force||mode!=='drive'||!state.audio||document.hidden)lastAudio46=-1}
+function audioSilence46(force=false){for(const [key,s] of Object.entries(loops46)){if((force||key==='engine'||mode!=='drive'||!state.audio||document.hidden)&&!s.clip.paused)s.clip.pause()}if(force||mode!=='drive'||!state.audio||document.hidden)lastAudio46=-1;if(typeof silencePassing53==="function"&&(force||mode!=="drive"||!state.audio||document.hidden))silencePassing53()}
 function audioFrame46(u,th){
  if(mode!=='drive'||!state.audio||document.hidden||state.recordedSound46===false){audioSilence46(true);return}
  const current=performance.now()
@@ -36,6 +36,7 @@ function audioFrame46(u,th){
  lastAudio46=current
  const urban=isWorld(),hour=typeof scheduleHour39==='function'?scheduleHour39(tr):12
  const mix=audioMix46({id:modelID(),kind:state.k,speed:u,throttle:th,windowOpen:windowDown,cabin:cam===1,walking,engine:tr.engine,urban,weather:wet(),night:hour<6||hour>=20,speech:talking20(),engineLevel:state.engineLevel46??70,streetLevel:state.streetLevel46??45})
+ if(typeof recordedRate53==='function'&&mix.clip&&tr.engine)mix.rate=recordedRate53(rpm10(),th,loops46.engine?.file===mix.clip?loops46.engine.clip.playbackRate:null,mix.rate);if(typeof passingTraffic53==='function')passingTraffic53();
  if(gain)gain.gain.value*=Math.max(0,Math.min(1,(state.engineLevel46??70)/70));if(setAudioLoop46('engine',mix.clip,mix.engine,mix.rate)&&gain)gain.gain.value*=mix.synth
  setAudioLoop46('street','street',mix.ambient)
 }

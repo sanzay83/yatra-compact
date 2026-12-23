@@ -149,12 +149,12 @@ function crew28(t,m){
  for(let [j,o] of boarders28.entries()){
  const a39=plan&&boardActor39(j,plan,h,r.span32||(c.line28?4.5:2.6));
  o.visible=!!a39;
- if(!a39)continue;
+ if(!a39){if(typeof boardingLuggage53==="function")boardingLuggage53(o,j,a39,t);continue;}
  const {a,leaving}=a39;
  if(typeof passengerDoorPose48==='function')place(o,...passengerDoorPose48(a,q.w,bus?.92:.47,door,j))
  else place(o,-q.w/2-4.13-j*.91+(4.55+j*.91)*a,(bus?.92:.47)*smooth26((a-.74)/.26),door-(1-a)*(.73+j*.52))
  o.rotation.y=r.yaw+(leaving?-1:1)*pi/2
- stride10(o,t*.012+j)
+ stride10(o,t*.012+j);if(typeof boardingLuggage53==="function")boardingLuggage53(o,j,a39,t)
  }
 }
 // Vehicle-specific trim. Each wheel is already articulated independently.

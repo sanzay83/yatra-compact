@@ -12,9 +12,9 @@ with sync_playwright() as p:
  page.goto(f'http://127.0.0.1:{server.server_port}/download.html')
  with page.expect_download(timeout=120000) as d:page.get_by_role('button',name='Download APK').click()
  f=d.value
- assert f.suggested_filename=='Yatra-4.4.0.apk'
+ assert f.suggested_filename=='Yatra-4.5.0.apk'
  h=hashlib.sha256(Path(f.path()).read_bytes()).hexdigest()
- assert h=='8336ccb9e14f3fd6c9baa3ee4cc1880bd0b7cb96eb91a9823e055c34c2320f59'
+ assert h=='dc2bfd7c4fb4b666921e71080921adc184237921bec1142ccd5b74ada7074528'
  print('APK browser download reconstructed and verified',h,flush=True)
  b.close()
 server.shutdown()

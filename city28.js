@@ -278,7 +278,7 @@ function bays28(c,l){
  }
  if(site28.includes(l.num)){
  const fp=poi28.get(l.num)
- if(fp&&!heritageSite43(c,l,...fp)){structure28(c,l,...fp);site31(c,l,...fp);detailSite32(c,l,...fp);landmark33(c,l,...fp);temple38(c,l,...fp)}
+ if(fp&&!heritageSite43(c,l,...fp)&&!(typeof gardenSite53==="function"&&gardenSite53(c,l,...fp))){structure28(c,l,...fp);site31(c,l,...fp);detailSite32(c,l,...fp);landmark33(c,l,...fp);temple38(c,l,...fp)}
  }
  if(l.num===27)crossing31(c,l)
  if(l.num===167||l.num===18){

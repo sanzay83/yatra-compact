@@ -104,7 +104,7 @@ function lightWorld(t){
  hemi.color.setRGB(1-.53*darkness,.97-.35*darkness,1)
  scene.fog.color.set(state.weather===2?0xd0dcdf:mist>.2?0x9aafbc:0xc5dedc).lerp(new T.Color(0x13223d),darkness)
  let on=!home&&(isWorld()?tunnel15(r):inTunnel(r.s))||!home&&(beams===3||beams===1||beams===0&&(darkness>.35||mist>.3))
- head.intensity=on?(beams===3?1320:580):0;head.distance=beams===3?148:85;head.angle=beams===3?.32:.46
+ head.intensity=on?(beams===3?1320:580):0;head.distance=beams===3?148:85;head.angle=beams===3?.32:.46;head.penumbra=.58
  head.castShadow=on&&state.quality>=2&&!state.eco&&scale19>.72
  if(head.castShadow){
  head.shadow.mapSize.set(512,512);head.shadow.bias=-.00024;head.shadow.normalBias=.045;head.shadow.camera.near=.68
