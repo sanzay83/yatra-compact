@@ -337,12 +337,14 @@ function cell28(i,j){
 }
 let baseLights28=null,tileX28=-1,tileZ28=-1,cityRange28=0,waiting28=[],planX46=Infinity,planZ46=Infinity,planYaw46=0
 function clearCells28(){
+ evictWarm58(0);
  for(const c of active28.values())dispose28(c)
  active28.clear();bucketIndex32.clear();cityBlocks28.length=0;waiting28=[];tileX28=tileZ28=-1
  if(baseLights28)lights9.splice(0,lights9.length,...baseLights28)
 }
 function stream28(force=false){
  const x=tr.x,z=-tr.s,at=x>805,u=stamp28(x),v=stamp28(z),r=at?streamRadius42(range31()):0
+ evictWarm58(force||!r?0:warmCap58());
  const changed=force||u!==tileX28||v!==tileZ28||cityRange28!==r
  if(!changed&&!waiting28.length)return
  baseLights28??=lights9.slice()
@@ -350,12 +352,12 @@ function stream28(force=false){
  tileX28=u;tileZ28=v;cityRange28=r
  if(!poi28.size&&at)placeSites28()
  const retired=[]
- for(let [k,c] of active28)if(force||!r||abs(c.i-u)>r||abs(c.j-v)>r){retired.push(c);dispose28(c);active28.delete(k)}
+ for(let [k,c] of active28)if(force||!r||abs(c.i-u)>r||abs(c.j-v)>r){retired.push(c);retireWarm58(k,c,!force&&r>0);active28.delete(k)}
  removeCityCells42(retired,cityBlocks28,bucketIndex32,lights9)
  waiting28=[]
  if(r)for(let i=max(5,u-r);i<=u+r;i++)for(let j=v-r;j<=v+r;j++){
  if(active28.has(key28(i,j)))continue
- if(i===u&&j===v)cell28(i,j)
+ if(i===u&&j===v)loadWarm58(i,j)
  else waiting28.push([i,j,dist8(i*200+100,j*200+100,x,z)])
  }
  prioritizeStream46(waiting28,x,z,tr.yaw,tr.v);planX46=x;planZ46=z;planYaw46=tr.yaw
@@ -364,7 +366,7 @@ function stream28(force=false){
  const end=performance.now()+Math.min(streamBudget42(),saver31||scale19<.84||state.eco?.92:load13>23?1.69:3.55)
  do{
  const [i,j]=waiting28.pop()
- cell28(i,j)
+ loadWarm58(i,j)
  }while(waiting28.length&&performance.now()<end)
  }
  town8.last9=-9999

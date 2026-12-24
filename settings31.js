@@ -35,6 +35,7 @@ function textureQuality31(){
 function renderMenu31(){
  grid(L('Graphics & traffic','दृश्य र ट्राफिक'),L('Frame rates are targets. Adaptive mode reduces distance and resolution when needed.','आवश्यकताअनुसार दृश्यको दूरी र गुणस्तर स्वतः घट्छ।'),[
  ['Ultra · 60 FPS','preset31(2)'],['Balanced · 60 FPS','preset31(1)'],['Battery · 30 FPS','preset31(0)'],['Maximum performance · 30 FPS','applyMaxPerf57()'],
+ [L('Detailed frame diagnostics','विस्तृत गति सूचक')+' · '+(state.diag58?'ON':'OFF'),"toggleDiag58(true)"],
  ...(typeof realismMenu51==='function'?[['Visual realism','realismMenu51()']]:[]),
  ['Adaptive · '+(state.adapt?'ON':'OFF'),'state.adapt=state.adapt?0:1;quality();save();renderMenu31()'],
  ['Traffic · '+['Empty','Light','Normal','Busy'][state.density],"setting31('density',4,renderMenu31)"],

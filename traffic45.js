@@ -60,17 +60,22 @@ function filterIntent45(a,front,dist,dt,dx,dz,water,controls){
  if(a.filterWait45<.65)return {lane:0,cap:3.8,stop:Infinity};
  a.filter45=true;return {lane:side,cap:5.4,stop:Math.max(0,dist-36)};
 }
+function exitClear58(a,b,e,dir,dist){
+ const s=e.l*(dir>0?b.u:1-b.u);
+ const projected=b.path?0:Math.min(Math.max(0,b.speed||0),8)*Math.min(1.15,Math.max(0,(dist-13.3)/18));
+ // The entrant's centre starts 13 m inside the outgoing edge.
+ return s>0&&s+projected<13+(a.spec24.l+b.spec24.l)*.5+2.9;
+}
 function downstreamLine45(a,id,dist){
- if(!a.next||dist>48||dist<13.3)return Infinity;
+ if(!a.next||dist>48)return Infinity;
  const e=a.next.edge,dir=a.next.sign;
  if(e.l<28)return Infinity;
  // Require an actual vehicle-length opening beyond the junction before entering.
  // Moving vehicles do not reserve a blocked exit forever.
  for(const b of shuttles){
-  if(a===b||!b.active||b.e!==e||b.sign!==dir||b.path)continue;
+  if(a===b||!b.active||b.e!==e||b.sign!==dir)continue;
   if(b.lane>1.45&&b.bike45)continue;
-  const s=e.l*(dir>0?b.u:1-b.u),clear=s-13-b.spec24.l*.5-a.spec24.l*.5;
-  if(clear<2.9&&s>0&&b.speed<4.5)return Math.max(0,dist-15-a.spec24.l*.5);
+  if(exitClear58(a,b,e,dir,dist))return Math.max(0,dist-15-a.spec24.l*.5);
  }
  return Infinity;
 }

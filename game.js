@@ -10,7 +10,7 @@ const L=(a,b)=>state.ne?b:a,car=()=>variantSpecs[modelID()],target=()=>lesson?le
 function save(){if(lesson)return;if(typeof sandboxFunds48==="function")sandboxFunds48();try{if(typeof capturePanels50==="function")capturePanels50(state.trip);persistSchedule39();write10()}catch(e){notice(L('Storage unavailable','भण्डारण उपलब्ध छैन'))}}
 function refresh(){
  document.documentElement.lang=state.ne?'ne':'en';$('speedUnit').textContent=L('km/h','किमि/घ')
- $('menu').querySelector('small').textContent=L('NEPAL   /   4.6.1   •   NEPAL TRANSIT','नेपाल   /   ४.६.१   •   हिमालय')
+ $('menu').querySelector('small').textContent=L('NEPAL   /   4.7.0   •   NEPAL TRANSIT','नेपाल   /   ४.७.०   •   हिमालय')
  $('photoTools').title=L('Drag to orbit • Tap the eye to hide controls','घुमाउन तान्नुहोस् • नियन्त्रण लुकाउन आँखा थिच्नुहोस्')
  setWorld();$('dispatch').textContent=L('Routes','मार्ग');const k=state.k,q=car()
  $('job').innerHTML='<small>'+(independent()?L('OWNER CONTRACT','स्वतन्त्र चालक'):L('EMPLOYER SHIFT','चालकको काम'))+' &nbsp; / &nbsp; '+(k+1)+' </small><h2>'+L(['River microbus','Deluxe coach','Cargo truck'][k],['माइक्रोबस','डिलक्स बस','मालवाहक ट्रक'][k])+'</h2><p>'+L(['12 passengers','34 passengers','4 t of rice'][k],['१२ यात्रु','३४ यात्रु','४ टन चामल'][k])+' &nbsp;•&nbsp; '+endpoint()+' m &nbsp;•&nbsp; NPR '+amt(offer())+'</p><p>'+(independent()?L('Before costs • Tap Career for details','खर्च कट्नु अघि • करियर हेर्नुहोस्'):L('Employer covers fuel','इन्धन खर्च रोजगारदाताले तिर्छ'))+'</p>'
@@ -180,6 +180,7 @@ function tick(dt){
 }
 let now=0,acc=0,lastHUD=0
 function draw(t){
+ if(mode!=='drive'&&diag58.last)beginDiag58(t);
  restorePedestrians40();
  if(mode==='trailer49'&&typeof drawTrailer49==='function'){drawTrailer49(t);requestAnimationFrame(draw);return}
  if(mode==='room52'&&typeof drawRoom52==='function'){drawRoom52(t);requestAnimationFrame(draw);return}
@@ -187,6 +188,7 @@ function draw(t){
  if(mode==='tow52'&&typeof drawTow52==='function'){drawTow52(t);requestAnimationFrame(draw);return}
  if(mode==='yard'){drawYard32(t);requestAnimationFrame(draw);return}
  if(!pacing(t))return
+ beginDiag58(t);
  if(document.hidden||mode==='pause'&&!$('atlas').hidden){now=t;requestAnimationFrame(draw);return}
  if(typeof controlFrame48==='function')controlFrame48(t)
  if(typeof realismFrame51==='function'){realismFrame51();realismSkyFrame51()}
@@ -232,7 +234,7 @@ function draw(t){
  }
  drawRoadEvents39(mode==='menu'?null:tr,t);if(typeof drawRoadCondition49==='function')drawRoadCondition49(mode==='menu'?null:tr);if(typeof floodFrame54==='function')floodFrame54(mode==='menu'?null:tr);drawWayfinding44(mode==='menu'?null:tr,t);if(typeof renderToll49==="function")renderToll49(mode==="menu"?null:tr);climate(t);lightWorld(t);storm(t);lens();cab.visible=!photo&&mode!=='menu'&&cam===1&&!walking
  render9(t,m);animate10(t,m);frame11(t,m);pose16(m);incidentLights38(m,mode==='menu'?null:tr,t,head);if(isWorld())frame15(t,m);if(cab.visible)cluster(t);lighting12(t);render13(t);frame17(t,m)
- frame18(t,m);climate19(t,m);animatePeople19(t,m);if(isWorld())stones19(t);if(mode!=="menu")cabinRide42(t);fitCab21();render22(t,m);frame28(t,m);sky31(t,m);if(typeof sunShadow48==="function")sunShadow48(mode==="menu"?null:tr,m);renderWeather45(mode==='menu'?null:tr,t);cabFrame32(t,m);dashFrame42(t);if(typeof cabinVisual48==="function")cabinVisual48(m,tr,t);renderPedestrians40(tr,t,mode);if(typeof legacyBoardFrame48==="function")legacyBoardFrame48(mode==="menu"?null:tr,t,m);if(typeof convoyFrame48==="function")convoyFrame48(mode==="menu"?null:tr,t,m);if(typeof clearLegacyLuggage53==="function")clearLegacyLuggage53();captureRoadUsers37();if(isWorld())chase29(m,q,tr);horizon();sky.position.copy(camera.position);mirrorBudget33(t);renderer.render(scene,camera);if(typeof recordFrame48==="function")recordFrame48(t);requestAnimationFrame(draw)
+ frame18(t,m);climate19(t,m);animatePeople19(t,m);if(isWorld())stones19(t);if(mode!=="menu")cabinRide42(t);fitCab21();render22(t,m);frame28(t,m);sky31(t,m);if(typeof sunShadow48==="function")sunShadow48(mode==="menu"?null:tr,m);renderWeather45(mode==='menu'?null:tr,t);cabFrame32(t,m);dashFrame42(t);if(typeof cabinVisual48==="function")cabinVisual48(m,tr,t);renderPedestrians40(tr,t,mode);if(typeof legacyBoardFrame48==="function")legacyBoardFrame48(mode==="menu"?null:tr,t,m);if(typeof convoyFrame48==="function")convoyFrame48(mode==="menu"?null:tr,t,m);if(typeof clearLegacyLuggage53==="function")clearLegacyLuggage53();captureRoadUsers37();if(isWorld())chase29(m,q,tr);horizon();sky.position.copy(camera.position);mirrorBudget33(t);renderer.render(scene,camera);sampleDiag58(t);if(typeof recordFrame48==="function")recordFrame48(t);requestAnimationFrame(draw)
 }
 if(typeof initControls48==="function")initControls48();quality();spinGarage();bindWheel();menu();boot10();requestAnimationFrame(draw)
 if(sessionStorage.openScale30){delete sessionStorage.openScale30;valleyMenu27()}

@@ -2,7 +2,7 @@
 const serviceNames33=['स्थानीय माइक्रोबस','लामो दूरीको बस','बजार ढुवानी','टिपर','इन्धन ढुवानी','कन्टेनर ढुवानी','कृषि पिकअप','स्लीपर बस','विद्युतीय नगर बस','विद्यालय सेवा','पार्सल सेवा','ट्याक्सी सेवा','सानो ट्याक्सी','विद्युतीय ट्याक्सी','यात्रु शटल','क्षेत्रीय मिनिबस','जीप सेवा','कृषि ढुवानी','रात्रि बस','निर्माण ढुवानी','बिरामी सेवा','विद्यालय शटल','लामो दूरी ढुवानी','विद्युतीय माइक्रोबस']
 function home33(){
  const i=modelID()
- $('menu').querySelector('small').textContent=L('KATHMANDU VALLEY   /   4.6.1','काठमाडौं उपत्यका   /   ४.६.१')
+ $('menu').querySelector('small').textContent=L('KATHMANDU VALLEY   /   4.7.0','काठमाडौं उपत्यका   /   ४.७.०')
  $('menu').querySelector('h1').innerHTML='YATRA <span>यात्रा</span>'
  $('find33').textContent=L('Valley map','उपत्यका')
  $('transfer33').textContent=L('Import driver','चालक सार्नुहोस्')
@@ -35,6 +35,7 @@ function display33(){
  [L('Graphics & mirrors','ग्राफिक्स र ऐना'),'renderMenu31()'],
   ...(typeof realismMenu51==='function'?[[L('Visual realism','यथार्थ दृश्य'),'realismMenu51()']]:[]),
  [L('Driving feel','सवारीको चाल'),'handling33()'],
+ [L('Detailed frame diagnostics','विस्तृत गति सूचक')+' · '+(state.diag58?'ON':'OFF'),"toggleDiag58()"],
  [L('Performance monitor','गति सूचक')+' · '+(state.monitor?'ON':'OFF'),"state.monitor=state.monitor?0:1;save();display33()"],
  [L('Back','फर्कनुहोस्'),'return32()']])
 }

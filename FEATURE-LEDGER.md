@@ -134,3 +134,11 @@ Browser and source release. Android download remains the signed 4.5.0 version, b
 - #10 Offline web: SHA-256-verified prior shell reuse and a two-pack decoded voice cache, retaining offline immutable packs.
 - 309 Node regression checks; real browser touch acceleration/braking, mapped route, cockpit mirrors, four languages, Live FM, offline saves and facilities verified. Phone FPS, thermals and battery remain unverified.
 - The remaining deeper vehicle modelling, continuous on-road trailer detachment/towing, further new geography and disaster/passenger features are still later stages.
+
+## 4.7.0 — Smooth Driving Edition
+
+- Bounded warm tile streaming, precise scene/index detachment and eviction on pressure/reset.
+- Selected procedural coach/truck/van trim and distinct family-specific dashboard controls, adaptive fallback; not full photographic replicas.
+- Real outgoing junction gap and committed turning-traffic checks.
+- Optional live rendered-frame diagnostic overlay; timing and memory counters are not a physical handset benchmark.
+- Signed Android 4.5.0 download remains unchanged. Browser/source 4.7.0.

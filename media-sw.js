@@ -1,7 +1,7 @@
 'use strict';
 // Static self-owned audio bundle. No user tracking or private uploads.
 const ROOT=new URL(self.registration.scope);
-const APP_CACHE='yatra-shell-4.6.1', MEDIA_CACHE='yatra-media-v1';
+const APP_CACHE='yatra-shell-4.7.0', MEDIA_CACHE='yatra-media-v1';
 const packPrefix=new URL('web-media/',ROOT);
 const chunks=new Map();
 let mapping=null;
