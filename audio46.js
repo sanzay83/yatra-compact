@@ -8,8 +8,8 @@ function audioMix46({id,kind,speed,throttle,windowOpen,cabin,walking,engine,urba
  const clamp46=n=>Math.max(0,Math.min(1,n||0))
  const v=Math.max(0,Math.min(40,Math.abs(speed)||0)),ext=walking?1:cabin?(windowOpen?.83:.38):.72,duck=speech?.38:1
  const clip=recordedEngine46(id,kind),rate=Math.min(2.1,.76+v*.037+(throttle?.31:0))
- return {clip,rate,engine:engine&&!walking&&clip?clamp46(engineLevel/100)*ext*duck*(throttle?.52:.29):0,
-  ambient:clamp46(streetLevel/100)*ext*duck*(urban?.52:.105)*(night?.48:1)*(1-.35*clamp46(weather)),synth:clip?.31:1}
+ return {clip,rate,engine:engine&&!walking&&clip?clamp46(engineLevel/100)*ext*duck*(throttle?.52:.29)*.5:0,
+  ambient:0,synth:clip?.31:1}
 }
 let loops46={},lastAudio46=-1
 function setAudioLoop46(key,file,volume,rate=1){
@@ -30,6 +30,7 @@ function setAudioLoop46(key,file,volume,rate=1){
 }
 function audioSilence46(force=false){for(const [key,s] of Object.entries(loops46)){if((force||key==='engine'||mode!=='drive'||!state.audio||document.hidden)&&!s.clip.paused)s.clip.pause()}if(force||mode!=='drive'||!state.audio||document.hidden)lastAudio46=-1;if(typeof silencePassing53==="function"&&(force||mode!=="drive"||!state.audio||document.hidden))silencePassing53()}
 function audioFrame46(u,th){
+ if(walking&&gain)gain.gain.value=0;
  if(mode!=='drive'||!state.audio||document.hidden||state.recordedSound46===false){audioSilence46(true);return}
  const current=performance.now()
  if(current-lastAudio46<85&&lastAudio46>=0){if(gain){gain.gain.value*=Math.max(0,Math.min(1,(state.engineLevel46??70)/70));if(loops46.engine&&!loops46.engine.clip.paused&&loops46.engine.clip.readyState>=2)gain.gain.value*=.31}return}
@@ -39,15 +40,15 @@ function audioFrame46(u,th){
  if(typeof recordedRate53==='function'&&mix.clip&&tr.engine)mix.rate=recordedRate53(rpm10(),th,loops46.engine?.file===mix.clip?loops46.engine.clip.playbackRate:null,mix.rate);if(typeof passingTraffic53==='function')passingTraffic53();
  if(typeof soundTransmission56==='function')soundTransmission56(mix,tr,modelID(),state.k);
  if(gain)gain.gain.value*=Math.max(0,Math.min(1,(state.engineLevel46??70)/70));if(setAudioLoop46('engine',mix.clip,mix.engine,mix.rate)&&gain)gain.gain.value*=mix.synth
- setAudioLoop46('street','street',mix.ambient)
+ setAudioLoop46('street',null,0)
 }
 function audioSettings46(){
  const row=(key,title,def)=>'<label>'+title+' <input type="range" min="0" max="100" step="5" value="'+(Number.isFinite(state[key])?Math.max(0,Math.min(100,state[key])):def)+'" onchange="setAudioLevel46(\''+key+'\',this.value)"></label>'
- grid(L('Soundscape','ध्वनि'),L('Recorded bus and car engines, and Asan market, Kathmandu. Engine recordings are representative, not exact Nepal fleet models. EV drive sound remains synthesized.','रेकर्ड गरिएको इन्जिन र असन बजारको ध्वनि। विद्युतीय सवारीको आवाज कृत्रिम।')+'<br>'+row('engineLevel46',L('Engine','इन्जिन'),70)+'<br>'+row('streetLevel46',L('Street','सडक'),45),[
+ grid(L('Soundscape','ध्वनि'),L('Quiet driving: street, traffic and weather background sound is off. Vehicle engine and effects are at half their previous mix; voices and radio are unchanged.','शान्त यात्रा: सडक, ट्राफिक र मौसमको पृष्ठभूमि ध्वनि बन्द। सवारी ध्वनि आधा।')+'<br>'+row('engineLevel46',L('Engine level','इन्जिन'),70),[
  [L('Recorded sound layers','रेकर्ड ध्वनि')+' · '+(state.recordedSound46===false?'OFF':'ON'),"state.recordedSound46=state.recordedSound46===false;audioSilence46();save();audioSettings46()"],
  [L('Audio recording credits','ध्वनि श्रेय'),'audioCredits46()'],[L('Back','पछाडि'),'voiceMenu20()']])
 }
-function setAudioLevel46(key,value){if(!['engineLevel46','streetLevel46'].includes(key))return;state[key]=Math.max(0,Math.min(100,Number(value)||0));save()}
+function setAudioLevel46(key,value){if(key!=='engineLevel46')return;state[key]=Math.max(0,Math.min(100,Number(value)||0));save()}
 function audioCredits46(){
  grid(L('Recording credits','रेकर्डिङ श्रेय'),'Coach/truck: Work With Sounds, Technical Museum of Slovenia, Dušan Oblak (CC BY 4.0). Microbus: Jojhnjoy / Johannes Maximilian (CC BY-SA 4.0). Taxi: Netlore / James Lewis (CC BY-SA 3.0). Asan street: Timothée Flutre (CC BY-SA 4.0). Adapted clips trimmed, normalized, downmixed and faded. See audio46/CREDITS.txt for links, licenses and source details.',[[L('Back','पछाडि'),'audioSettings46()']])
 }

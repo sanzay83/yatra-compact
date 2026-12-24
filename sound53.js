@@ -17,29 +17,5 @@ let passing53=null;
 function silencePassing53(){
  if(passing53&&ctx)passing53.vol.gain.setTargetAtTime(0,ctx.currentTime,.045);
 }
-function passingTraffic53(){
- if(!ctx||!state.audio||state.recordedSound46===false||mode!=='drive'||document.hidden||lesson||!tr||!camera){silencePassing53();return}
- const yaw=camera.rotation.y,pos=camera.position,rows=isWorld()?shuttles:traffic;
- let nearest=null;
- for(const a of rows){
-  if(!a.m?.visible||isWorld()&&!a.active)continue;
-  const p=trafficPose53(pos.x,pos.z,yaw,{x:a.m.position.x,z:a.m.position.z,speed:a.speed||0});
-  if(p&&(!nearest||p.d<nearest.d)&&Math.abs(a.m.position.y-pos.y)<8)nearest=p;
- }
- if(!nearest){silencePassing53();return}
- try{
-  if(!passing53){
-   const voice=ctx.createOscillator(),filter=ctx.createBiquadFilter(),pan=ctx.createPanner(),vol=ctx.createGain();
-   voice.type='triangle';filter.type='lowpass';filter.frequency.value=240;
-   pan.panningModel='HRTF';pan.distanceModel='inverse';pan.refDistance=5;pan.maxDistance=42;pan.rolloffFactor=1.45;
-   vol.gain.value=0;voice.connect(filter);filter.connect(vol);vol.connect(pan);pan.connect(ctx.destination);voice.start();passing53={voice,filter,pan,vol};
-  }
-  const {voice,filter,pan,vol}=passing53,t=ctx.currentTime;
-  const enclosed=cam===1&&!windowDown&&!walking;
-  voice.frequency.setTargetAtTime(nearest.hz,t,.13);
-  filter.frequency.setTargetAtTime(enclosed?105:280,t,.14);
-  vol.gain.setTargetAtTime(.065*Math.max(0,Math.min(1,(state.streetLevel46??45)/100))*(enclosed?.35:1)*(talking20()?.38:1),t,.12);
-  if(pan.positionX){pan.positionX.setTargetAtTime(nearest.x,t,.09);pan.positionY.setTargetAtTime(0,t,.09);pan.positionZ.setTargetAtTime(nearest.z,t,.09)}
-  else pan.setPosition(nearest.x,0,nearest.z);
- }catch{silencePassing53()}
-}
+// Quiet driving: passing traffic is visual only; never create an ambient oscillator.
+function passingTraffic53(){silencePassing53()}

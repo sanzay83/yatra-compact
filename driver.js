@@ -17,14 +17,14 @@ function prepareDriver(){
 }
 function melody(){
  let seq=state.horn===1?[392,494,587,494,659,587,392]:[523,392,440,494,392,330]
- seq.forEach((hz,i)=>setTimeout(()=>{if(mode==='drive'||mode==='menu'){tone(hz,.28,.10,'sawtooth');tone(hz*1.5,.31,.11,'triangle')}},i*146))
+ seq.forEach((hz,i)=>setTimeout(()=>{if(mode==='drive'||mode==='menu'){tone(hz,.28,.05,'sawtooth');tone(hz*1.5,.31,.055,'triangle')}},i*146))
 }
 function ignition(){
  if(abs(tr.v)>.2||boarding)return notice(L('Stop before using the key','पहिले गाडी रोक्नुहोस्'))
  if(stating)return
  if(!tr.engine&&tr.temp>=100)return notice(L('Cool below 100°C','पहिले चिस्याउनुहोस्'))
- if(tr.engine){tr.stop32=.49;tr.engine=false;cruise=false;mute();tone(83,.4,.08)}
- else{if(typeof starterOK48==='function'&&!starterOK48(tr))return;initSound();if(heavy17())tr.air=min(tr.air,64);stating=.88;for(let i=0;i<4;i++)setTimeout(()=>tone(70+i*10,.2,.09,'sawtooth'),i*160)}
+ if(tr.engine){tr.stop32=.49;tr.engine=false;cruise=false;mute();tone(83,.4,.04)}
+ else{if(typeof starterOK48==='function'&&!starterOK48(tr))return;initSound();if(heavy17())tr.air=min(tr.air,64);stating=.88;for(let i=0;i<4;i++)setTimeout(()=>tone(70+i*10,.2,.045,'sawtooth'),i*160)}
 }
 function cabPanel(){
  if(mode!=='drive'||boarding||walking||tr.handling||tr.pump11>0)return
@@ -112,7 +112,7 @@ function yard(s,x,y){
  if(s===8)label(scene,'TRAINING • अभ्यास',4,1,x-6,y+2,-s)
 }
 function driverTick(dt){
- if(stating>0){stating-=dt;if(stating<=0){stating=0;tr.engine=true;show('cabTools',false);tone(112,.22,.14)}}
+ if(stating>0){stating-=dt;if(stating<=0){stating=0;tr.engine=true;show('cabTools',false);tone(112,.22,.07)}}
  if(!isWorld()&&!lesson&&!tr.free&&target()-tr.s<92&&target()-tr.s>5&&tr.loaded&&tr.lastVoice!==target()){
  tr.lastVoice=target();announce('arrive')
  }
@@ -121,7 +121,7 @@ function driverTick(dt){
  tr.hiss=true
  if(ctx&&state.audio){
  let noise=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.32),ctx.sampleRate),b=noise.getChannelData(0)
- for(let i=0;i<b.length;i++)b[i]=(Math.random()-.5)*.16*(1-i/b.length)
+ for(let i=0;i<b.length;i++)b[i]=(Math.random()-.5)*.08*(1-i/b.length)
  let source=ctx.createBufferSource();source.buffer=noise;source.connect(ctx.destination);source.start()
  }}
  if(!keys.brake)tr.hiss=false

@@ -29,7 +29,7 @@ function airHorn19(){
   bell.type=j<2&&brass?'sawtooth':'triangle'
   bell.frequency.setValueAtTime(pitch*.931,at);bell.frequency.exponentialRampToValueAtTime(pitch,at+.041)
   bell.frequency.linearRampToValueAtTime(pitch*.985,stop)
-  let gain19=j<2?.084:.036
+  let gain19=j<2?.042:.018
   amp.gain.setValueAtTime(0,at);amp.gain.linearRampToValueAtTime(gain19,at+.026)
   amp.gain.setValueAtTime(gain19*.86,stop-.12);amp.gain.exponentialRampToValueAtTime(.0001,stop)
   bell.connect(amp);amp.connect(ctx.destination);bell.start(at);bell.stop(stop+.02)

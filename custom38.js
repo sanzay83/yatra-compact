@@ -126,8 +126,8 @@ function customHorn38(){
  const id=customEntry38(owned()).equipped.horn;
  const notes=catalogCustom38.horn.items[id]?.[3];
  if(!notes)return false;
- if(id===3)notes.forEach((hz,i)=>setTimeout(()=>tone(hz,.22,.095,'triangle'),i*110));
- else notes.forEach(hz=>tone(hz,id===2?.49:.33,.078,id===2?'sawtooth':'triangle'));
+ if(id===3)notes.forEach((hz,i)=>setTimeout(()=>tone(hz,.22,.0475,'triangle'),i*110));
+ else notes.forEach(hz=>tone(hz,id===2?.49:.33,.039,id===2?'sawtooth':'triangle'));
  return true;
 }
 function previewCustomHorn38(){

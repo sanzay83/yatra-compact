@@ -191,7 +191,7 @@ function motor(u,th){
  base*=([1,.91,1.13][state.pipe11]);let pitch=state.gears&&!tr.rev?base+(keys.clutch||!tr.gear?0:min(1.18,u/speedCap(tr.gear)))*78+(th?6:0):base+(u/(1+gear*.48))*6+(th?7:0)
  if([8,13,23].includes(modelID()))pitch=102+u*16;osc.frequency.setTargetAtTime(pitch,ctx.currentTime,.075)
  for(let [o,i] of harmonics)o.frequency.setTargetAtTime(pitch*i,ctx.currentTime,.085)
- gain.gain.value=state.audio?([8,13,23].includes(modelID())?(th?.03:.005):th?.094:.037)*(windowDown&&cam===1?1.38:1):0
+ gain.gain.value=state.audio ? .5*([8,13,23].includes(modelID())?(th?.03:.005):th?.094:.037)*(windowDown&&cam===1?1.38:1):0
 }
 // Predict distance along the route, sampling gradients and grip over the approach.
 function brakingDistance(){

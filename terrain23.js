@@ -146,8 +146,8 @@ function music23(){
    osc.frequency.setValueAtTime(hz*(i===3?.892:.964),at)
    osc.frequency.exponentialRampToValueAtTime(hz,at+.031)
    osc.frequency.linearRampToValueAtTime(hz*.989,at+duration)
-   gain.gain.setValueAtTime(.0001,at);gain.gain.linearRampToValueAtTime(ratio===1?.091:.048,at+.022)
-   gain.gain.setValueAtTime(ratio===1?.076:.04,at+duration*.76);gain.gain.exponentialRampToValueAtTime(.0001,at+duration+.038)
+   gain.gain.setValueAtTime(.0001,at);gain.gain.linearRampToValueAtTime(ratio===1?.0455:.024,at+.022)
+   gain.gain.setValueAtTime(ratio===1?.038:.02,at+duration*.76);gain.gain.exponentialRampToValueAtTime(.0001,at+duration+.038)
    osc.connect(gain);gain.connect(filter);osc.start(at);osc.stop(at+duration+.045)
   }
   at+=duration

@@ -17,7 +17,7 @@ with sync_playwright() as p:
  page.wait_for_function("typeof state!=='undefined'&&typeof draw==='function'",polling=100,timeout=120000)
  page.wait_for_function("!!navigator.serviceWorker.controller",polling=100,timeout=120000)
  ev=page.evaluate
- assert ev("()=>!!$('webFullMenu') && $('menu').querySelector('small').textContent.includes('4.7.0')")
+ assert ev("()=>!!$('webFullMenu') && $('menu').querySelector('small').textContent.includes('4.7.1')")
  # Service worker delivers both full and ranged responses exactly as in Android.
  clip='neural40/hf_alpha/hello.mp3'
  data=ev("async p=>{let r=await fetch(p);let b=new Uint8Array(await r.arrayBuffer());return {status:r.status,bytes:Array.from(b)}}",clip)

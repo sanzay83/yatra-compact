@@ -142,3 +142,6 @@ Browser and source release. Android download remains the signed 4.5.0 version, b
 - Real outgoing junction gap and committed turning-traffic checks.
 - Optional live rendered-frame diagnostic overlay; timing and memory counters are not a physical handset benchmark.
 - Signed Android 4.5.0 download remains unchanged. Browser/source 4.7.0.
+
+## 4.7.1 — Quiet Driving hotfix
+Disabled background street/traffic/weather audio and the abrasive synthetic engine noise bed. Halved recorded and synthesized engine gain, mechanical effects and player horn levels. Voice and radio paths unchanged; Android signed 4.5.0 installer unchanged.

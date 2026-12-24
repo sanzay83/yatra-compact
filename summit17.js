@@ -51,7 +51,7 @@ function noise17(duration,volume,hz){
  const n=ctx.createBufferSource(),b=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*duration),ctx.sampleRate),d=b.getChannelData(0)
  for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*(1-j/d.length)**2
  const f=ctx.createBiquadFilter(),g=ctx.createGain()
- n.buffer=b;f.type='bandpass';f.frequency.value=hz;g.gain.value=volume
+ n.buffer=b;f.type='bandpass';f.frequency.value=hz;g.gain.value=volume*.5
  n.connect(f);f.connect(g);g.connect(ctx.destination);n.start()
 }
 function sound17(r){
@@ -59,13 +59,9 @@ function sound17(r){
  let t=r.clock,v=abs(r.v),tunnel=isWorld()?tunnel15(r):inTunnel(r.s)
  if(t>=(r.sound17||0)){
  r.sound17=t+.24;roadSound26(r,v)
- if(cam===1){
- noise17(.45,.009+v*.0018,windowDown?950:255)
- if(wet()>.05&&!tunnel)noise17(.5,.076*wet(),2100+Math.random()*1500)
- }
- if(tunnel&&r.engine){tone(1.01*osc.frequency.value,.48,.022,'triangle');noise17(.45,.042,320)}
- if(r.rev&&heavy17()&&Math.floor(t*4)%4===0)tone(940,.4,.052)
- if(heavy17()&&r.engine&&![8,13,23].includes(modelID())&&(keys.gas||padGas)&&v>4)tone(540+rpm10()*.41,.38,.013)
+ // Cabin wind, rain and tunnel background beds intentionally disabled.
+ if(r.rev&&heavy17()&&Math.floor(t*4)%4===0)tone(940,.4,.026)
+ if(heavy17()&&r.engine&&![8,13,23].includes(modelID())&&(keys.gas||padGas)&&v>4)tone(540+rpm10()*.41,.38,.0065)
  }
  chatter20(r)
 }

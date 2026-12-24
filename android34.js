@@ -250,8 +250,8 @@ function festivalHorn34() {
   notes.forEach((step,i) => setTimeout(() => {
    if (!state.audio || document.hidden || !['drive','menu'].includes(mode)) return;
    const hz = 190*2**(step/12);
-   tone(hz,i===notes.length-1?.3:.135,.072,'sawtooth');
-   tone(hz*1.5,.135,.04,'triangle');
+   tone(hz,i===notes.length-1?.3:.135,.036,'sawtooth');
+   tone(hz*1.5,.135,.02,'triangle');
   },i*147));
  }
  return true;

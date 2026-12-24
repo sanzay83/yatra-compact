@@ -219,7 +219,7 @@ function countdown15(id,e){
 function reply15(){
  if(!state.audio||tr.clock<(tr.reply15||0))return
  let a=shuttles.find(a=>a.active&&dist8(a.x,a.z,tr.x,-tr.s)<37)
- if(a){tr.reply15=tr.clock+5;setTimeout(()=>{if(isWorld()&&mode==='drive')tone(a.k===2?158:418,.29,.07,'triangle')},400)}
+ if(a){tr.reply15=tr.clock+5;/* visual traffic response retained; no background horn */}
 }
 function flow15(a,i,e,id,dist,v,dt){
  if(a.path)return v

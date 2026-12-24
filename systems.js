@@ -157,11 +157,7 @@ addEventListener('deviceorientation',e=>{if(typeof state!=="undefined"&&state.gy
 function diesel(){
  const turbo=ctx.createOscillator(),vol=ctx.createGain()
  turbo.type='sine';turbo.connect(vol);vol.connect(gain);vol.gain.value=0;turbo.start()
- const buffer=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate),a=buffer.getChannelData(0)
- for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(.24+.76*Math.exp(-i%1200/190))
- const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter()
- source.buffer=buffer;source.loop=true;filter.frequency.value=390;source.connect(filter);filter.connect(gain);source.start()
- boost=(u,th)=>{turbo.frequency.setTargetAtTime(380+catalogue[modelID()][4]*2.1+u*49,ctx.currentTime,.26);vol.gain.setTargetAtTime(th?.065:0,ctx.currentTime,.16);source.playbackRate.value=.65+u*.067}
+ boost=(u,th)=>{turbo.frequency.setTargetAtTime(380+catalogue[modelID()][4]*2.1+u*49,ctx.currentTime,.26);vol.gain.setTargetAtTime(th?.065:0,ctx.currentTime,.16)}
 }
 let boost=()=>{},thunderAt=0
 function storm(t){
@@ -169,7 +165,7 @@ function storm(t){
  if(mode==='drive'&&state.weather===4&&!inTunnel(tr.s)&&t>=thunderAt){
  thunderAt=t+12000+rand()*13000
  $('bolt').animate([{opacity:.56},{opacity:0}],{duration:420})
- setTimeout(()=>{if(mode==='drive'&&state.weather===4){tone(44,1.75,.21,'sawtooth');tone(61,1.34,.18,'triangle')}},660)
+ // Lightning remains visual; background thunder is muted.
  }
 }
 // Timed precision practice runs in a separate copy of the profile.
