@@ -91,6 +91,8 @@ function validate31(raw){
  for(const w of data.wraps)for(const [name,cap] of [['trim31',3],['scheme31',4],['rgb17',0xffffff],['stripe17',0xffffff]])if(w[name]!=null&&(!Number.isInteger(w[name])||w[name]<0||w[name]>cap))return null
  if(!data.log.every(o=>o&&Number.isFinite(o.net)&&Number.isInteger(o.model??o.k)&&catalogue[o.model??o.k]))return null
  if(!!data.sandbox48!==(profile===70))return null
+ if('blur60' in data&&![0,1,2].includes(data.blur60))return null
+ if('bloom60' in data&&typeof data.bloom60!=='boolean')return null
  if(typeof validRoadConditions49==="function"&&!validRoadConditions49(data))return null
  if(typeof validBusiness50==="function"&&!validBusiness50(data))return null
  const r=data.trip

@@ -36,6 +36,7 @@ function grove19(fir){
   shader.vertexShader='uniform float clock19;\n'+shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
   transformed.x+=position.y*position.y*.021*sin(2.06*clock19+instanceMatrix[3].z+4.*position.z);`)
  }
+ leafLight60(material,false)
  scene.add(m);return m
 }
 let lastWood19=-1,region19='',woodCam19=new V(),near19=new T.Object3D()

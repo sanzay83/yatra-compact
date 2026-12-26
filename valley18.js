@@ -132,6 +132,8 @@ land18.onBeforeCompile=s=>{
  }else if(layer>5.5&&layer<6.5){
    float wave=texture2D(grain18,p*vec2(.004,.057)+clock18*vec2(.002,.032)).r;
    diffuseColor.rgb=vec3(.041,.212,.213)*(.77+wave*.52);
+  }else if(layer>10.5){
+   // Retain original paint and glazing colours for the detailed material pass.
   }else if(layer>9.5){
    vec3 surface30=texture2D(aggregate30,p*.37).rgb;
    diffuseColor.rgb=(diffuseColor.rgb*.72+vec3(dot(surface30,vec3(.26,.64,.1)))*.5)*(.87+.25*grain)*(.99-.39*rain18);
@@ -379,7 +381,10 @@ function valley18(){
    float foam19=smoothstep(.925,.995,seam19)*smoothstep(.39,.76,b);
    diffuseColor.rgb+=vec3(.22,.29,.31)*foam19;
    diffuseColor.rgb*=.91+.145*sin(.162*water18.y+2.*a+.6*clock18);
-   `)
+   `).replace('#include <opaque_fragment>',`#include <opaque_fragment>
+    if(reflectPass60)gl_FragColor.a=.22;`)
+  s.uniforms.reflectPass60=daylight60.reflections
+  s.fragmentShader='uniform bool reflectPass60;\n'+s.fragmentShader
  }
  for(const z of [-280,-160]){
  const sign=z===-280?1:-1

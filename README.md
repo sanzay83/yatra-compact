@@ -1,10 +1,12 @@
-# Yatra — Nepal Driving Simulator 4.7.1 (browser)
+# Yatra — Nepal Driving Simulator 4.8.0 (browser)
 Play the Nepal-based driving simulator in your browser:
 https://sanzay83.github.io/yatra-compact/
 
 Android APK download: https://sanzay83.github.io/yatra-compact/download.html (checksum-verified, assembled from five repository parts).
 
-The current browser edition (4.7.1 Quiet Driving Edition) retains 24 vehicle selections, the NH34 extension to Banepa, career, rentals, driving simulation, service facilities, four voice languages and Live FM. Adds a bounded warm map cache, safer junction exit checks, selected vehicle-specific exterior trim and cabin panels, plus opt-in detailed frame timing diagnostics. In Settings → Graphics & traffic, choose Maximum performance · 30 FPS for a lower-end device. Android APK remains version 4.5.0; current source is updated.
+Choose Settings → Display & performance → Visual realism → Cinematic for the full WebGL 2 driving effects. Choose Dusk in Sound & weather for golden hour. Balanced reduces GPU load and Battery saver bypasses post-processing. The signed Android download is version 4.5.0.
+
+[Graphics and controls in 4.8.0](Yatra-4.8.0-web-guide.md)
 
 ## Controls
 Phone: rotate landscape, tap Fullscreen in the garage or driving toolbar. Desktop: WASD/arrows, C camera, R reverse at a stop, Space pause, Enter board, F fullscreen. Progress is local to the browser/origin; export/import a driver save through Settings to transfer Android progress. Browser hardware and WebGL support vary.

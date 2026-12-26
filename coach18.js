@@ -28,12 +28,17 @@ function glaze18(material){
  material.roughness=.115;material.metalness=.27
  material.onBeforeCompile=s=>{
   s.uniforms.garage18=garageDay18;s.uniforms.range18={value:maps21.reflect};s.uniforms.shade18=dusk18
-  s.fragmentShader='uniform sampler2D range18; uniform float shade18,garage18;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+  s.uniforms.gold60=daylight60.gold;s.uniforms.sunGlass60=skyPos19
+  s.fragmentShader='uniform sampler2D range18; uniform float shade18,garage18,gold60;uniform vec3 sunGlass60;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
     vec3 reflected=inverseTransformDirection(reflect(-normalize(vViewPosition),normal),viewMatrix);
     float u=atan(reflected.x,-reflected.z)*.159155;
     vec3 scenery=texture2D(range18,vec2(fract(u+.53),clamp(reflected.y*.49+.423,.03,.97))).rgb;
     scenery=mix(scenery,vec3(.10,.157,.215)+vec3(.27)*smoothstep(.76,.87,cos(reflected.x*12.+reflected.y*4.))*smoothstep(-.13,.45,reflected.y),garage18);
     float edge=1.-abs(dot(normalize(vViewPosition),normal));
+    float amber60=gold60*(1.-garage18);
+    float facing60=max(0.,dot(reflected,sunGlass60));
+    scenery=mix(scenery,scenery*vec3(1.38,.77,.51)+vec3(.12,.048,.018),amber60);
+    scenery+=vec3(1.,.61,.24)*amber60*(.45*pow(facing60,6.)+2.7*pow(facing60,82.));
     outgoingLight=mix(outgoingLight*.55,scenery*vec3(.52,.66,.74)*(1.0-shade18*.94),.36+.42*edge);
     diffuseColor.a=.71+.24*edge;
     #include <opaque_fragment>`)

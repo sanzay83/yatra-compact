@@ -15,6 +15,8 @@ function shelf24(s,t){
  function surface(c,u,v){
   color.set(c)
   for(let p of [u[0],v[0],u[1],u[1],v[0],v[1]])point(...p)
+  // Exposed soil, terrace risers and crops share the route material atlas.
+  mark18(pts.length/3-6,c===0x948364?2:c===0x71583c?4:3)
  }
  const line=(x,h)=>[s,t].map((p,j)=>[x(p,j?B:A),h(p,j?B:A),-p])
  const hillHeight=p=>(24+8*sin(p/30))*(1-bpPlain45(roadKind,p));
@@ -43,18 +45,23 @@ function shop24(s,i){
  const paint=[0xe2eadf,0xb4623e,0xf8db97,0x9a8170,0x96bcc1,0xe9e6da,0xe2a893,0xb9cba1,0xdda051,0x80898b,0xe9cdab,0xa14933][n],ink=0x342d2b,trim=[0x1c7465,0xa43721,0x28465c,0x48342b][n%4]
  const front=x+w*.5,flat=n%3===2||n===0||n===4
  box(0x726d66,x,y-.82,z,w+.62,1.63,d+.65)
- box(paint,x,y+h*.5,z,w,h,d)
+ function facade(kind,...args){
+  const first=pts.length/3
+  box(...args)
+  mark18(first,kind)
+ }
+ facade(11,paint,x,y+h*.5,z,w,h,d)
  for(let f=0;f<floor;f++){
   let H=y+f*3.2
   box(0xede1cb,x,H+3.13,z,w+.28,.18,d+.25)
   for(let a of [-1,1]){
    for(let b of [-1,1]){
     box(ink,x+a*1.51,H+1.68,z+b*(d/2+.036),1.37,1.67,.13)
-    box(0x385467,x+a*1.51,H+1.68,z+b*(d/2+.113),1.193,1.42,.04)
+    facade(12,0x385467,x+a*1.51,H+1.68,z+b*(d/2+.113),1.193,1.42,.04)
     box(0xc7bbb0,x+a*1.51,H+1.68,z+b*(d/2+.14),.064,1.45,.036)
    }
    box(ink,front+.012,H+1.39,z+a*d*.29,.095,1.86,1.36)
-   box(0x476475,front+.08,H+1.43,z+a*d*.29,.056,1.65,1.19)
+   facade(12,0x476475,front+.08,H+1.43,z+a*d*.29,.056,1.65,1.19)
   }
   if(f){
    box(0xbfaf96,front+.54,H,z,1.14,.17,d-.25)

@@ -145,3 +145,7 @@ Browser and source release. Android download remains the signed 4.5.0 version, b
 
 ## 4.7.1 — Quiet Driving hotfix
 Disabled background street/traffic/weather audio and the abrasive synthetic engine noise bed. Halved recorded and synthesized engine gain, mechanical effects and player horn levels. Voice and radio paths unchanged; Android signed 4.5.0 installer unchanged.
+
+## 4.8.0 · Cinematic driving
+
+Added procedural surface detail, lighting from normal and roughness maps, golden-hour sunlight, soft shadows, screen-space ambient occlusion, thin-leaf light scattering, screen-space reflections, volumetric fog, bloom and camera motion blur. The final rendering pass applies ACES tone mapping. The Visual realism menu includes motion blur and bloom controls. See [the graphics guide](Yatra-4.8.0-web-guide.md).
