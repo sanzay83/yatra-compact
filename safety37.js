@@ -112,12 +112,12 @@ function captureRoadUsers37(){
  for(const key of latched37){const a=list.find(v=>v.key===key);if(!a||Math.hypot(a.x-tr.x,a.z+tr.s)>car().l*.5+a.rad+3)latched37.delete(key)}
 }
 function roadUserResult37(r,kind,speed){
- const fine=kind==='pedestrian'?2500:900
+ const fine=globalThis.yatraBasic63?0:kind==='pedestrian'?2500:900
  const already=Math.max(0,Number(r.damage)||0)
  r.damage=Math.min(100,already+Math.max(1,Math.min(18,Math.round(speed*(kind==='pedestrian'?.56:.9)))))
  r.fines=(r.fines||0)+fine
  if(r.free)state.cash=Math.max(0,(state.cash||0)-fine)
- state.rep=Math.max(0,(state.rep??75)-(kind==='pedestrian'?5:2))
+ if(!globalThis.yatraBasic63)state.rep=Math.max(0,(state.rep??75)-(kind==='pedestrian'?5:2))
  r.safetyContacts37=(r.safetyContacts37||0)+1
  r.contact32=kind==='pedestrian'?'Pedestrian contact':'Animal contact'
  r.comfort=Math.max(0,(r.comfort??100)-8)

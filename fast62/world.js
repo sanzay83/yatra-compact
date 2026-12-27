@@ -1509,6 +1509,7 @@ function match27(l,s){
  return norm27([l.en,l.np,l.alias||'',...(districts27[l.area]||[]),l.num<27?'Ring Road चक्रपथ':'',heritage27.includes(l.num)?'Heritage सम्पदा':''].join(' ')).includes(norm27(s))
 }
 function valleyMenu27(){
+ if(globalThis.yatraBasic63)return mapBasic63()
  const active=state.trip
  if(active){if(!worldEligible46(active))return busy32();return openWorldMenu46()}
  const rows=[[L('Choose start & destination','सुरु र गन्तव्य छान्नुहोस्'),'pick27()'],[L('Ring Road · 27 stops','चक्रपथ · २७ बिसौनी'),'go27(0,1,true)']]
@@ -1546,7 +1547,7 @@ function go27(a,b,ring=false,corridor=0,itinerary=null){
   return
  }
  let v=lots[a+first27],prev=state.trip
- state.trip={osm28:true,network:true,free:true,owner:!!owned()?.active,loaded:false,s:-v.z,x:v.x,yaw:v.yaw27,goal:first27+b,visited:{...prev?.visited,[a+first27]:true},fuel:prev?.fuel??100,slides:[],gross:0,ring27:ring?1:0,closed:-1,...([34,39,41].includes(corridor)?{corridor44:corridor}:{})}
+ state.trip={osm28:true,network:true,free:true,owner:!globalThis.yatraBasic63&&!!owned()?.active,loaded:false,s:-v.z,x:v.x,yaw:v.yaw27,goal:first27+b,visited:{...prev?.visited,[a+first27]:true},fuel:prev?.fuel??100,slides:[],gross:0,ring27:ring?1:0,closed:-1,...([34,39,41].includes(corridor)?{corridor44:corridor}:{})}
  if(itinerary)assignWorldPlan46(state.trip,itinerary,corridor)
  start();notice(v.en+' → '+stopName(tr.goal))
 }
@@ -2286,7 +2287,7 @@ function motor31(p,t,rate,work){
   p.o31=ctx.createOscillator();p.vol31=ctx.createGain();p.vol31.gain.value=0
   p.o31.connect(p.vol31);p.vol31.connect(gain);p.o31.start()
  }
- const id=modelID(),ev=[8,13,23].includes(id),f=voices31[id]
+ const id=modelID(),ev=[8,13,23].includes(id),f=voices31[id]??[1.48,1.60,1.72][id-24]??1
  if(p.id31!==id){p.o31.type=ev?'sine':freight9()?'triangle':'sine';p.id31=id}
  const hz=ev?(143+abs(tr.v)*22)*f:max(23,rate*(freight9()?.5:1.5)*f)*(1+.005*sin(t*19))
  p.o31.frequency.setTargetAtTime(hz,t,.061)
@@ -3568,9 +3569,10 @@ function mirrorBudget33(t){
 // menu33.js
 // Primary actions stay tied to the matching contract and vehicle.
 const serviceNames33=['स्थानीय माइक्रोबस','लामो दूरीको बस','बजार ढुवानी','टिपर','इन्धन ढुवानी','कन्टेनर ढुवानी','कृषि पिकअप','स्लीपर बस','विद्युतीय नगर बस','विद्यालय सेवा','पार्सल सेवा','ट्याक्सी सेवा','सानो ट्याक्सी','विद्युतीय ट्याक्सी','यात्रु शटल','क्षेत्रीय मिनिबस','जीप सेवा','कृषि ढुवानी','रात्रि बस','निर्माण ढुवानी','बिरामी सेवा','विद्यालय शटल','लामो दूरी ढुवानी','विद्युतीय माइक्रोबस']
+if(globalThis.yatraBasic63)serviceNames33.push("स्पोर्ट्स कार","स्पोर्ट्स कार","रेस कार");
 function home33(){
  const i=modelID()
- $('menu').querySelector('small').textContent=L('NEPAL   /   4.10.0','नेपाल   /   ४.१०.०')
+ $('menu').querySelector('small').textContent=L('NEPAL   /   4.11.0','नेपाल   /   ४.११.०')
  $('menu').querySelector('h1').innerHTML='YATRA <span>यात्रा</span>'
  $('find33').textContent=L('Kathmandu Valley','काठमाडौं उपत्यका')
  $('transfer33').textContent=L('Import driver','चालक सार्नुहोस्')
@@ -3586,6 +3588,7 @@ function home33(){
  $('pager').lastElementChild.setAttribute('aria-label',L('Next vehicle','अर्को सवारी'))
 }
 function map33(){
+ if(globalThis.yatraBasic63)return mapBasic63()
  if(state.trip)return worldEligible46(state.trip)?openWorldMenu46():busy32()
  grid(L('Kathmandu Valley','काठमाडौं उपत्यका'),scaleName31()+' · '+(lots.length-first27)+L(' stops',' बिसौनी')+' · © OpenStreetMap contributors'+mapStrip61(),[
   [L('Ratna Park → Bhaktapur','रत्नपार्क → भक्तपुर'),'go27(27,155)'],

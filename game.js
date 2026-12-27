@@ -3,14 +3,14 @@ const $=id=>document.getElementById(id),show=(id,yes)=>$(id).hidden=!yes
 const profile=Number(localStorage.driverSlot||0)
 let state={tuner22:1,tuner21:1,wheel11:1,alpha11:1,view11:1,trim11:0,art11:0,roof11:0,lift11:1,pipe11:0,eco:0,serviceLog:[],badge10:0,kit10:0,clean10:0,pass10:0,variant:0,sense:1,center:1,density:2,simple:0,incidents:1,haptic:1,vibration:1,region:0,free:false,special:false,firm:"",xp:0,rep:75,mirror:0,gyro:0,hill:1,adapt:1,cross:false,seats:[0,0,0],layout:{},wraps:[{},{},{}],fov:57,horn:0,voice:true,voice20:0,voiceLang36:"ne",voiceChoice40:{},loud20:85,chat20:true,gps20:true,staff20:true,fps:2,monitor:0,quality:2,gears:0,owned:[null,null,null],log:[],time:3,express:false,weather:0,manual:0,auto:0,wheel:0,long:false,cash:0,k:0,ne:false,audio:true,trip:null,done:0},mode='menu',tr,cam=0,keys={},warning=0,lastSave=0
 setupBack32()
-read10();initCareer35(!!localStorage[slotKey(profile)]||rescued10);loadScale30();init19();if(state.trip?.osm28&&!state.trip.layers29)state.trip.prior29=true;if(state.trip?.network&&!state.trip.osm28)state.trip.legacy27=true;if(window.safe11){state.eco=1;state.adapt=0;state.quality=0;state.density=min(state.density,1)}
+read10();if(globalThis.yatraBasic63)initBasic63();initCareer35(!!localStorage[slotKey(profile)]||rescued10);loadScale30();init19();if(state.trip?.osm28&&!state.trip.layers29)state.trip.prior29=true;if(state.trip?.network&&!state.trip.osm28)state.trip.legacy27=true;if(window.safe11){state.eco=1;state.adapt=0;state.quality=0;state.density=min(state.density,1)}
 while(state.wraps.length<catalogue.length)state.wraps.push({})
 while(state.owned.length<catalogue.length)state.owned.push(null)
 const L=(a,b)=>state.ne?b:a,car=()=>variantSpecs[modelID()],target=()=>lesson?lessons[stepNo][0]:nextStop()
-function save(){if(lesson)return;if(typeof sandboxFunds48==="function")sandboxFunds48();try{if(typeof capturePanels50==="function")capturePanels50(state.trip);persistSchedule39();write10()}catch(e){notice(L('Storage unavailable','भण्डारण उपलब्ध छैन'))}}
+function save(){if(lesson)return;if(globalThis.yatraBasic63&&state.trip){state.trip.fines=0;state.trip.owner=false;}if(typeof sandboxFunds48==="function")sandboxFunds48();try{if(typeof capturePanels50==="function")capturePanels50(state.trip);persistSchedule39();write10()}catch(e){notice(L('Storage unavailable','भण्डारण उपलब्ध छैन'))}}
 function refresh(){
  document.documentElement.lang=state.ne?'ne':'en';$('speedUnit').textContent=L('km/h','किमि/घ')
- $('menu').querySelector('small').textContent=L('NEPAL   /   4.10.0   •   NEPAL TRANSIT','नेपाल   /   ४.१०.०   •   हिमालय')
+ $('menu').querySelector('small').textContent=L('NEPAL   /   4.11.0   •   NEPAL TRANSIT','नेपाल   /   ४.११.०   •   हिमालय')
  $('photoTools').title=L('Drag to orbit • Tap the eye to hide controls','घुमाउन तान्नुहोस् • नियन्त्रण लुकाउन आँखा थिच्नुहोस्')
  setWorld();$('dispatch').textContent=L('Routes','मार्ग');const k=state.k,q=car()
  $('job').innerHTML='<small>'+(independent()?L('OWNER CONTRACT','स्वतन्त्र चालक'):L('EMPLOYER SHIFT','चालकको काम'))+' &nbsp; / &nbsp; '+(k+1)+' </small><h2>'+L(['River microbus','Deluxe coach','Cargo truck'][k],['माइक्रोबस','डिलक्स बस','मालवाहक ट्रक'][k])+'</h2><p>'+L(['12 passengers','34 passengers','4 t of rice'][k],['१२ यात्रु','३४ यात्रु','४ टन चामल'][k])+' &nbsp;•&nbsp; '+endpoint()+' m &nbsp;•&nbsp; NPR '+amt(offer())+'</p><p>'+(independent()?L('Before costs • Tap Career for details','खर्च कट्नु अघि • करियर हेर्नुहोस्'):L('Employer covers fuel','इन्धन खर्च रोजगारदाताले तिर्छ'))+'</p>'
@@ -27,12 +27,13 @@ function refresh(){
  $('route').textContent=role24[modelID()]+'  ›';$('route').onclick=dispatch24
  $('go').textContent=taxi22(modelID())?'Ride requests':reserved24(modelID())?'Special work':'Choose service'
  }
- routeButton32();$('hub10').textContent=L('My Yatra','मेरो यात्रा');home33();home35();if(typeof sandboxHome48==="function")sandboxHome48()
+ routeButton32();$('hub10').textContent=L('My Yatra','मेरो यात्रा');home33();home35();if(typeof sandboxHome48==="function")sandboxHome48();if(globalThis.yatraBasic63)homeBasic63()
 }
 function toggleLang(){state.ne=!state.ne;refresh();save()}
 function choose(n){if(state.trip)return endShiftPrompt45()
  choose9((modelID()+n+catalogue.length)%catalogue.length)}
 function endShiftPrompt45(){
+ if(globalThis.yatraBasic63)return endBasic63()
  if(!state.trip||!['menu','pause'].includes(mode))return
  panel(L('End current shift?','हालको यात्रा समाप्त गर्ने?'),
  state.trip.free?L('Your current free drive will end. Saved driver progress is kept.','हालको स्वतन्त्र यात्रा समाप्त हुनेछ। सुरक्षित चालक प्रगति यथावत् रहन्छ।'):L('Unfinished work will not be paid. Completed earnings and vehicle ownership are kept. Issued checkpoint fines and tolls still apply.','अधुरो कामको भुक्तानी हुँदैन। पहिलेको आम्दानी र सवारी स्वामित्व यथावत् रहन्छ। जाँच चौकीको जरिवाना र टोल भने तिर्नुपर्छ।'),
@@ -45,18 +46,19 @@ function abandon(){
 function menu(){cinema60.release();garageDay18.value=1;dusk18.value=0;if(typeof renderToll49==='function')renderToll49(null);remote22=false;showroom9(false);exit8();photoEnd();precision=false;endPractice();restoreDriving();camera.fov=57;camera.updateProjectionMatrix();boarding=0;mode='menu';syncRadio13();keys={};mute();closePanel();for(let id of ['shade','menu','opts','pager','extras'])show(id,true);show('hud',false);show('dash32',false);cab.visible=false;zone.visible=false;refresh();save()}
 function panel(title,desc,options){$('panel').scrollTop=0;$('panel').className='';$('panel').innerHTML='<small>YATRA / यात्रा</small><h2>'+title+'</h2><p>'+desc+'</p>'+options.map(([txt,cmd],i)=>'<button class="'+(!i?'gold':'')+'" onclick="'+attr32(cmd)+'">'+txt+'</button>').join('');show('dialog',true);local11()}
 function closePanel(){nav32.length=0;if(preview20)quiet20();$('panel').className='';show('dialog',false)}
-function guide(){panel(L('Your first shift','पहिलो यात्रा'),L('Hold CLUTCH (Shift) to change gears with −/+ (Q/E). Tap the route to switch jobs. Hold GAS to move. In Auto mode tap once, brake to cancel. Drag the wheel sideways. Use ◀ ▶ to steer and BRAKE to stop. Stay on the left. Stop inside the yellow bay and tap the pickup button. Follow the map to the second bay. Shift into reverse only when stopped.','ग्यास थिचेर अगाडि बढ्नुहोस्। ◀ ▶ ले मोड्नुहोस्। बायाँ लेनमा चलाउनुहोस्। पहेँलो घेरामा ब्रेक लगाएर रोक्नुहोस् र यात्रु वा सामान चढाउनुहोस्। नक्सा हेरेर अर्को बिसौनीमा जानुहोस्।')+'<br><br>W A S D / ↑ ← ↓ → &nbsp; • &nbsp; R &nbsp; • &nbsp; C &nbsp; • &nbsp; Enter',[[L('Got it','बुझेँ'),'closePanel()']])}
+function guide(){if(globalThis.yatraBasic63)return panel('Driving controls','Hold GAS to accelerate; BRAKE to stop. Steer using arrows or tilt. Use CAM to change views and Menu to pause. Stay on the left.',[['Got it','closePanel()']]);panel(L('Your first shift','पहिलो यात्रा'),L('Hold CLUTCH (Shift) to change gears with −/+ (Q/E). Tap the route to switch jobs. Hold GAS to move. In Auto mode tap once, brake to cancel. Drag the wheel sideways. Use ◀ ▶ to steer and BRAKE to stop. Stay on the left. Stop inside the yellow bay and tap the pickup button. Follow the map to the second bay. Shift into reverse only when stopped.','ग्यास थिचेर अगाडि बढ्नुहोस्। ◀ ▶ ले मोड्नुहोस्। बायाँ लेनमा चलाउनुहोस्। पहेँलो घेरामा ब्रेक लगाएर रोक्नुहोस् र यात्रु वा सामान चढाउनुहोस्। नक्सा हेरेर अर्को बिसौनीमा जानुहोस्।')+'<br><br>W A S D / ↑ ← ↓ → &nbsp; • &nbsp; R &nbsp; • &nbsp; C &nbsp; • &nbsp; Enter',[[L('Got it','बुझेँ'),'closePanel()']])}
 let ctx,osc,gain
 function initSound(){try{if(!ctx){ctx=new AudioContext();osc=ctx.createOscillator();osc.type='triangle';gain=ctx.createGain();gain.gain.value=0;osc.connect(gain);gain.connect(ctx.destination);osc.start();engineLayers()}ctx.resume()}catch(e){}}
 function sound(){state.audio=!state.audio;refresh();save();if(state.audio)initSound();else {quiet20();mute()}}
 function mute(){if(gain)gain.gain.value=0;silence32();if(typeof audioSilence46==='function')audioSilence46()}
 function start(){
+ if(globalThis.yatraBasic63&&!lesson&&!state.trip)return go27(27,155)
  if(!lesson&&!canDrive41()&&!state.trip)return vehicle35(modelID())
  if(!lesson&&!state.trip&&!state.free&&!routeOK24(modelID(),state.region||0))return reserved24(modelID())?work24():dispatch24()
  showroom9(false);
  setWorld();
  initSound();closePanel();for(let id of ['shade','menu','opts','pager','extras'])show(id,false);show('hud',true)
- const freshRoad39=!state.trip;cruise=false;inputMode();tr=state.trip||{...quoteTrip(),s:0,x:X(0)-2.5,yaw:ang(0),loaded:false,fuel:100};upgrade28(tr);if(tr.network){locateTrip61(tr);tr.compact30=short30;tr.scale31=mapScale31;migrate29(tr);select29(tr,!tr.layers29);tr.layers29=true}beginContract(tr);if(rentalFor41(state,modelID())&&!lesson)tr.rental41=true;tr.gear??=1;tr.wheelDist??=0;tr.bounce??=0;tr.bounceSpeed??=0;tr.damage??=0;tr.clock??=0;tr.cool=0;signal='';beams=0;boarding=0;state.trip=tr;startSchedule39(tr);initRoadEvents39(tr,freshRoad39);traffic.forEach((a,i)=>Object.assign(a,{s:tr.s+115+i*184,speed:9,offset:2.45,speedLimit:11+i%4,rain:0}));tr.v=0;tr.rev=false;tr.steer=0;mode='drive';zone.visible=true;keys={};cam=0;warning=0;initSystems();prepareDriver();graphics62.drive();if(isWorld())enter8();start9();start11();startTalk20();syncRadio13();resumeRadio13();save();updateHUD()
+ const freshRoad39=!state.trip;cruise=false;inputMode();tr=state.trip||{...quoteTrip(),s:0,x:X(0)-2.5,yaw:ang(0),loaded:false,fuel:100};upgrade28(tr);if(tr.network){locateTrip61(tr);tr.compact30=short30;tr.scale31=mapScale31;migrate29(tr);select29(tr,!tr.layers29);tr.layers29=true}beginContract(tr);if(!globalThis.yatraBasic63&&rentalFor41(state,modelID())&&!lesson)tr.rental41=true;tr.gear??=1;tr.wheelDist??=0;tr.bounce??=0;tr.bounceSpeed??=0;tr.damage??=0;tr.clock??=0;tr.cool=0;signal='';beams=0;boarding=0;state.trip=tr;startSchedule39(tr);initRoadEvents39(tr,freshRoad39);traffic.forEach((a,i)=>Object.assign(a,{s:tr.s+115+i*184,speed:9,offset:2.45,speedLimit:11+i%4,rain:0}));tr.v=0;tr.rev=false;tr.steer=0;mode='drive';zone.visible=true;keys={};cam=0;warning=0;initSystems();prepareDriver();graphics62.drive();if(isWorld())enter8();start9();start11();startTalk20();syncRadio13();resumeRadio13();save();updateHUD()
 }
 function pause(){if(mode!=='drive')return;if(walking)leaveCab(true);restoreDriving();mode='pause';syncRadio13();keys={};release9('gas');release9('brake');padGas=padBrake=false;padTurn=look=0;cruise=false;turn=0;document.querySelectorAll('.on').forEach(b=>b.classList.remove('on'));save();mute()
  main35()}
@@ -91,7 +93,7 @@ function updateHUD(){
  $('gas').classList.toggle('on',cruise||!!keys.gas)
  $('dial').style.transform='rotate('+(-tr.steer*106)+'deg)'
  $('condition').textContent=L('Damage ','क्षति ')+tr.damage+'%'
- if(tr.owner){let costs=expenses(tr);$('condition').textContent+=' • '+money(costs.fuel+costs.repair)}
+ if(tr.owner&&!globalThis.yatraBasic63){let costs=expenses(tr);$('condition').textContent+=' • '+money(costs.fuel+costs.repair)}
  incidentHud38(tr)
  $('horn').textContent=L('Horn','हर्न');$('lamp').textContent=L('Lights','बत्ती')
  $('turnL').classList.toggle('active',signal==='L'||!!tr.hazard42);$('turnR').classList.toggle('active',signal==='R'||!!tr.hazard42)

@@ -1,5 +1,6 @@
 // Seats exclude the driver. Freight capacities remain tonnes.
 const role24=['Local microbus','Intercity coach','Market freight','Aggregate tipper','Fuel delivery','Container freight','Produce pickup','Sleeper coach','Urban electric bus','School service','Parcel delivery','Taxi hire','Compact taxi','Electric taxi','Commuter shuttle','Regional minibus','4WD hire','Farm delivery','Night coach','Construction haul','Medical transfer','School shuttle','Long-haul freight','Electric microbus']
+if(globalThis.yatraBasic63)role24.push("GT sports coupe","Sport road car","RS track car");
 const seats24=[12,34,0,0,0,0,0,32,36,30,0,4,3,4,15,23,4,0,32,0,2,10,0,15]
 for(let i=0;i<catalogue.length;i++)if(seats24[i])catalogue[i][3]=variantSpecs[i].load=seats24[i]
 const reserved24=i=>taxi22(i)||[9,20,21].includes(i)

@@ -2,6 +2,7 @@
 const scaleKey30=()=>slotKey(Number(localStorage.driverSlot||0))+'.scale30'
 function tripScale31(r){return [1,3,5].includes(r.scale31)?r.scale31:r.compact30?5:1}
 const mapScale31=(()=>{
+ if(globalThis.yatraBasic63)return 1
  if(typeof localStorage==='undefined')return 1
  try{
  const saved=JSON.parse(localStorage[slotKey(Number(localStorage.driverSlot||0))]||'null')

@@ -35,6 +35,7 @@ const regionalTrips61=[
  ['Forest and foothills','वन र फेदी',[22,8,9,28,10,23]]
 ]
 function regionalStart61(via){
+ if(globalThis.yatraBasic63)return mapBasic63()
  if(!Array.isArray(via)||via.length<2||!via.every(i=>Number.isInteger(i)&&i>=0&&i<first27))return
  if(state.trip){
   if(!regional61(state.trip)||!worldEligible46(state.trip))return busy32()
@@ -70,6 +71,7 @@ function regionalNavigator61(){
   [L('Back','फर्कनुहोस्'),'return32()']])
 }
 function regionalMenu61(){
+ if(globalThis.yatraBasic63)return mapBasic63()
  if(state.trip)return regional61(state.trip)?regionalNavigator61():busy32()
  grid(L('Open World','खुला संसार'),L('30 stops · Regional free drive','३० बिसौनी · स्वतन्त्र क्षेत्रीय यात्रा')+mapStrip61(),[
   [L('Start at Lakeside','लेकसाइडबाट सुरु'),'start19(1)'],

@@ -1,8 +1,9 @@
 // Primary actions stay tied to the matching contract and vehicle.
 const serviceNames33=['स्थानीय माइक्रोबस','लामो दूरीको बस','बजार ढुवानी','टिपर','इन्धन ढुवानी','कन्टेनर ढुवानी','कृषि पिकअप','स्लीपर बस','विद्युतीय नगर बस','विद्यालय सेवा','पार्सल सेवा','ट्याक्सी सेवा','सानो ट्याक्सी','विद्युतीय ट्याक्सी','यात्रु शटल','क्षेत्रीय मिनिबस','जीप सेवा','कृषि ढुवानी','रात्रि बस','निर्माण ढुवानी','बिरामी सेवा','विद्यालय शटल','लामो दूरी ढुवानी','विद्युतीय माइक्रोबस']
+if(globalThis.yatraBasic63)serviceNames33.push("स्पोर्ट्स कार","स्पोर्ट्स कार","रेस कार");
 function home33(){
  const i=modelID()
- $('menu').querySelector('small').textContent=L('NEPAL   /   4.10.0','नेपाल   /   ४.१०.०')
+ $('menu').querySelector('small').textContent=L('NEPAL   /   4.11.0','नेपाल   /   ४.११.०')
  $('menu').querySelector('h1').innerHTML='YATRA <span>यात्रा</span>'
  $('find33').textContent=L('Kathmandu Valley','काठमाडौं उपत्यका')
  $('transfer33').textContent=L('Import driver','चालक सार्नुहोस्')
@@ -18,6 +19,7 @@ function home33(){
  $('pager').lastElementChild.setAttribute('aria-label',L('Next vehicle','अर्को सवारी'))
 }
 function map33(){
+ if(globalThis.yatraBasic63)return mapBasic63()
  if(state.trip)return worldEligible46(state.trip)?openWorldMenu46():busy32()
  grid(L('Kathmandu Valley','काठमाडौं उपत्यका'),scaleName31()+' · '+(lots.length-first27)+L(' stops',' बिसौनी')+' · © OpenStreetMap contributors'+mapStrip61(),[
   [L('Ratna Park → Bhaktapur','रत्नपार्क → भक्तपुर'),'go27(27,155)'],

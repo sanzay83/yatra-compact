@@ -26,6 +26,7 @@ const designs23=[
  [.03,.024,.012,0,'2e3748','c6964f',1,2,3,.43],
  [-.09,.031,.01,4,'1b3a40','60dec7',2,3,2,.46]
 ]
+if(globalThis.yatraBasic63)designs23.push([0,-.05,.025,1,"20242d","cf3b46",1,2,3,.43],[0,-.04,.03,2,"202632","4f9ddd",3,1,3,.43],[0,-.06,.04,3,"29271e","ddae46",2,2,3,.43]);
 function style23(r,s){
  const id=modelID(),{w,h,d,f,c,bus,truck,van,pick,belt,top}=s
  const [,,taper,face]=designs23[id],g=r.parts,steel=0xc3c9cc,black=0x152027

@@ -13,18 +13,22 @@ const line22=[
  ['Road King 6×4','रोड किङ',2,12,29,0x194c98,2.48,9.04,3.72,1.86,19,2,107500,7700,12000],
  ['Bagmati EV 16','बागमती इभी १६',0,15,66,0xd1e6e5,1.99,5.84,2.44,4.58,27,0,75500,2550,1150]
 ]
+if(globalThis.yatraBasic63)line22.push(
+ ["Apex GT","एपेक्स जीटी",0,1,62,0xc72835,1.80,4.24,1.40,6.8,56,11,0,1250,150],
+ ["Summit Sport","समिट स्पोर्ट",0,1,67,0x2469ce,1.83,4.24,1.42,7.4,61,11,0,1340,150],
+ ["Valley RS","भ्याली आरएस",0,1,70,0xe9ab2c,1.85,4.24,1.39,8.0,65,11,0,1290,150]);
 const shape22=i=>i>=12?line22[i-12][11]:i
 const taxi22=i=>[11,12,13,16].includes(i)
 for(let [j,row] of line22.entries()){
  let [en,np,k,load,hz,c,w,l,h,acc,top,shape,price,tare,payload]=row
  catalogue.push(row.slice(0,11));stickers.push(price);mass13.push([tare,payload])
- variantSpecs.push({...specs[k],load,c,w,l,h,acc,top,stop:[7,5.45,5.2][k]})
+ variantSpecs.push({...specs[k],load,c,w,l,h,acc,top,stop:j>=12?[10.2,10.8,11.4][j-12]:[7,5.45,5.2][k]})
  horns19.push([328+j*13,417+j*14])
 }
 function equipment22(r,s){
  const {w,h,f,d,truck,bus,van,pick,i,c}=s,id=modelID(),g=r.parts
  r.motors22=[];r.links22=[]
- if(i===11&&id!==11){
+ if(i===11&&id!==11&&id<24){
   // Lifted passenger greenhouse above the belt. Crossovers get a luggage deck.
   const tall=id===16?.32:id===13?.19:.116
   r.body.scale.set(id===12?.94:1.047,1,id===12?.89:1.023)

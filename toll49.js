@@ -164,6 +164,7 @@ function tollNear49(r,all=false){
  return best
 }
 function tollCross49(r,prev,q){
+ if(globalThis.yatraBasic63)return false
  if(!r||lesson||walking||r.handling||r.failed||r.pump11){if(r)r.toll=null;return false}
  const site=tollNear49(r);
  r.toll=site?.kind==='toll'?site.id:null;
@@ -190,6 +191,7 @@ function tollReady49(r,site){
  return Math.abs(p.along)<front+3&&Math.abs(p.lateral)<=site.half+.35
 }
 function tollHUD49(r){
+ if(globalThis.yatraBasic63)return
  if(!r||lesson||r.failed||r.pump11||walking)return;
  const site=tollNear49(r);
  if(!site)return;

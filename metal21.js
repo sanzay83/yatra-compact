@@ -138,16 +138,29 @@ function sedan21(r,s,axles){
  bead12(0x303638,0,.762,2.136,.107,.087,.048)
  bead12(al,0,.764,2.159,.078,.057,.032)
  box(al,0,.818,2.145,1.11,.019,.02)
- if(modelID()!==16){box(black,0,1.516,.128,.526,.031,.201)
+ if(modelID()!==16&&modelID()<24){box(black,0,1.516,.128,.526,.031,.201)
  loft16(0xffc434,[[1.524,.244,.04,.224],[1.671,.204,.073,.196],[1.684,.183,.082,.183]],.034,.004)}
  mesh16(p,'chrome12')
  for(const a of [-1,1]){
-  if(modelID()!==16)label(p,'TAXI',.391,.135,0,1.604,a<0?.033:.228,'#ffc434','#142631',a<0?pi:0)
+  if(modelID()!==16&&modelID()<24)label(p,'TAXI',.391,.135,0,1.604,a<0?.033:.228,'#ffc434','#142631',a<0?pi:0)
   label(p,custom.plate||'बा २ ज ४८२१',.461,.13,0,a<0?.422:.564,a<0?-2.29:2.286,'#13191e','#ffffff',a<0?pi:0)
-  label(p,custom.sticker||(modelID()===16?'HIMAL 4WD':'YATRA  •  TAXI'),.626,.12,a*(w+.003),.558,-.352,'#152b34','#ffcd44',a*pi/2)
-  label(p,modelID()===16?'पहाड':'ट्याक्सी',.463,.106,a*(w+.003),.555,.573,'#152b34','#fff',a*pi/2)
+  label(p,custom.sticker||(modelID()>=24?['APEX GT','SUMMIT SPORT','VALLEY RS'][modelID()-24]:modelID()===16?'HIMAL 4WD':'YATRA  •  TAXI'),.626,.12,a*(w+.003),.558,-.352,'#152b34','#ffcd44',a*pi/2)
+  label(p,modelID()>=24?'SPORT':modelID()===16?'पहाड':'ट्याक्सी',.463,.106,a*(w+.003),.555,.573,'#152b34','#fff',a*pi/2)
  }
- r.users21=[]
+ if(modelID()>=24){
+  const id=modelID(),dark=0x172027;
+  for(const side of [-1,1]){
+   box(dark,side*(w-.055),.245,0,.15,.085,2.92);
+   box(dark,side*(w-.24),.584,f+.017,.35,.11,.074);
+   box(al,side*(w-.255),.255,d-.13,.15,.058,.17);
+  }
+  box(dark,0,.245,f+.01,w*1.86,.07,.29);
+  box(dark,0,.233,d+.01,w*1.85,.091,.27);
+  if(id!==24){for(const a of [-1,1])box(dark,a*w*.52,.98,d-.31,.067,.33,.11);
+   box(id===26?dark:c,0,1.15,d-.31,w*1.75,.055,id===26?.34:.24)}
+  mesh16(p);
+ }
+ r.users21=[];
  for(let n=0;n<4;n++){
   const chair=group16(r.body,n===3?-.385:[-.398,.404,0][n],.991,n===3?-.365:.542)
   bead12([0x294657,0x70282c,0x566839,0x15738c][n],0,-.011,0,.309,.398,.234)

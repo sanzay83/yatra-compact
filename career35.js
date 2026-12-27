@@ -57,6 +57,7 @@ function home35(){
  });
 }
 function main35(){
+ if(globalThis.yatraBasic63)return menuBasic63()
  grid(L('Menu','मेनु'),modelName(modelID())+' · '+money(state.cash),[
  ...(mode==='pause'?[[L('Resume drive','जारी राख्नुहोस्'),'resume()']]:[]),
  [L('Work','काम'),'work35()'],[L('Garage','ग्यारेज'),'garageHome39()'],[L('Vehicles','सवारी'),'garage35()'],
@@ -120,6 +121,7 @@ function acceptOffer35(a,b,repeat){
  accept9(a,b,c);
 }
 function garage35(){
+ if(globalThis.yatraBasic63)return garageBasic63()
  const rows=state.owned.flatMap((o,i)=>o?[[modelName(i)+(modelID()===i?' ✓':''),'selectOwned35('+i+')']]:[]);
  grid(L('Garage','ग्यारेज'),money(state.cash)+savings35(),[...rows,
  ...(state.rental41&&rentalFor41(state,state.rental41.id)?[[modelName(state.rental41.id)+L(' · Rented',' · भाडामा'),'vehicle35('+state.rental41.id+')']]:[]),
@@ -161,6 +163,7 @@ function history35(){
  grid(L('Trip history','यात्रा विवरण'),state.log.length?state.log.map(row=>'<details><summary>'+modelName(row.model??row.k)+' · '+money(row.net)+'</summary>'+receipt(row)+'</details>').join(''):L('Your first completed shift will appear here.','पहिलो यात्रा पूरा गरेपछि यहाँ देखिन्छ।'),[[L('Back','फर्कनुहोस्'),'return32()']]);
 }
 function settings35(){
+ if(globalThis.yatraBasic63)return settingsBasic63()
  grid(L('Settings','सेटिङ'),'',[[L('Steering & tilt','स्टेयरिङ र टिल्ट'),'tiltMenu34()'],
  [L('Display & performance','दृश्य र गति'),'display33()'],[L('Sound & weather','ध्वनि र मौसम'),'conditions34()'],
  [L('Voice packs','आवाज प्याक')+' · '+voiceLangLabel36(),'voiceMenu20(false)'],[L('More controls','थप नियन्त्रण'),'options()'],[L('Language · नेपाली / English','भाषा · नेपाली / English'),'state.ne=!state.ne;save();if(mode==="menu")refresh();settings35()'],

@@ -1244,7 +1244,7 @@ function cylinders19(throttle){
  const p=motor19,t=ctx.currentTime
  if(t-p.last<.035)return
  p.last=t
- let firing=[4,6,6,4,6,6,4,6,0,6,4,4,3,0,4,6,4,4,6,6,4,4,6,0][modelID()]
+ let firing=[4,6,6,4,6,6,4,6,0,6,4,4,3,0,4,6,4,4,6,6,4,4,6,0][modelID()]??4
  const rate=clamp(rpm10(),625,3750)*firing/120
  const work=(throttle?.43:.096)+(tr.loaded&&throttle?.125:0)
  motor31(p,t,rate,work);sample32(throttle)
@@ -2043,16 +2043,29 @@ function sedan21(r,s,axles){
  bead12(0x303638,0,.762,2.136,.107,.087,.048)
  bead12(al,0,.764,2.159,.078,.057,.032)
  box(al,0,.818,2.145,1.11,.019,.02)
- if(modelID()!==16){box(black,0,1.516,.128,.526,.031,.201)
+ if(modelID()!==16&&modelID()<24){box(black,0,1.516,.128,.526,.031,.201)
  loft16(0xffc434,[[1.524,.244,.04,.224],[1.671,.204,.073,.196],[1.684,.183,.082,.183]],.034,.004)}
  mesh16(p,'chrome12')
  for(const a of [-1,1]){
-  if(modelID()!==16)label(p,'TAXI',.391,.135,0,1.604,a<0?.033:.228,'#ffc434','#142631',a<0?pi:0)
+  if(modelID()!==16&&modelID()<24)label(p,'TAXI',.391,.135,0,1.604,a<0?.033:.228,'#ffc434','#142631',a<0?pi:0)
   label(p,custom.plate||'बा २ ज ४८२१',.461,.13,0,a<0?.422:.564,a<0?-2.29:2.286,'#13191e','#ffffff',a<0?pi:0)
-  label(p,custom.sticker||(modelID()===16?'HIMAL 4WD':'YATRA  •  TAXI'),.626,.12,a*(w+.003),.558,-.352,'#152b34','#ffcd44',a*pi/2)
-  label(p,modelID()===16?'पहाड':'ट्याक्सी',.463,.106,a*(w+.003),.555,.573,'#152b34','#fff',a*pi/2)
+  label(p,custom.sticker||(modelID()>=24?['APEX GT','SUMMIT SPORT','VALLEY RS'][modelID()-24]:modelID()===16?'HIMAL 4WD':'YATRA  •  TAXI'),.626,.12,a*(w+.003),.558,-.352,'#152b34','#ffcd44',a*pi/2)
+  label(p,modelID()>=24?'SPORT':modelID()===16?'पहाड':'ट्याक्सी',.463,.106,a*(w+.003),.555,.573,'#152b34','#fff',a*pi/2)
  }
- r.users21=[]
+ if(modelID()>=24){
+  const id=modelID(),dark=0x172027;
+  for(const side of [-1,1]){
+   box(dark,side*(w-.055),.245,0,.15,.085,2.92);
+   box(dark,side*(w-.24),.584,f+.017,.35,.11,.074);
+   box(al,side*(w-.255),.255,d-.13,.15,.058,.17);
+  }
+  box(dark,0,.245,f+.01,w*1.86,.07,.29);
+  box(dark,0,.233,d+.01,w*1.85,.091,.27);
+  if(id!==24){for(const a of [-1,1])box(dark,a*w*.52,.98,d-.31,.067,.33,.11);
+   box(id===26?dark:c,0,1.15,d-.31,w*1.75,.055,id===26?.34:.24)}
+  mesh16(p);
+ }
+ r.users21=[];
  for(let n=0;n<4;n++){
   const chair=group16(r.body,n===3?-.385:[-.398,.404,0][n],.991,n===3?-.365:.542)
   bead12([0x294657,0x70282c,0x566839,0x15738c][n],0,-.011,0,.309,.398,.234)
@@ -2198,18 +2211,22 @@ const line22=[
  ['Road King 6×4','रोड किङ',2,12,29,0x194c98,2.48,9.04,3.72,1.86,19,2,107500,7700,12000],
  ['Bagmati EV 16','बागमती इभी १६',0,15,66,0xd1e6e5,1.99,5.84,2.44,4.58,27,0,75500,2550,1150]
 ]
+if(globalThis.yatraBasic63)line22.push(
+ ["Apex GT","एपेक्स जीटी",0,1,62,0xc72835,1.80,4.24,1.40,6.8,56,11,0,1250,150],
+ ["Summit Sport","समिट स्पोर्ट",0,1,67,0x2469ce,1.83,4.24,1.42,7.4,61,11,0,1340,150],
+ ["Valley RS","भ्याली आरएस",0,1,70,0xe9ab2c,1.85,4.24,1.39,8.0,65,11,0,1290,150]);
 const shape22=i=>i>=12?line22[i-12][11]:i
 const taxi22=i=>[11,12,13,16].includes(i)
 for(let [j,row] of line22.entries()){
  let [en,np,k,load,hz,c,w,l,h,acc,top,shape,price,tare,payload]=row
  catalogue.push(row.slice(0,11));stickers.push(price);mass13.push([tare,payload])
- variantSpecs.push({...specs[k],load,c,w,l,h,acc,top,stop:[7,5.45,5.2][k]})
+ variantSpecs.push({...specs[k],load,c,w,l,h,acc,top,stop:j>=12?[10.2,10.8,11.4][j-12]:[7,5.45,5.2][k]})
  horns19.push([328+j*13,417+j*14])
 }
 function equipment22(r,s){
  const {w,h,f,d,truck,bus,van,pick,i,c}=s,id=modelID(),g=r.parts
  r.motors22=[];r.links22=[]
- if(i===11&&id!==11){
+ if(i===11&&id!==11&&id<24){
   // Lifted passenger greenhouse above the belt. Crossovers get a luggage deck.
   const tall=id===16?.32:id===13?.19:.116
   r.body.scale.set(id===12?.94:1.047,1,id===12?.89:1.023)
@@ -2669,6 +2686,7 @@ const designs23=[
  [.03,.024,.012,0,'2e3748','c6964f',1,2,3,.43],
  [-.09,.031,.01,4,'1b3a40','60dec7',2,3,2,.46]
 ]
+if(globalThis.yatraBasic63)designs23.push([0,-.05,.025,1,"20242d","cf3b46",1,2,3,.43],[0,-.04,.03,2,"202632","4f9ddd",3,1,3,.43],[0,-.06,.04,3,"29271e","ddae46",2,2,3,.43]);
 function style23(r,s){
  const id=modelID(),{w,h,d,f,c,bus,truck,van,pick,belt,top}=s
  const [,,taper,face]=designs23[id],g=r.parts,steel=0xc3c9cc,black=0x152027
@@ -2868,6 +2886,7 @@ function hub23(i){return [.712,.764,.689,.734,.718,.748,.709,.728,.757,.694,.739
 // services24.js
 // Seats exclude the driver. Freight capacities remain tonnes.
 const role24=['Local microbus','Intercity coach','Market freight','Aggregate tipper','Fuel delivery','Container freight','Produce pickup','Sleeper coach','Urban electric bus','School service','Parcel delivery','Taxi hire','Compact taxi','Electric taxi','Commuter shuttle','Regional minibus','4WD hire','Farm delivery','Night coach','Construction haul','Medical transfer','School shuttle','Long-haul freight','Electric microbus']
+if(globalThis.yatraBasic63)role24.push("GT sports coupe","Sport road car","RS track car");
 const seats24=[12,34,0,0,0,0,0,32,36,30,0,4,3,4,15,23,4,0,32,0,2,10,0,15]
 for(let i=0;i<catalogue.length;i++)if(seats24[i])catalogue[i][3]=variantSpecs[i].load=seats24[i]
 const reserved24=i=>taxi22(i)||[9,20,21].includes(i)
@@ -3727,6 +3746,7 @@ function ledger26(i=0){
 const scaleKey30=()=>slotKey(Number(localStorage.driverSlot||0))+'.scale30'
 function tripScale31(r){return [1,3,5].includes(r.scale31)?r.scale31:r.compact30?5:1}
 const mapScale31=(()=>{
+ if(globalThis.yatraBasic63)return 1
  if(typeof localStorage==='undefined')return 1
  try{
  const saved=JSON.parse(localStorage[slotKey(Number(localStorage.driverSlot||0))]||'null')

@@ -4,6 +4,7 @@ function match27(l,s){
  return norm27([l.en,l.np,l.alias||'',...(districts27[l.area]||[]),l.num<27?'Ring Road चक्रपथ':'',heritage27.includes(l.num)?'Heritage सम्पदा':''].join(' ')).includes(norm27(s))
 }
 function valleyMenu27(){
+ if(globalThis.yatraBasic63)return mapBasic63()
  const active=state.trip
  if(active){if(!worldEligible46(active))return busy32();return openWorldMenu46()}
  const rows=[[L('Choose start & destination','सुरु र गन्तव्य छान्नुहोस्'),'pick27()'],[L('Ring Road · 27 stops','चक्रपथ · २७ बिसौनी'),'go27(0,1,true)']]
@@ -41,7 +42,7 @@ function go27(a,b,ring=false,corridor=0,itinerary=null){
   return
  }
  let v=lots[a+first27],prev=state.trip
- state.trip={osm28:true,network:true,free:true,owner:!!owned()?.active,loaded:false,s:-v.z,x:v.x,yaw:v.yaw27,goal:first27+b,visited:{...prev?.visited,[a+first27]:true},fuel:prev?.fuel??100,slides:[],gross:0,ring27:ring?1:0,closed:-1,...([34,39,41].includes(corridor)?{corridor44:corridor}:{})}
+ state.trip={osm28:true,network:true,free:true,owner:!globalThis.yatraBasic63&&!!owned()?.active,loaded:false,s:-v.z,x:v.x,yaw:v.yaw27,goal:first27+b,visited:{...prev?.visited,[a+first27]:true},fuel:prev?.fuel??100,slides:[],gross:0,ring27:ring?1:0,closed:-1,...([34,39,41].includes(corridor)?{corridor44:corridor}:{})}
  if(itinerary)assignWorldPlan46(state.trip,itinerary,corridor)
  start();notice(v.en+' → '+stopName(tr.goal))
 }

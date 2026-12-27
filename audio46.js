@@ -2,7 +2,7 @@
 // Only two HTML media loops are active; the existing sound engine remains a fallback.
 const engineIds46={ev:[8,13,23],taxi:[11,12]}
 function recordedEngine46(id,kind){
- return engineIds46.ev.includes(id)?null:engineIds46.taxi.includes(id)?'taxi':kind===2?'truck':kind===1?'coach':'microbus'
+ return engineIds46.ev.includes(id)?null:(id>=24||engineIds46.taxi.includes(id))?'taxi':kind===2?'truck':kind===1?'coach':'microbus'
 }
 function audioMix46({id,kind,speed,throttle,windowOpen,cabin,walking,engine,urban,weather,night,speech,engineLevel=70,streetLevel=45}){
  const clamp46=n=>Math.max(0,Math.min(1,n||0))
@@ -31,7 +31,8 @@ function setAudioLoop46(key,file,volume,rate=1){
 function audioSilence46(force=false){for(const [key,s] of Object.entries(loops46)){if((force||key==='engine'||mode!=='drive'||!state.audio||document.hidden)&&!s.clip.paused)s.clip.pause()}if(force||mode!=='drive'||!state.audio||document.hidden)lastAudio46=-1;if(typeof silencePassing53==="function"&&(force||mode!=="drive"||!state.audio||document.hidden))silencePassing53()}
 function audioFrame46(u,th){
  if(walking&&gain)gain.gain.value=0;
- if(mode!=='drive'||!state.audio||document.hidden||state.recordedSound46===false){audioSilence46(true);return}
+ if(mode!=='drive'||!state.audio||document.hidden){audioSilence46(true);return}
+ if(state.recordedSound46===false){if(gain)gain.gain.value*=Math.max(0,Math.min(1,(state.engineLevel46??70)/70));audioSilence46(true);return}
  const current=performance.now()
  if(current-lastAudio46<85&&lastAudio46>=0){if(gain){gain.gain.value*=Math.max(0,Math.min(1,(state.engineLevel46??70)/70));if(loops46.engine&&!loops46.engine.clip.paused&&loops46.engine.clip.readyState>=2)gain.gain.value*=.31}return}
  lastAudio46=current

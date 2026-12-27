@@ -49,7 +49,7 @@ function cylinders19(throttle){
  const p=motor19,t=ctx.currentTime
  if(t-p.last<.035)return
  p.last=t
- let firing=[4,6,6,4,6,6,4,6,0,6,4,4,3,0,4,6,4,4,6,6,4,4,6,0][modelID()]
+ let firing=[4,6,6,4,6,6,4,6,0,6,4,4,3,0,4,6,4,4,6,6,4,4,6,0][modelID()]??4
  const rate=clamp(rpm10(),625,3750)*firing/120
  const work=(throttle?.43:.096)+(tr.loaded&&throttle?.125:0)
  motor31(p,t,rate,work);sample32(throttle)

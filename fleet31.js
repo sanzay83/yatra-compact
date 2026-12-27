@@ -130,7 +130,7 @@ function motor31(p,t,rate,work){
   p.o31=ctx.createOscillator();p.vol31=ctx.createGain();p.vol31.gain.value=0
   p.o31.connect(p.vol31);p.vol31.connect(gain);p.o31.start()
  }
- const id=modelID(),ev=[8,13,23].includes(id),f=voices31[id]
+ const id=modelID(),ev=[8,13,23].includes(id),f=voices31[id]??[1.48,1.60,1.72][id-24]??1
  if(p.id31!==id){p.o31.type=ev?'sine':freight9()?'triangle':'sine';p.id31=id}
  const hz=ev?(143+abs(tr.v)*22)*f:max(23,rate*(freight9()?.5:1.5)*f)*(1+.005*sin(t*19))
  p.o31.frequency.setTargetAtTime(hz,t,.061)

@@ -1,7 +1,8 @@
 // Player vehicle detail package: authored profiles, cosmetics and family-specific cabin badges.
 // No changes to advertised load capacity, collision shape, or the basic 3.9 braking system.
-const family46Of=id=>[11,12,13,16].includes(id)?'taxi':[8].includes(id)?'citybus':[1,7,9,15,18].includes(id)?'coach':[6,10,17].includes(id)?'lighttruck':[2,3,4,5,19,22].includes(id)?'heavytruck':'microbus';
+const family46Of=id=>id>=24?"sport":[11,12,13,16].includes(id)?'taxi':[8].includes(id)?'citybus':[1,7,9,15,18].includes(id)?'coach':[6,10,17].includes(id)?'lighttruck':[2,3,4,5,19,22].includes(id)?'heavytruck':'microbus';
 const fleetProfiles46={
+ sport:{wheelbase:.59,steer:1.23,spring:1.22,damping:.08,badge:"SPORT / GT",accent:0xe4d7c5},
  taxi:{wheelbase:.60,steer:1.12,spring:1.16,damping:.04,badge:'CITY / TAXI',accent:0xe4bd55},
  microbus:{wheelbase:.59,steer:1.03,spring:1.03,damping:.015,badge:'LOCAL / SHUTTLE',accent:0x91c3d3},
  citybus:{wheelbase:.61,steer:.88,spring:1.01,damping:.04,badge:'CITY / ELECTRIC',accent:0x63dac4},
