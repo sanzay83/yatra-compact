@@ -45,7 +45,7 @@ function towBuild52(s){
  g.add(new T.HemisphereLight(0xeef5ff,0x958d79,1.65));let light=new T.DirectionalLight(0xffecce,2.2);light.position.set(-7,16,5);g.add(light);
  const B=s.plan.bed,W=s.plan.W+.30;
  const ground=towMesh52(s,g,0x656563,0,-.14,-B*.65,25,.25,Math.max(67,B*3.4));
- if(typeof pavement28!=='undefined'&&pavement28.image){const tx=pavement28.clone();tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(8,20);tx.needsUpdate=true;ground.material.map=tx;s.texture=tx}
+ if(typeof pavement28!=='undefined'&&pavement28.image){const tx=graphics62.sharedCopy(pavement28);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(8,20);tx.needsUpdate=true;ground.material.map=tx;s.texture=tx}
  for(let z=-Math.max(32,B*2.5);z<15;z+=3){towMesh52(s,g,0xe8dfba,-4,.008,z,.11,.017,1.6);towMesh52(s,g,0xf4d15d,4,.008,z,.10,.017,1.6)}
  for(const x of [-9,9]){towMesh52(s,g,0x848c8a,x,.21,-B*.65,.28,.45,65);for(let i=0;i<6;i++)towMesh52(s,g,0xf0b63d,x,.62,-B*1.8+i*6,.18,.8,.18)}
  const truck=s.truck=new T.Group();g.add(truck);

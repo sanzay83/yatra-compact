@@ -101,6 +101,13 @@ const cinema60 = (() => {
       vec3 direction=mat3(viewToWorld)*ray;
       float density=.00051+.00082*gold+.0051*mist;
       float phase=pow(max(0.,dot(direction,sunVector)),8.);
+      // For a clear midday sky the integral is smooth. Preserve full sampling
+      // in thick fog, at golden hour and when cinematic light shafts are active.
+      if(!detailed && mist<.04 && gold<.08){
+        float falloff=exp(-max(0.,reach*direction.y*.5+1.8)*.058);
+        float air=1.-exp(-reach*density*(.18+.82*falloff));
+        return vec2(air,air*sunlight*(.22+gold*.7+phase*2.35));
+      }
       float samples=detailed?8.:4.;
       float stride=reach/samples;
       float depth=0.,illuminated=0.;
@@ -179,11 +186,20 @@ const cinema60 = (() => {
       vec3 lum=vec3(.2126,.7152,.0722);
       vec2 slope=vec2(dot(a+c-b-d,lum),dot(a+d-b-c,lum));
       float contrast=length(slope);
-      if(contrast<.03+.15*dot(base,lum))return base;
+      // Retain fine paint and lettering with a bounded local contrast adjustment.
+      // Reuse all four AA taps and keep the correction out of hard silhouettes.
+      vec3 local=.25*(a+b+c+d);
+      float luma=dot(base,lum);
+      float threshold=.032+.175*luma;
+      if(contrast<threshold){
+        float strength=(1.-smoothstep(.0,threshold,contrast))*(detailed?.27:.21);
+        vec3 bound=vec3(.008+.08*luma);
+        return base+clamp((base-local)*strength,-bound,bound);
+      }
       vec2 along=vec2(slope.y,-slope.x)*pixel/max(contrast,.001)*.69;
       vec3 line=.5*(texture2D(image60,coord+along).rgb+texture2D(image60,coord-along).rgb);
-      vec3 local=.25*(a+b+c+d);
-      return mix(mix(base,local,.24),line,.6);
+      float weight=smoothstep(threshold,threshold*3.4,contrast);
+      return mix(mix(base,local,.16),line,mix(.28,.64,weight));
     }
     // Trace reflections only on water and wet road pixels. Off-screen
     // rays fall back to the terrain shader's mountain and sky environment.
@@ -293,10 +309,13 @@ const cinema60 = (() => {
     const color = counts(hdr ? gl.RGBA16F : gl.RGBA8);
     return [4,2].find(n => depth?.includes(n) && color?.includes(n)) || 0;
   }
-  function setup(width,height) {
-    const allowMSAA=realism51Mode===2 && width*height<=1048576;
+  function setup(width,height,tier) {
+    const allowMSAA=realism51Mode===2 && tier===0 && width*height<=1048576;
+    const airScale=tier===1?3:2;
+    const bloom=state.bloom60!==false && tier===0;
     if (buffers && buffers.scene.width===width && buffers.scene.height===height &&
-        buffers.scene.userDataMSAA===allowMSAA) return true;
+        buffers.scene.userDataMSAA===allowMSAA && !!buffers.lights===bloom &&
+        buffers.air.width===Math.ceil(width/airScale)) return true;
     release();
     const gl = renderer.getContext();
     const hdr = renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float');
@@ -308,9 +327,8 @@ const cinema60 = (() => {
         type, samples:allowMSAA ? sampleCount(gl,hdr) : 0,
         depthBuffer:true,depthTexture:new T.DepthTexture(width,height,T.UnsignedIntType)
       }),
-      air: target(2,T.UnsignedByteType),
-      lights: target(4,type),
-      soft: target(4,type)
+      air: target(airScale,T.UnsignedByteType),
+      ...(bloom?{lights:target(4,type),soft:target(4,type)}:{})
     };
     buffers.scene.userDataMSAA=allowMSAA;
     for (const rt of Object.values(buffers)) {
@@ -363,7 +381,7 @@ const cinema60 = (() => {
       return;
     }
     const {width,height} = renderer.domElement;
-    if (!width || !height || !setup(width,height)) {
+    if (!width || !height || !setup(width,height,tier)) {
       renderer.render(scene,camera);
       return;
     }
@@ -403,13 +421,27 @@ const cinema60 = (() => {
       renderer.setRenderTarget(null);
     }
   }
-  renderer.domElement.addEventListener('webglcontextrestored',()=>{release();failed=false;});
+  // On GPUs with parallel compilation, link the filmic resolve while the
+  // garage is idle. No extra frames or screen-size targets are allocated.
+  let prepared=false;
+  function prepare(){
+    if(prepared||!supported||failed||!realism51Mode||saver31||state.eco||
+       mode!=='menu'||document.hidden||renderer.getRenderTarget()||
+       !renderer.extensions.has('KHR_parallel_shader_compile'))return;
+    const previous=quad.material;
+    try{
+      quad.material=resolve;
+      renderer.compile(fullscreen,flatCamera);
+      prepared=true;
+    }finally{quad.material=previous;}
+  }
+  renderer.domElement.addEventListener('webglcontextrestored',()=>{release();failed=false;prepared=false;});
   return {
-    render,release,
+    render,release,prepare,
     get supported(){return supported && !failed;},
     get status(){
       return buffers ? {width:buffers.scene.width, height:buffers.scene.height,
-        samples:buffers.scene.samples, hdr:uniforms.hdr.value, detailed:uniforms.detailed.value,
+        airWidth:buffers.air.width,targets:Object.keys(buffers).length,samples:buffers.scene.samples, hdr:uniforms.hdr.value, detailed:uniforms.detailed.value,
         bloom:uniforms.glow.value, motion:uniforms.motion.value} : null;
     }
   };

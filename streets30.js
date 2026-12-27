@@ -1,11 +1,5 @@
 // CC0 surface materials. Vehicles and road geometry use a common height sampler.
 const aggregate30=photos28('worn_asphalt'),slabs30=photos28('concrete_pavement_02')
-const walls30=['red_bricks_04','worn_plaster_wall'].map(key=>{
- const img=new Image()
- img.onload=()=>{if(faces29)facadeBook29(true)}
- img.src=sources28[key]
- return img
-})
 function inBay30(c,x,z,r){
  return c.bays.some(l=>{
   const [u,v]=junctions[l.id],a=x-u,b=z-v,dx=(l.x-u)/l.reach30,dz=(l.z-v)/l.reach30

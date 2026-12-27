@@ -1,7 +1,7 @@
 // Photo coordinates are measured on the supplied images. Project each piece of
 // signwriting onto its own panel so it follows the cab, doors and bumper.
 const art25=['quarry','green','blue'].map((name,i)=>{
- const tex=new T.TextureLoader().load(sources25[i])
+ const tex=graphics62.texture('truck'+i)
  tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=min(8,renderer.capabilities.getMaxAnisotropy())
  const mat=new T.MeshPhongMaterial({map:tex,side:T.DoubleSide,shininess:13,specular:0x202327})
  mat.userData.shared12=true

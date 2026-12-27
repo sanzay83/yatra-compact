@@ -1,7 +1,7 @@
 'use strict';
 // Static self-owned audio bundle. No user tracking or private uploads.
 const ROOT=new URL(self.registration.scope);
-const APP_CACHE='yatra-shell-4.9.0', MEDIA_CACHE='yatra-media-v1';
+const APP_CACHE='yatra-shell-4.10.0', MEDIA_CACHE='yatra-media-v1';
 const packPrefix=new URL('web-media/',ROOT);
 const chunks=new Map();
 let mapping=null;
@@ -53,9 +53,14 @@ async function copyVerified57(name,hash,cache,oldCaches){
   const hit=await old.match(url);if(!hit||!hit.ok)continue;
   try{if(await responseDigest57(hit)===hash){await cache.put(url,hit);return}}catch{}
  }
- const response=await fetch(new Request(url,{cache:'reload'}));
+ // Let a cold install reuse the bytes fetched during the garage startup.
+ // Verify the exact release hash. Retry stale HTTP entries against the origin.
+ let response=await fetch(new Request(url,{cache:check?'force-cache':'reload',priority:'low'}));
+ if(check&&(!response.ok||await responseDigest57(response)!==hash)){
+  response=await fetch(new Request(url,{cache:'reload',priority:'low'}));
+  if(await responseDigest57(response)!==hash)throw Error('Shell asset version mismatch: '+name);
+ }
  if(!response.ok)throw Error('Shell asset unavailable: '+name);
- if(check&&await responseDigest57(response)!==hash)throw Error('Shell asset version mismatch: '+name);
  await cache.put(url,response);
 }
 self.addEventListener('install',e=>e.waitUntil((async()=>{
@@ -64,7 +69,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  const names=await manifest.json(),hashes=hashResponse?.ok?await hashResponse.json().catch(()=>({})):{};
  const cache=await caches.open(APP_CACHE),previous=(await caches.keys()).filter(k=>k.startsWith('yatra-shell-')&&k!==APP_CACHE);
  const oldCaches=await Promise.all(previous.map(k=>caches.open(k)));
- for(let i=0;i<names.length;i+=6)await Promise.all(names.slice(i,i+6).map(n=>copyVerified57(n,hashes?.[n],cache,oldCaches)));
+ for(let i=0;i<names.length;i+=3)await Promise.all(names.slice(i,i+3).map(n=>copyVerified57(n,hashes?.[n],cache,oldCaches)));
  // Prefetch Telugu bytes without parsing the 2 MB JSON into resident memory.
  await cacheMediaResponse57(new URL('pack-06.json',packPrefix)).catch(()=>{});
  await self.skipWaiting();

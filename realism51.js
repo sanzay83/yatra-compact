@@ -6,7 +6,7 @@ let realism51Mode=-1,realism51Pending=0,realism51Ready=false,realism51Sky=null,r
 function realisticTier51(s,compat=false){return compat||s.eco||s.quality===0?0:[0,1,2].includes(s.realism51)?s.realism51:1}
 function realismReady51(){const t=realisticTier51(state,window.safe11);return !t||!!(realism51Tex[t===2?1:0]?.color.image&&realism51Tex[t===2?1:0]?.normal.image)}
 function tex51(path,srgb=true,optional=false){
- const tx=new T.TextureLoader().load(realismAtlas51[path],()=>{if(!optional){realism51Pending--;if(realism51Pending===0)realism51Ready=true}},undefined,()=>{if(!optional){realism51Pending--;realism51Ready=false;realism51Level.value=0}});
+ const tx=graphics62.texture(path,()=>{if(!optional){realism51Pending--;if(realism51Pending===0)realism51Ready=true}},()=>{if(!optional){realism51Pending--;realism51Ready=false;realism51Level.value=0}});
  if(srgb)tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return tx
 }
 function realismTier51(){
@@ -110,15 +110,19 @@ land18.onBeforeCompile=s=>{
   vec2 micro60=(grit60.rg*2.-1.)*fade51;
   float grain60=(grit60.a-.5)*.49+(weather60-.5)*.56;
   if(layer>.5&&layer<1.5){
-   vec2 uv51=p/3.;
+   vec2 uv51=mat2(.934,.357,-.357,.934)*p*.291;
    vec3 photo51=samplePhoto51(vec2(0.,0.),uv51);
    float multi51=texture2D(grain18,p*.013).r;
-   photo51*= (.87+.24*multi51)*(1.-.49*rain18);
+   // Break up repeated aggregate with long patches and dry mineral flecks.
+   float patch62=smoothstep(.24,.81,weather60*.68+multi51*.32);
+   photo51*=mix(vec3(.86,.89,.92),vec3(1.15,1.085,1.),patch62)*(1.-.49*rain18);
+   photo51*=1.+(multi51-.5)*.21+(grit60.b-.5)*.18*fade51;
    float film60=rain18*smoothstep(.22,.68,weather60+.14*(1.-grit60.b));
    rough60=mix(clamp(.53+.48*grit60.b,.45,.94),.13,film60);
    spec60=.17+.68*film60;
-   relief60=(.41*atlasSlope60(vec2(0.,0.),uv51)*fade51+.12*micro60)*(1.-.85*film60);
-   diffuseColor.rgb=mix(diffuseColor.rgb,photo51*(1.+grain60)*vec3(.90,.96,1.055),fade51*detail51);
+   vec2 relief62=mat2(.934,-.357,.357,.934)*atlasSlope60(vec2(0.,0.),uv51);
+   relief60=(.46*relief62*fade51+.13*micro60)*(1.-.85*film60);
+   diffuseColor.rgb=mix(diffuseColor.rgb,photo51*(1.+grain60*mix(.44,1.,fade51))*vec3(.95,.99,1.025),fade51*detail51);
   }else if(layer>1.5&&layer<2.5){
    relief60=.29*micro60;
    rough60=.52+.44*grit60.b;
@@ -242,11 +246,17 @@ function realismFacade51(mat){
     float luma51=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));
     float glass51=smoothstep(.0,.035,diffuseColor.b-diffuseColor.r)*smoothstep(.015,.047,luma51)*(1.-smoothstep(.15,.26,luma51));
     diffuseColor.rgb*=mix(1.,clamp(.79+.8*tone51,.72,1.18),detailFade51*(1.-glass51));
+    // Subtle floor overhang shade, fading before it can shimmer in the distance.
+    float floor62=fract(vMapUv.y*12.);
+    float lintel62=smoothstep(.85,.985,floor62)*(1.-absN51.y);
+    diffuseColor.rgb*=1.-.17*lintel62*detailFade51;
     if(realFacadeSkyReady51>.5&&glass51>.04&&absN51.y<.4){
      vec3 ray51=reflect(normalize(facadeWorld51-cameraPosition),N51);
      vec2 ref51=vec2(fract(atan(ray51.x,-ray51.z)/6.2831853+.5),clamp(.5+asin(clamp(ray51.y,-1.,1.))/3.14159265,0.,1.));
      vec3 reflection51=texture2D(realFacadeSky51,ref51).rgb;
-     diffuseColor.rgb=mix(diffuseColor.rgb,reflection51*.40,glass51*detailFade51*.37*(1.-realFacadeDark51));
+     float edge62=1.-abs(dot(normalize(cameraPosition-facadeWorld51),N51));
+     float fresnel62=.25+.54*edge62*edge62;
+     diffuseColor.rgb=mix(diffuseColor.rgb,reflection51*.47,glass51*detailFade51*fresnel62*(1.-realFacadeDark51));
     }
    }
   }`);

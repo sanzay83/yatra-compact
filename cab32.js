@@ -4,6 +4,7 @@ function silence32(){for(const a of loops32)if(a)a.gain.gain.value=0}
 function sample32(throttle){
  const i=modelID(),p=pitches32[i],n=[6,17].includes(i)?0:state.k
  if(!p||!ctx||!state.audio||mode!=='drive'||!tr.engine||!gain){silence32();return}
+ if(typeof samples32==='undefined'){graphics62.load('engine');return}
  if(!clips32[n]){
   clips32[n]=1
   const data=Uint8Array.from(atob(samples32[n]),x=>x.charCodeAt(0))

@@ -513,7 +513,7 @@ function animate8(t){
  marker8.visible=!photo
  for(let a of shuttles)a.m.visible=dist8(a.x,a.z,r.x,-r.s)<240
  beginStreet61();showTraffic9(t);renderTown9(t);draw28(t);walkStreets61()
- if(t-(river8.last||0)>(state.eco?175:68)&&abs(r.s-220)<480){
+ if(regional61(r)&&t-(river8.last||0)>(state.eco?175:68)&&abs(r.s-220)<480){
  const v=river8.geometry.attributes.position
  for(let i=0;i<v.count;i++)v.setZ(i,.18*sin(v.getX(i)*.22+v.getY(i)*.44-t*.0025)+.086*cos(v.getY(i)*.81+t*.003)+.047*sin(v.getX(i)+t*.004))
  v.needsUpdate=true;river8.geometry.computeVertexNormals();river8.last=t

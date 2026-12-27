@@ -19,12 +19,47 @@ function mark18(start,kind,edge=0,far=0,half=0){
 }
 let pts=[],colors=[],matrix=new T.Matrix4(),v3=new V(),color=new T.Color()
 function point(x,y,z){pts.push(x,y,z);colors.push(color.r,color.g,color.b)}
+const bakeEuler62=new T.Euler()
+function faceNormals62(g){
+ const p=g.attributes.position.array
+ if(g.index||p.length%9){g.computeVertexNormals();return}
+ const out=new Float32Array(p.length)
+ for(let i=0;i<p.length;i+=9){
+  const ax=p[i+3]-p[i],ay=p[i+4]-p[i+1],az=p[i+5]-p[i+2]
+  const bx=p[i+6]-p[i],by=p[i+7]-p[i+1],bz=p[i+8]-p[i+2]
+  let x=ay*bz-az*by,y=az*bx-ax*bz,z=ax*by-ay*bx
+  const q=x*x+y*y+z*z
+  if(q>0){const f=1/Math.sqrt(q);x*=f;y*=f;z*=f}
+  out[i]=out[i+3]=out[i+6]=x;out[i+1]=out[i+4]=out[i+7]=y;out[i+2]=out[i+5]=out[i+8]=z
+ }
+ g.setAttribute('normal',new T.BufferAttribute(out,3))
+}
 function part(g,c,x,y,z,w,h,d,rz=0,ry=0,rx=0){
  if(window.lightFleet24?.())g=g===cyl?tire24:g===ball12?ball24:g===torus12?torus24:g
  if(sector23)record23(g,x,y,z,w,h,d)
- const start18=pts.length/3; color.set(c);matrix.makeRotationFromEuler(new T.Euler(rx,ry,rz));matrix.scale(v3.set(w,h,d));matrix.setPosition(x,y,z)
- let a=g.attributes.position,i=g.index
- for(let j=0;j<(i?i.count:a.count);j++){v3.fromBufferAttribute(a,i?i.getX(j):j).applyMatrix4(matrix);point(v3.x,v3.y,v3.z)}
+ const start18=pts.length/3
+ color.set(c)
+ const attr=g.attributes.position,idx=g.index?.array
+ if(attr.itemSize===3&&!attr.isInterleavedBufferAttribute&&!attr.normalized){
+  const a=attr.array,n=idx?idx.length:attr.count,r=color.r,green=color.g,b=color.b
+  if(!rx&&!ry&&!rz){
+   for(let j=0;j<n;j++){
+    const u=(idx?idx[j]:j)*3
+    pts.push(a[u]*w+x,a[u+1]*h+y,a[u+2]*d+z)
+    colors.push(r,green,b)
+   }
+  }else{
+   const e=matrix.makeRotationFromEuler(bakeEuler62.set(rx,ry,rz)).scale(v3.set(w,h,d)).elements
+   for(let j=0;j<n;j++){
+    const u=(idx?idx[j]:j)*3,X=a[u],Y=a[u+1],Z=a[u+2]
+    pts.push(e[0]*X+e[4]*Y+e[8]*Z+x,e[1]*X+e[5]*Y+e[9]*Z+y,e[2]*X+e[6]*Y+e[10]*Z+z)
+    colors.push(r,green,b)
+   }
+  }
+ }else{
+  matrix.makeRotationFromEuler(bakeEuler62.set(rx,ry,rz)).scale(v3.set(w,h,d)).setPosition(x,y,z)
+  for(let j=0;j<(idx?idx.length:attr.count);j++){v3.fromBufferAttribute(attr,idx?idx[j]:j).applyMatrix4(matrix);point(v3.x,v3.y,v3.z)}
+ }
  if(g===cyl&&c===0x308991)mark18(start18,6)
  else if(g===rock&&w>=4&&h>=2)mark18(start18,4)
  else if(g===cube&&[0x787974,0x869094,0xb1a79a,0x434749].includes(c))mark18(start18,7)
@@ -32,7 +67,7 @@ function part(g,c,x,y,z,w,h,d,rz=0,ry=0,rx=0){
  else if(g===cyl&&c===0x444a50)mark18(start18,1)
 }
 function box(...a){part(cube,...a)}
-function batch(parent=scene){if(!pts.length)return;let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pts,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();let m=new T.Mesh(g,mat)
+function batch(parent=scene){if(!pts.length)return;let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pts,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));faceNormals62(g);let m=new T.Mesh(g,mat)
  if(runs18.length){
   const data=new Int16Array(pts.length)
   for(const [start,end,kind,u,v,w] of runs18)for(let j=start;j<end;j++){

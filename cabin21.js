@@ -8,10 +8,9 @@ function seatBase26(q){
   -q.l*.5+(i===11?1.72:i===6?2.01:state.k===1?1.17:heavy17()?1.09:1.352)]
 }
 const maps21={},ready21=[]
-for(const name of Object.keys(art21)){
- const tex=maps21[name]=new T.TextureLoader().load(art21[name],()=>ready21.push(name),undefined,()=>failed18.push(name))
+for(const name of ['cabin','wheel','reflect','optics']){
+ const tex=maps21[name]=graphics62.texture(name,()=>ready21.push(name),()=>failed18.push(name))
  tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=min(4,renderer.capabilities.getMaxAnisotropy())
- delete art21[name]
 }
 maps21.reflect.mapping=T.EquirectangularReflectionMapping
 // The original one-piece mesh included a suspended mirror block. The three camera

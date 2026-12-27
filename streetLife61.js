@@ -81,7 +81,17 @@ function add61(name,geometry,material,matrix,tint=0xffffff){
  const i=group.count++
  group.setMatrixAt(i,matrix);group.setColorAt(i,tint61.set(tint))
 }
+let nextModel62=-1
 function beginStreet61(){
+ // Spend at most one new medium-distance prototype per frame. The closest
+ // traffic gets its full geometry immediately. Movement and lamps never wait.
+ nextModel62=-1
+ let closest=Infinity
+ for(const a of shuttles){
+  if(!a.active||a.drawn24||a.bike45||cache24.has(a.model24))continue
+  const d=(a.x-tr.x)**2+(a.z+tr.s)**2
+  if(d<closest){nextModel62=a.model24;closest=d}
+ }
  if(!streetRoot61){streetRoot61=new T.Group();streetRoot61.name='Street life';town8.add(streetRoot61)}
  for(const b of batches61.values())b.count=0
  Object.assign(streetStats61,{vehicles:0,traffic:0,batches:0,walkers:0,animals:0})
@@ -107,7 +117,8 @@ function renderCar61(a,d){
  if(!a.m.visible)return
  streetStats61.traffic++
  const cut=state.eco||saver31?36:perfTier42()===2?44:state.quality===3?86:63
- const far=d>(a.bike45?32:cut)+(a.far61?-6:6)&&a!==shuttles[0]&&!a.park10
+ const pending=d>21&&!a.bike45&&!a.drawn24&&a.model24!==nextModel62&&!cache24.has(a.model24)
+ const far=(pending||d>(a.bike45?32:cut)+(a.far61?-6:6))&&a!==shuttles[0]&&!a.park10
  // Preserve the full nearby garage model and its working doors and wheels.
  // Distant cars draw a shared class body plus instanced lamps and shadows.
  if(!far){

@@ -1,6 +1,6 @@
 // Valley overlook. This scene shares the exact fleet object, including its accessories.
 // Nothing from the streamed drive map is drawn during a garage preview.
-const skyline33=new T.TextureLoader().load(view33);skyline33.colorSpace=T.SRGBColorSpace
+const skyline33=graphics62.texture('skyline');skyline33.colorSpace=T.SRGBColorSpace
 let terrace33=null
 function buildTerrace33(){
  const world=new T.Scene(),eye=new T.PerspectiveCamera(36,1,.07,145)
@@ -10,7 +10,7 @@ function buildTerrace33(){
  key.position.set(8,10,6)
  const edge=new T.DirectionalLight(0xd2ebff,1.89);edge.position.set(-5,6,-6)
  world.add(key,edge,new T.HemisphereLight(0xe6f0ff,0xe1cbb9,1.85))
- const rock=pavement28.clone()
+ const rock=graphics62.sharedCopy(pavement28)
  rock.repeat.set(9,5)
  const pavement=new T.Mesh(new T.PlaneGeometry(84,47),new T.MeshStandardMaterial({color:0xbcb6b1,map:rock,roughness:.87}))
  pavement.rotation.x=-pi/2;pavement.position.set(0,-.009,11.5)
@@ -49,10 +49,15 @@ function buildTerrace33(){
  if(stone)stone.receiveShadow=true
  const shadow=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:softShadow,opacity:.69,transparent:true,depthWrite:false}))
  shadow.rotation.x=-pi/2;world.add(shadow)
- return {world,eye,pano,shadow}
+ const patches=new T.InstancedMesh(shadow.geometry,new T.MeshBasicMaterial({
+   map:softShadow,transparent:true,depthWrite:false,opacity:.94,color:0x151c26
+ }),20)
+ patches.frustumCulled=false;patches.count=0;patches.instanceMatrix.setUsage(T.DynamicDrawUsage)
+ world.add(patches)
+ return {world,eye,pano,shadow,patches,patch:new T.Object3D()}
 }
 function preview33(t,m,q){
- const {world,eye,pano,shadow}=terrace33??=buildTerrace33()
+ const {world,eye,pano,shadow,patches,patch}=terrace33??=buildTerrace33()
  const a=orbit+(showroom?0:.061*sin(t*.00036)),trailer=modelID()===5,ext=trailer?7.6:0
  const aspect=innerWidth/innerHeight,span=q.l+ext
  const height=max(q.h+.12,span*.4)
@@ -67,11 +72,23 @@ function preview33(t,m,q){
  pano.offset.set((1-pano.repeat.x)*(.47+.09*sin(a)), -.305)
  const parent=m.parent
  m.rotation.set(0,a-pi,0);m.position.set(sin(a)*cent,0,cos(a)*cent)
- shadow.scale.set(q.w*2.45,span*1.46,1);shadow.rotation.set(-pi/2,0,a-pi,'YXZ')
+ shadow.position.set(-.16,.007,-.14)
+ shadow.scale.set(q.w*2.15,span*1.45,1);shadow.rotation.set(-pi/2,0,a-pi,'YXZ')
  world.add(m)
  try{
   axlePose(m,null);render9(t,m);frame11(t,m);pose16(m)
   if(custom12.tier!==state.quality||custom12.eco!==state.eco)surfaces12()
+  patches.count=0
+  if(!state.eco&&rig16?.rollers){
+   for(const {hub,R} of rig16.rollers){
+    if(patches.count>=20)break
+    hub.getWorldPosition(patch.position);patch.position.y=.012
+    patch.rotation.set(-pi/2,0,a-pi,'YXZ')
+    patch.scale.set(Math.max(.68,1.96*R),R*2.58,1);patch.updateMatrix()
+    patches.setMatrixAt(patches.count++,patch.matrix)
+   }
+   patches.instanceMatrix.needsUpdate=true
+  }
   renderer.render(world,eye)
  }finally{
   parent.add(m);m.position.copy(depot.position);m.rotation.set(0,0,0)

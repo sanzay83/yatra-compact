@@ -347,15 +347,18 @@ function chunk9(){
 }
 function renderTown9(t){
  const night=sky.material.uniforms.darkness.value>.35
- pools9.visible=lit9.visible=night
- asphalt9.visible=wet()>.45
+ const regional=regional61(tr)
+ pools9.visible=night;lit9.visible=night&&regional
+ river8.visible=regional
+ asphalt9.visible=regional&&wet()>.45
  let pos=fleet[state.k].position
  if(t-(town8.last9||-500)<166&&town8.lod19===state.quality+4*state.eco)return
  town8.lod19=state.quality+4*state.eco
  town8.last9=t
  for(let m of static9){
  const b=m.geometry.boundingSphere
- m.visible=pos.distanceTo(b.center)<b.radius+(state.eco?150:[175,250,340,445][state.quality])
+ const radius=b.radius+(state.eco?150:[175,250,340,445][state.quality])
+ m.visible=regional&&pos.distanceToSquared(b.center)<radius*radius
  }
  if(night){
  for(let l of lights9)l.distance=dist8(l.x,l.z,tr.x,-tr.s)

@@ -2,7 +2,7 @@
 // textures together. Actor prototypes and terrain materials remain shared.
 const active28=new Map(),cityBlocks28=[],protos28=new Map(),sv28=new T.TextureLoader()
 function photos28(file){
- const t=sv28.load(sources28[file]);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t
+ const t=graphics62.texture(file);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t
 }
 const pavement28=photos28('asphalt_02'),brick28=photos28('brick_wall_02')
 const signs28=['खाजा घर','तरकारी बजार','मोमो पसल','दूध डेरी','मोटर पार्ट्स','चिया चौतारी','औषधि पसल','किराना पसल','मिठाई पसल','नेपाली भान्सा']

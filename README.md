@@ -1,18 +1,24 @@
-# Yatra — Nepal Driving Simulator 4.9.0 (browser)
+# Yatra — Nepal Driving Simulator 4.10.0 (browser)
 
 [Play Yatra](https://sanzay83.github.io/yatra-compact/)
+
+The garage now loads the selected map scale and small texture previews first. Street textures, building details and the full skyline sharpen as they arrive. Choose **Balanced** in Settings → Display & performance → Visual realism for a lighter drive. Choose **Cinematic** to enable the larger atlas, reflections and more detailed lighting.
 
 Choose **Kathmandu Valley** in the garage for 620 stops on the mapped network, or **Open World** for 30 regional stops, including Lakeside and Chitwan. The two networks use separate previews, starts and GPS destinations. End your current shift from Home before changing maps. Your driver, vehicles and earnings stay with you.
 
 People walk, pause, turn and react to approaching vehicles. Dogs, goats and cattle move along the roadside. Instanced character parts and moving traffic share geometry to keep busier streets affordable on phones. For a busier drive, select **Settings → More controls → Handling & world → Traffic → Busy**. Battery saver reduces the load on slower devices.
 
-To update a cached copy, open the game online, let it finish updating and reopen the page. Look for 4.9.0 under the Yatra title.
+To update a cached copy, open the game online, let it finish updating and reopen the page. Look for 4.10.0 under the Yatra title.
 
-[Older Android installer (4.5.0)](https://sanzay83.github.io/yatra-compact/download.html). The Android 4.9.0 package is distributed separately.
+[Older Android installer (4.5.0)](https://sanzay83.github.io/yatra-compact/download.html). The Android 4.10.0 package is distributed separately.
 
 Choose Settings → Display & performance → Visual realism → Cinematic for the full WebGL 2 driving effects. Choose Dusk in Sound & weather for golden hour. Balanced reduces GPU load and Battery saver bypasses post-processing.
 
 [Graphics and controls in 4.8.0](Yatra-4.8.0-web-guide.md)
+
+## Rebuilding the browser game
+
+After editing a game module or browser62.template, run `python3 pack62.py` with Node.js installed. Commit the new bundles under fast62 together with the updated index and PWA manifests. For a new release, also update the cache name in media-sw.js. The preview textures and shopfront atlas are included. Only rerun `CHROME=/path/to/chromium python3 bake62.py` before packing if the source artwork or facade generator changes. That optional step uses Python Playwright and a Devanagari font.
 
 ## Controls
 Phone: rotate landscape, tap Fullscreen in the garage or driving toolbar. Desktop: WASD/arrows, C camera, R reverse at a stop, Space pause, Enter board, F fullscreen. Progress is local to the browser/origin; export/import a driver save through Settings to transfer Android progress. Browser hardware and WebGL support vary.
