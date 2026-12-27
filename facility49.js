@@ -262,6 +262,7 @@ function facilityReceipts49(){
 function facilityStops49(){
  if(mode!=='pause'||!tr)return;
  if(isWorld()){
+  if(regional61(tr))return destinations9()
   const ids=facilityStopIds49();
   grid(L('Mapped service terminals','नक्सा सेवा बिसौनी'),L('Choose an existing game terminal as a temporary navigation stop. A kiosk is shown only where there is clearance.','खेलको बिसौनीलाई अस्थायी गन्तव्य छान्नुहोस्।'),[
    ...ids.map(i=>[stopName(i)+' · '+Math.round(Math.hypot(tr.x-lots[i].x,-tr.s-lots[i].z))+' m','facilityNav49('+i+')']),

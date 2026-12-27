@@ -40,7 +40,7 @@ function dispatch(){
  a.unshift([L('Yatra Taxi · requests','यात्रा ट्याक्सी · अनुरोधहरू'),'rides21()'])
  a.push([L('Free roam · ','स्वतन्त्र यात्रा · ')+corridorName(state.region||3),'routeSelect('+(state.region||3)+',true)'])
  if(state.claimed!==today)a.push([L('Daily express · ','आजको विशेष · ')+corridorName(n)+' + 5,000','routeSelect('+n+',false,true)'])
- a.push([L('Kathmandu Valley','काठमाडौं उपत्यका'),'valleyMenu27()'],[L('Connected map','खुला नक्सा'),'launch8()'])
+ a.push([L('Kathmandu Valley','काठमाडौं उपत्यका'),'valleyMenu27()'],[L('Open World','खुला संसार'),'regionalMenu61()'])
  a.push([L('Original routes','पुराना मार्ग'),'routeSelect(0)'])
  }
  a.push([L('Company & used vehicles','कम्पनी र पुराना गाडी'),'company()'],[L('Profiles','चालक प्रोफाइल'),'profiles()'],[L('Close','बन्द'),'closePanel()'])

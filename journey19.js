@@ -1,14 +1,15 @@
 // Full-screen map. One invertible transform for pointer picking, waypoint pins and closure overlays.
 let atlas19=null
 function mapTransform19(W,H){
- let zoom=atlas19?.zoom||1,s=zoom===.05?overview28():min((W-85)/2228,(H-122)/1664)*zoom
+ let zoom=atlas19?.zoom||1,s=zoom===.05?min((W-75)/atlas19.bounds.w,(H-126)/atlas19.bounds.h):min((W-85)/2228,(H-122)/1664)*zoom
  return {s,x:W*.5-s*(atlas19?.x||0),y:H*.51-s*(atlas19?.z||0)}
 }
 function mapPanel19(){
  pause();closePanel();show('atlas',true);atlas8=true
  const box=$('atlas'),el=$('chart'),note=box.querySelector('span')
  box.classList.add('large19')
- atlas19={x:tr.x,z:-tr.s,zoom:1}
+ const bounds=mapBounds61(regional61(tr))
+ atlas19={x:tr.x,z:-tr.s,zoom:1,bounds}
  let lastPan43=-Infinity,routeState43='',routeResult43=null
  const route=()=>{const key=[tr.x,tr.s,tr.yaw,tr.goal,tr.closed,tr.deck29,tr.wideRoute48].join('|');if(key!==routeState43){routeState43=key;routeResult43=guide8()}return routeResult43}
  function redraw(){
@@ -24,13 +25,13 @@ function mapPanel19(){
   }
   c.fillStyle='#0a202c';c.fillRect(0,0,w,44)
   c.textAlign='left';c.fillStyle='#91f0d8';c.font='bold 22px sans-serif'
-  c.fillText('YATRA   /   '+(g.dist/1000).toFixed(2)+' km   →   '+stopName(tr.goal),18,30,w*.61)
+  c.fillText(mapTitle61(tr)+'   /   '+(g.dist/1000).toFixed(2)+' km   →   '+stopName(tr.goal),18,30,w*.61)
   c.textAlign='right';c.fillStyle='#ffce75'
   c.fillText(tr.closed>=0?'×   '+tr.event15+'  •  '+L('Detour','वैकल्पिक मार्ग'):g.text,w-18,30,w*.35)
-  note.textContent='© OpenStreetMap contributors · ODbL · openstreetmap.org/copyright'+(typeof routeLabel48==='function'?' · '+routeLabel48(tr):'')
+  note.textContent=(regional61(tr)?L('Open World · 30 regional stops','खुला संसार · ३० बिसौनी'):'© OpenStreetMap contributors · ODbL · openstreetmap.org/copyright')+(typeof routeLabel48==='function'?' · '+routeLabel48(tr):'')
   $('zoom19').textContent=atlas19.zoom===.05?'All':atlas19.zoom+'×'
  }
- const zoomIn=()=>{atlas19.zoom=atlas19.zoom===4?.05:atlas19.zoom===.05?.25:atlas19.zoom*2;if(atlas19.zoom===.05){atlas19.x=balanced31?5650:short30?3570:16600;atlas19.z=balanced31?780:short30?435:2200}else if(atlas19.zoom===.25){atlas19.x=tr.x;atlas19.z=-tr.s};redraw()}
+ const zoomIn=()=>{atlas19.zoom=atlas19.zoom===4?.05:atlas19.zoom===.05?.25:atlas19.zoom*2;if(atlas19.zoom===.05){atlas19.x=bounds.x;atlas19.z=bounds.z}else if(atlas19.zoom===.25){atlas19.x=tr.x;atlas19.z=-tr.s};redraw()}
  $('zoom19').onclick=zoomIn
  $('here19').onclick=()=>{Object.assign(atlas19,{x:tr.x,z:-tr.s,zoom:2});redraw()}
  $('zoom').hidden=false;$('zoom').textContent=L('Find','खोज')
@@ -47,8 +48,8 @@ function mapPanel19(){
   if(!drag[5]&&Math.hypot(dx,dy)<5)return
   drag[5]=1
   const {s}=mapTransform19(el.width,el.height)
-  atlas19.x=clamp(drag[2]-dx*el.width/el.clientWidth/s,-1080,balanced31?12700:short30?8400:34900)
-  atlas19.z=clamp(drag[3]-dy*el.height/el.clientHeight/s,balanced31?-4020:short30?-2500:-11500,balanced31?5460:short30?3400:15900)
+  atlas19.x=clamp(drag[2]-dx*el.width/el.clientWidth/s,bounds.left,bounds.right)
+  atlas19.z=clamp(drag[3]-dy*el.height/el.clientHeight/s,bounds.top,bounds.bottom)
   if(performance.now()-lastPan43>=40){lastPan43=performance.now();redraw()}
  }
  el.onpointercancel=el.onlostpointercapture=()=>{drag=null}
@@ -58,7 +59,7 @@ function mapPanel19(){
    const rect=el.getBoundingClientRect(),{x,y,s}=mapTransform19(el.width,el.height)
    let mx=(e.clientX-rect.left)*el.width/rect.width,my=(e.clientY-rect.top)*el.height/rect.height
    let best=39,pick=-1
-   lots.forEach((v,i)=>{let d=dist8(mx,my,x+v.x*s,y+v.z*s);if(d<best){best=d;pick=i}})
+   lots.forEach((v,i)=>{if(!localStop61(tr,i))return;let d=dist8(mx,my,x+v.x*s,y+v.z*s);if(d<best){best=d;pick=i}})
    if(pick>=0&&my>44){setPin9(pick);redraw()}
   }
   if(drag[5])redraw();drag=null

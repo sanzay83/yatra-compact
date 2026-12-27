@@ -1,10 +1,16 @@
-# Yatra — Nepal Driving Simulator 4.8.0 (browser)
-Play the Nepal-based driving simulator in your browser:
-https://sanzay83.github.io/yatra-compact/
+# Yatra — Nepal Driving Simulator 4.9.0 (browser)
 
-Android APK download: https://sanzay83.github.io/yatra-compact/download.html (checksum-verified, assembled from five repository parts).
+[Play Yatra](https://sanzay83.github.io/yatra-compact/)
 
-Choose Settings → Display & performance → Visual realism → Cinematic for the full WebGL 2 driving effects. Choose Dusk in Sound & weather for golden hour. Balanced reduces GPU load and Battery saver bypasses post-processing. The signed Android download is version 4.5.0.
+Choose **Kathmandu Valley** in the garage for 620 stops on the mapped network, or **Open World** for 30 regional stops, including Lakeside and Chitwan. The two networks use separate previews, starts and GPS destinations. End your current shift from Home before changing maps. Your driver, vehicles and earnings stay with you.
+
+People walk, pause, turn and react to approaching vehicles. Dogs, goats and cattle move along the roadside. Instanced character parts and moving traffic share geometry to keep busier streets affordable on phones. For a busier drive, select **Settings → More controls → Handling & world → Traffic → Busy**. Battery saver reduces the load on slower devices.
+
+To update a cached copy, open the game online, let it finish updating and reopen the page. Look for 4.9.0 under the Yatra title.
+
+[Older Android installer (4.5.0)](https://sanzay83.github.io/yatra-compact/download.html). The Android 4.9.0 package is distributed separately.
+
+Choose Settings → Display & performance → Visual realism → Cinematic for the full WebGL 2 driving effects. Choose Dusk in Sound & weather for golden hour. Balanced reduces GPU load and Battery saver bypasses post-processing.
 
 [Graphics and controls in 4.8.0](Yatra-4.8.0-web-guide.md)
 

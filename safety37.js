@@ -31,11 +31,16 @@ function moveAnimal36(a,o,dog,clock){
  const step=min(gap,dt*(moving?(dog?(retreat?2.55:1.30):retreat?1.30:.77):0))
  if(step>.0005){
   m.x+=dx/gap*step;m.z+=dz/gap*step;m.distance+=step
-  o.rotation.y=Math.atan2(dx,dz)
+  const angle=Math.atan2(dx,dz)-o.rotation.y
+  o.rotation.y+=clamp(Math.atan2(sin(angle),cos(angle)),-dt*4.7,dt*4.7)
  }
  o.position.set(m.x,ground8(m.x,m.z)+.016,m.z)
  const stride=step>.0005?sin(m.distance*(dog?7.6:4.7))*(dog?.35:.26):0
- if(o.children[1])o.children[1].rotation.x=retreat?.11:.25+.22*sin(clock*2+m.phase)
+ if(o.children[1]){
+  const head=o.children[1],lower=retreat?.05:step>.001?.23+.095*sin(m.distance*5):.84+.19*sin(clock*1.7+m.phase)
+  head.rotation.x+=clamp(lower-head.rotation.x,-dt*1.64,dt*1.64)
+  head.rotation.y=retreat?-.42*m.side:.17*sin(clock*1.58+m.phase)
+ }
  for(let j=2;j<=5;j++)if(o.children[j])o.children[j].rotation.x=stride*(j===2||j===5?1:-1)
  if(o.children[6])o.children[6].rotation.z=sin(clock*(dog?5:2))*(dog?.58:.23)
 }
@@ -79,6 +84,7 @@ function captureRoadUsers37(){
   seen.add(key);list.push({key,kind,rad,x:v.x,y:v.y,z:v.z,object39:offset?null:o,canMove39:!offset,...item})
  }
  if(isWorld()){
+  if(typeof locals61!=='undefined')for(const a of locals61.values())add(a.o,a.animal?'animal':'pedestrian',a.radius)
   for(const a of people19)add(a.m,'pedestrian',.35)
   for(const a of animals19){
    if(a.m.visible)moveAnimal36(a,a.m,a.dog,tr.clock)

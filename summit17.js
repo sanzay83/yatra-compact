@@ -171,7 +171,7 @@ function frame17(t,m){
  particles17(t,m)
  if(isWorld()){
  fall17.streak.position.y=1.5-t*.008%3
- for(let a of shuttles)for(let b of a.bulbs17)b.visible=!!(a.flash17>tr.clock&&t%400<220||sky.material.uniforms.darkness.value>.4)
+ for(let a of shuttles)for(let b of a.bulbs17)b.visible=!a.far61&&!!(a.flash17>tr.clock&&t%400<220||sky.material.uniforms.darkness.value>.4)
  if(tr.handling&&!freight9()){
  let u=clamp(1-tr.handling/2.6,0,1)
  if(tr.contract?.index===tr.contract?.order.length-1)u=1-u

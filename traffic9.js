@@ -9,7 +9,7 @@ function glow9(parent,col,w,h,d,x,y,z){
 const lens21=new T.CircleGeometry(.287,24)
 function streetScene9(){
  const flush=()=>{let m=batch(town8);if(m){m.castShadow=true;m.receiveShadow=true}}
- for(let i=shuttles.length;i<58;i++){
+ for(let i=shuttles.length;i<maxCars61;i++){
  let k=i%3,m=vehicle(k,false);town8.add(m)
  shuttles.push({m,k,e:roads[(i*7+2)%roads.length],sign:i%2?1:-1,u:.45,v:8+i%4})
  }
@@ -127,23 +127,16 @@ function red9(id,e){return signalHas57(id)&&phase21(id,e)===2}
 function rush9(){if(typeof rushHours39==='function')return rushHours39();const t=(tr?.clock||0)%360;return state.time===1||state.time===3&&(t>58&&t<107||t>269&&t<307)}
 function school28(){if(typeof schoolHours39==='function')return schoolHours39();const t=(tr?.clock||0)%360;return state.time===1||state.time===3&&(t>34&&t<79||t>285&&t<326)}
 function schoolZone28(x,z){return [109,198,312].some(j=>{const l=lots[first27+j];return dist8(l.x,l.z,x,z)<(balanced31?90:short30?67:210)})}
-function count9(){return min(58,[0,21,39,53][(typeof modeDensity52==="function"?modeDensity52(state,tr,typeof lesson!=="undefined"&&lesson):state.density)]+((typeof modeDensity52==="function"?modeDensity52(state,tr,typeof lesson!=="undefined"&&lesson):state.density)&&isWorld()&&abs(tr.x)<210&&abs(tr.s+250)<168?3:0)+Math.round(pressure31(tr)*7*(typeof trafficFactor39==='function'?trafficFactor39():1))-(state.eco&&(typeof modeDensity52==="function"?modeDensity52(state,tr,typeof lesson!=="undefined"&&lesson):state.density)>1?6:0))}
+function count9(){return trafficLimit61()}
 function resetTraffic9(){
  crossingHolds33.clear();propStep39(tr,0,-1)
  shuttles.forEach((a,i)=>{
- a.active=i<count9()
- if(dist8(a.x||0,a.z||0,tr.x,-tr.s)<65||a.e.i===tr.closed){
- a.e=roads[(i+3)%roads.length];a.u=.36
- }
- if((typeof modeDensity52==="function"?modeDensity52(state,tr,typeof lesson!=="undefined"&&lesson):state.density)===3&&rush9()&&i>=21&&i<26){
- let e=roads[31],u=(e.l-26-(i-21)*15)/e.l
- if(tr.closed!==31&&dist8(e.x+u*e.l*e.dx,e.z+u*e.l*e.dz,tr.x,-tr.s)>55){a.e=e;a.u=u;a.sign=1}
- }
+ a.active=false
  a.flash17=0;a.junction11=null;a.park10=false;a.served10=false;a.wait=a.pass=a.lane=a.speed=0;a.path=null;a.next=null;a.want39=a.queue39=a.release39=a.hitUntil39=a.hitFlash39=0;resetFilter45(a)
  if(a.e.i===tr.closed)a.e=roads[12]
  position8(a)
  })
- queue19();populate23(true)
+ seedCars61();populate23(true)
 }
 function plan9(a,id){
  let opts=paths8[id].filter(([n,e])=>e!==a.e&&e.i!==tr.closed&&n!==7)
@@ -170,7 +163,7 @@ function junctionGap36(a,dx,dz){
 function cars9(dt){
  const r=tr,limit=count9(),rush31=pressure31(tr);populate23();priorities11();incident32(r,dt);propStep39(r,dt,r.closed)
  for(let [i,a] of shuttles.entries()){
- a.active=i<limit;a.trafficOrder36=i
+ a.active=a.available61&&i<limit;a.trafficOrder36=i
  if(!a.active)continue
  if(a.hitUntil39>r.clock){
   a.speed=Math.max(0,a.speed-7.8*dt);a.brake=true;a.turn15=0;
@@ -299,7 +292,7 @@ function showTraffic9(t){
  }
  for(let a of shuttles){
  traffic13(a)
- if(a.m.visible)a.led.forEach(([br,bl],j)=>{br.visible=!!a.brake;bl.visible=(a.hitFlash39>tr.clock||(a.turn15||a.blink)===(j?1:-1))&&t%800<400})
+ if(a.far61)distantLamps61(a,t);else if(a.m.visible)a.led.forEach(([br,bl],j)=>{br.visible=!!a.brake;bl.visible=(a.hitFlash39>tr.clock||(a.turn15||a.blink)===(j?1:-1))&&t%800<400})
  }
  ambulance9.forEach((o,i)=>o.visible=(t%460<230)===!!i);reflect32(t)
  for(let g of barriers9)g.visible=!tr.paidToll&&dist8(tr.x,-tr.s,g.position.x,g.position.z)<80

@@ -92,15 +92,15 @@ function populate23(force=false){
  let r=tr,now=r.clock||0
  if(!force&&now<(r.crowd23||0))return
  r.crowd23=now+(state.eco?2.6:1.28)
- const need=[0,6,12,18][(typeof modeDensity52==="function"?modeDensity52(state,tr,typeof lesson!=="undefined"&&lesson):state.density)]+(r.x>1160&&school28()&&schoolZone28(r.x,-r.s)&&!saver31?4:0)+Math.round(pressure31(r)*(state.eco?2:7)),gap=a=>dist8(a.x,a.z,r.x,-r.s)
+ const need=nearbyTarget61(),gap=a=>dist8(a.x,a.z,r.x,-r.s)
  let local=shuttles.filter(a=>a.active&&gap(a)<215).length
  if(local>=need)return
  const near=locate(r.x,-r.s),candidates=[]
  for(let e of local28(r.x,-r.s,3)){
-  if(e.i===r.closed)continue
-  for(let s=28;s<e.l-22;s+=38){
+  if(e.i===r.closed||!localRoad61(r,e))continue
+  for(let s=22;s<e.l-19;s+=30){
    const x=e.x+s*e.dx,z=e.z+s*e.dz,d=dist8(x,z,r.x,-r.s)
-   if(d<(force?30:135)||d>208)continue
+   if(d<(force?30:141)||d>208)continue
    candidates.push({e,s,x,z,score:d+rand()*66-(e===near.e?75:0)})
   }
  }

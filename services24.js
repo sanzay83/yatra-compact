@@ -35,7 +35,7 @@ function dispatch24(){
   if(routeOK24(id,0))list.push(['Original routes','routeSelect(0)'])
   if([14,15,17,18,19].includes(id))list.push(['Special work','duty22()'])
  }
- list.push([L('Kathmandu Valley','काठमाडौं उपत्यका'),'valleyMenu27()'],['Explore connected map','launch8()'],['Free drive · '+corridorName(state.region||3),'routeSelect('+(state.region||3)+',true)'],['Change vehicle','fleetMenu22()'],['Close','closePanel()'])
+ list.push([L('Kathmandu Valley','काठमाडौं उपत्यका'),'valleyMenu27()'],[L('Open World','खुला संसार'),'regionalMenu61()'],['Free drive · '+corridorName(state.region||3),'routeSelect('+(state.region||3)+',true)'],['Change vehicle','fleetMenu22()'],['Close','closePanel()'])
  grid(modelName(id),role24[id]+' · '+payload9(),list)
 }
 function riders24(g,person,w,d,id){

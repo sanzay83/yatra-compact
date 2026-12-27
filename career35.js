@@ -36,7 +36,7 @@ function home35(){
  $('go').onclick=active?start:locked?()=>vehicle35(current):routeReady?preflight:work35;
  // The End shift action replaces the unavailable map shortcut during an active shift.
  $('endShift45').textContent=L('End shift','यात्रा समाप्त गर्नुहोस्');
- $('endShift45').hidden=!active;$('find33').hidden=active;
+ $('endShift45').hidden=!active;$('find33').hidden=active;$('open8').hidden=active;
 
  $('hub10').textContent=L('Menu','मेनु');
  $('career').textContent=L('Driver','चालक');
@@ -90,7 +90,7 @@ function work35(){
  ...(regular?[[L('Repeat customer','नियमित ग्राहक'),'regular35()']]:[]),
  [L('Specialist contracts','विशेष सम्झौता'),'specialBoard48()'],
  [L('Intercity contracts','अन्तरशहर सम्झौता'),'dispatch24()'],
- [L('Free drive & routes','स्वतन्त्र यात्रा र मार्ग'),'map33()'],
+ [L('Kathmandu Valley','काठमाडौं उपत्यका'),'map33()'],[L('Open World','खुला संसार'),'regionalMenu61()'],[L('Intercity routes','अन्तरशहरी मार्गहरू'),'dispatch()'],
  [L('Driving school','ड्राइभिङ अभ्यास'),'schoolMenu()'],[L('Back','फर्कनुहोस्'),'return32()']]);
 }
 function regular35(){

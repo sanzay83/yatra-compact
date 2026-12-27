@@ -90,7 +90,7 @@ function restoreRoad34(r, preferCheckpoint = false) {
      saved.every(Number.isFinite) && Math.abs(saved[0]) < 40000 && Math.abs(saved[1]) < 40000 &&
      [0,1,2].includes(saved[3]) && saved[4] === mapScale31) {
   const road = nearest28(saved[0], -saved[1], saved[3]);
-  if (road.d <= (road.e.w || 6) * .7 && (road.e.deck29 || 0) === saved[3]) {
+  if ((typeof localRoad61!=="function"||localRoad61(r,road.e)) && road.d <= (road.e.w || 6) * .7 && (road.e.deck29 || 0) === saved[3]) {
    [r.x,r.s,r.yaw,r.deck29] = saved;
    return true;
   }

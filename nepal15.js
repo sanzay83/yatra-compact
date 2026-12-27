@@ -156,7 +156,7 @@ function ratings15(){
 }
 function rest15(night){return driverLifeMenu46()}
 function incident15(r){
- if(!state.incidents||r.contract?.tour===5||r.clock<r.next15)return
+ if(!regional61(r)||!state.incidents||r.contract?.tour===5||r.clock<r.next15)return
  if(r.closed>=0){
  r.closed=-1;r.next15=r.clock+71;notice('Road reopened · GPS updated')
  }else{
@@ -258,7 +258,7 @@ function flow15(a,i,e,id,dist,v,dt){
 }
 function frame15(t,m){
  const r=tr,l=lots[r.goal],loading=r.handling>0
- police15.forEach((p,i)=>p.visible=(t%660<330)===!!(i%2))
+ police15.forEach((p,i)=>p.visible=!shuttles[i<2?3:12].far61&&(t%660<330)===!!(i%2))
  let near=lots.find(v=>dist8(v.x,v.z,r.x,-r.s)<102)
  queues15.forEach((p,i)=>{
  p.visible=!!near&&i<queueCount39(r,lots.indexOf(near))&&(!loading||near!==l||i/5<r.handling/2.6)

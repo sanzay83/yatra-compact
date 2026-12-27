@@ -2,13 +2,13 @@
 const serviceNames33=['स्थानीय माइक्रोबस','लामो दूरीको बस','बजार ढुवानी','टिपर','इन्धन ढुवानी','कन्टेनर ढुवानी','कृषि पिकअप','स्लीपर बस','विद्युतीय नगर बस','विद्यालय सेवा','पार्सल सेवा','ट्याक्सी सेवा','सानो ट्याक्सी','विद्युतीय ट्याक्सी','यात्रु शटल','क्षेत्रीय मिनिबस','जीप सेवा','कृषि ढुवानी','रात्रि बस','निर्माण ढुवानी','बिरामी सेवा','विद्यालय शटल','लामो दूरी ढुवानी','विद्युतीय माइक्रोबस']
 function home33(){
  const i=modelID()
- $('menu').querySelector('small').textContent=L('KATHMANDU VALLEY   /   4.8.0','काठमाडौं उपत्यका   /   ४.८.०')
+ $('menu').querySelector('small').textContent=L('NEPAL   /   4.9.0','नेपाल   /   ४.९.०')
  $('menu').querySelector('h1').innerHTML='YATRA <span>यात्रा</span>'
- $('find33').textContent=L('Valley map','उपत्यका')
+ $('find33').textContent=L('Kathmandu Valley','काठमाडौं उपत्यका')
  $('transfer33').textContent=L('Import driver','चालक सार्नुहोस्')
  $('roadbook34').textContent=L('Roadbook','यात्रा पुस्तिका')
  $('quick33').textContent=L('Display','डिस्प्ले')
- $('open8').textContent=L('Explore','घुम्नुहोस्')
+ $('open8').textContent=L('Open World','खुला संसार')
  $('contracts9').textContent=L('Terminal jobs','डिपोमा काम')
  $('rides21').textContent=L('Taxi','ट्याक्सी')
  $('school').textContent=L('Driving school','तालिम')
@@ -19,14 +19,17 @@ function home33(){
 }
 function map33(){
  if(state.trip)return worldEligible46(state.trip)?openWorldMenu46():busy32()
- grid(L('Valley map','काठमाडौं उपत्यका'),scaleName31()+' · '+(lots.length-first27)+L(' destinations',' गन्तव्य')+' · © OpenStreetMap contributors',[
-  [L('Explore Open World Nepal','खुला नेपाल यात्रा'),'openWorldMenu46()'],
-  [L('Intercity routes','अन्तरशहरी मार्गहरू'),'dispatch()'],
-  [L('Named highway routes','मुख्य राजमार्गहरू'),'corridorMenu44()'],[L('Find a stop','बिसौनी खोज्नुहोस्'),'pick27()'],[L('All Valley routes','उपत्यकाका मार्गहरू'),'valleyMenu27()'],
-  [L('Ratna Park → Bhaktapur','रत्नपार्क → भक्तपुर'),'go27(27,155)'],[L('Kalanki → Gwarko','कलंकी → ग्वार्को'),'go27(0,20)'],
-  [L('Gongabu → Airport','गोंगबु → विमानस्थल'),'go27(7,15)'],[L('Heritage drives','सम्पदा यात्रा'),'sights28()'],
-  [L('Ring Road · 27 stops','चक्रपथ · २७ बिसौनी'),'go27(0,1,true)'],[L('Road crossings','सडक क्रसिङ'),'crossings29()'],[L('Map length','नक्साको दूरी'),'scaleMenu30()'],[L('Map sources & authenticity','नक्सा स्रोत र विवरण'),'credits28()'],
+ grid(L('Kathmandu Valley','काठमाडौं उपत्यका'),scaleName31()+' · '+(lots.length-first27)+L(' stops',' बिसौनी')+' · © OpenStreetMap contributors'+mapStrip61(),[
+  [L('Ratna Park → Bhaktapur','रत्नपार्क → भक्तपुर'),'go27(27,155)'],
+  [L('Choose start & destination','सुरु र गन्तव्य छान्नुहोस्'),'pick27()'],
+  [L('Valley itineraries','उपत्यका भ्रमण'),'openWorldMenu46()'],
+  [L('Ring Road · 27 stops','चक्रपथ · २७ बिसौनी'),'go27(0,1,true)'],
+  [L('Named highway routes','मुख्य राजमार्गहरू'),'corridorMenu44()'],
+  [L('Road crossings','सडक क्रसिङ'),'crossings29()'],
+  [L('All Valley routes','उपत्यकाका मार्गहरू'),'valleyMenu27()'],
+  [L('Map length','नक्साको दूरी'),'scaleMenu30()'],
   [L('Back','फर्कनुहोस्'),'return32()']])
+ drawStrip61(false)
 }
 function display33(){
  const rows=[[L('Battery saver','ब्याट्री बचत'),0,0,0,0],[L('Balanced','सन्तुलित'),1,1,2,1],[L('Detail','उच्च विवरण'),2,2,3,2]]

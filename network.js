@@ -33,13 +33,13 @@ const lake8=(x,z)=>x<1160&&z< -173&&z> -273
 const stopName=i=>L(lots[i].en,lots[i].np)
 const dist8=(x,z,a,b)=>Math.hypot(x-a,z-b)
 function locate(x,z){
- if(x>1070||x>1000&&typeof atDeck29==='function'){
+ if(x>=1120&&typeof atDeck29==='function'){
  const player=isWorld()&&abs(x-tr.x)+abs(z+tr.s)<.03&&atDeck29(x,z)
  return nearest28(x,z,player?tr.deck29||0:null)
  }
  let best=Infinity,res
  for(const e of roads){
- if(e.x>1160)break
+ if(e.rank!=null)break
  let s=clamp((x-e.x)*e.dx+(z-e.z)*e.dz,0,e.l),u=e.x+s*e.dx,v=e.z+s*e.dz,d=(u-x)**2+(v-z)**2
  if(d<best){best=d;res={e,s,u,v}}
  }
@@ -66,6 +66,7 @@ function guide8(){
  }
  points.splice(circle,1,...arc)
  }
+ if(!points.length)points.push([lot.x,lot.z])
  let [tx,tz]=points[0],direct=dist8(r.x,z,lot.x,lot.z)
  const approach=lot.area?short30?lot.reach30+3:39:73
  if(direct<approach){tx=lot.x;tz=lot.z;points.length=0}
@@ -81,6 +82,7 @@ function guide8(){
  if(near)text=abs(r.v)>.25?L('Brake to stop','ब्रेक लगाउनुहोस्'):L('At the bay','बिसौनीमा')
  if(abs(angle)>2.22&&direct>60&&abs(r.v)>1)text=L('↶ U-turn · ','↶ फर्कनुहोस् · ')+Math.round(direct)+' m'
  if(typeof laneHint32==='function'&&!near&&points.length>1&&abs(angle)<.64)text=laneHint32(r,tx,tz,points[1],text)
+ if(!Number.isFinite(path.distance)&&direct>=approach)return {text:L('Road closed','बाटो बन्द'),near:false,lot,points:[],dist:direct}
  return {text,near,lot,points,dist:direct<approach?direct:path.distance+(lot.reach30||49)+(short30&&from?dist8(r.x,z,...junctions[from.id]):0)}
 }
 let atlas8=false
@@ -89,7 +91,7 @@ function paint8(c,big,g){
  const trf=big?mapTransform19(W,H):null,scale=big?trf.s:.232,px=big?trf.x:W*.5-x*scale,py=big?trf.y:H*.5-z*scale
  const Xp=u=>px+u*scale,Zp=v=>py+v*scale
  c.fillStyle='#112e35';c.fillRect(0,0,W,H)
- c.fillStyle='#186079';c.fillRect(Xp(-1160),Zp(-273),2320*scale,scale*100)
+ if(regional61(r)){c.fillStyle='#186079';c.fillRect(Xp(-1160),Zp(-273),2320*scale,scale*100)}
  c.strokeStyle='#29434a';c.lineWidth=1
  const step=scale<.12?500:100,first=Math.max(-1120,Math.ceil((-px/scale+1120)/step)*step-1120),last=Math.min(36000,(W-px)/scale);c.beginPath();for(let i=first;i<last;i+=step){c.moveTo(Xp(i),0);c.lineTo(Xp(i),H)}c.stroke()
  c.lineCap='round';c.lineJoin='round'
@@ -98,17 +100,17 @@ function paint8(c,big,g){
  for(let [a,b] of p)c.lineTo(Xp(a),Zp(b));c.stroke()
  }
  cityMap28(c,Xp,Zp,scale,big)
- c.strokeStyle='#b4bfb4';c.beginPath();c.arc(Xp(0),Zp(0),scale*23,0,2*pi);c.stroke()
+ if(regional61(r)){c.strokeStyle='#b4bfb4';c.beginPath();c.arc(Xp(0),Zp(0),scale*23,0,2*pi);c.stroke()}
  path([[x,z],...g.points,[g.lot.x,g.lot.z]],'#ffc552',big?5:3)
  if(big){
- c.fillStyle='#83e5d3';c.font='bold 15px sans-serif';c.textAlign='left';c.fillText('YATRA   /   NEPAL     •     '+lots.length+' STOPS',20,23)
+ c.fillStyle='#83e5d3';c.font='bold 15px sans-serif';c.textAlign='left';c.fillText(mapTitle61(r)+'   •   '+localCount61(r)+' STOPS',20,23)
  c.textAlign='right';c.fillStyle='#ffc552';c.fillText('GPS   →   '+stopName(r.goal),940,23)
- for(let p of sites15){let [sx,,sz]=coords15(roads[p.edge],p.s);c.fillStyle='#f99552';c.fillRect(Xp(sx)-4,Zp(sz)-4,8,8)}
- c.fillStyle='#baefff';c.font='italic 13px sans-serif';c.fillText('TRISHULI',Xp(0),Zp(-207))
+ if(regional61(r))for(let p of sites15){let [sx,,sz]=coords15(roads[p.edge],p.s);c.fillStyle='#f99552';c.fillRect(Xp(sx)-4,Zp(sz)-4,8,8)}
+ c.fillStyle='#baefff';c.font='italic 13px sans-serif';if(regional61(r))c.fillText('TRISHULI',Xp(0),Zp(-207))
  }
  c.textAlign='center';c.font='bold 16px sans-serif'
  // Place the destination first, then fit other labels around markers and one another.
- const pins=[];for(let i=0;i<lots.length;i++){const v=lots[i],x=Xp(v.x),y=Zp(v.z);if(x>=0&&y>=0&&x<=W&&y<=H)pins.push({i,x,y})}
+ const pins=[];for(let i=0;i<lots.length;i++){if(!localStop61(r,i))continue;const v=lots[i],x=Xp(v.x),y=Zp(v.z);if(x>=0&&y>=0&&x<=W&&y<=H)pins.push({i,x,y})}
  const occupied=big?pins.map(p=>[p.x-9,p.y-10,p.x+9,p.y+10]):[]
  if(big)occupied.push([Xp(x)-13,Zp(z)-13,Xp(x)+13,Zp(z)+13])
  for(const [kind,color] of [[0,'#c8eee0'],[1,'#f0a684'],[2,'#ffb737']]){c.fillStyle=color;c.beginPath();for(const p of pins){if((r.goal===p.i?2:heritage27.includes(p.i-first27)?1:0)!==kind)continue;const rad=big?(kind===2?9:scale<.2?3:6):3;c.moveTo(p.x+rad,p.y);c.arc(p.x,p.y,rad,0,pi*2)}c.fill()}
@@ -135,10 +137,7 @@ function closeAtlas8(){
  if(!atlas8)return
  atlas8=false;atlas19=null;$('atlas').classList.remove('large19');let e=$('chart');e.onpointerdown=e.onpointermove=e.onpointerup=e.onlostpointercapture=e.onpointercancel=null;e.height=450;e.width=1000;e.style.width='';$('zoom').hidden=false
 }
-function choose8(){
- let opts=lots.map((l,i)=>[(tr.goal===i?'● ':'')+stopName(i),'tr.goal='+i+';save();resume()'])
- grid(L('Destinations','गन्तव्यहरू'),L('Any road is open. Stop at the gold marker to check in.','जुनसुकै बाटो रोज्नुहोस्। सुनौलो चिन्हमा रोक्नुहोस्।'),opts)
-}
+function choose8(){destinations9()}
 function arrive8(){
  if(mode!=='drive'||!guide8().near||abs(tr.v)>.25)return
  tr.v=0;cruise=false;tr.visited[tr.goal]=true;if(check27())return
@@ -156,7 +155,7 @@ function hud8(){
  paint8(map,false,g)
  $('action').textContent=L('Check in','दर्ता गर्नुहोस्')
  show('action',g.near&&abs(r.v)<=.25&&!walking)
- $('condition').innerHTML+='<br>'+L('Stops ','बिसौनी ')+Object.keys(r.visited).length+'/'+lots.length
+ $('condition').innerHTML+='<br>'+L('Stops ','बिसौनी ')+Object.keys(r.visited).filter(i=>localStop61(r,+i)).length+'/'+localCount61(r)
  show('notice',warning>0);show('utility',!walking)
  $('utility').textContent=r.hand?L('Ⓟ Release','Ⓟ खोल्नुहोस्'):L('Ⓟ Park','Ⓟ रोक्नुहोस्')
  $('utility').classList.toggle('on',r.hand)
@@ -388,6 +387,7 @@ function enter8(){
  for(let o of shuttles)position8(o)
 }
 function exit8(){
+ clearLocals61()
  clearCells28()
  closeAtlas8()
  if(town8)town8.visible=false
@@ -464,6 +464,8 @@ function touches8(){
  }
  if(x>730&&x<952&&abs(z)<11&&abs(z)>8.5-radius)push(0,-Math.sign(z),abs(z)+radius-8.5)
  if(x< -700&&ravine15(x,z)>.018)push(0,-1,min(1.8,ravine15(x,z)*23))
+ if(regional61(r)&&x>1084-radius)push(-1,0,x+radius-1084,0,false)
+ if(!regional61(r)&&x<1160+radius)push(1,0,1160+radius-x,0,false)
  const eastLimit30=balanced31?12700:short30?8400:34900
  if(x>eastLimit30-radius)push(-1,0,x+radius-eastLimit30,0,false)
  if(x<1160&&(z>839||z< -777)&&x>1090)push(1,0,1160-x,0,false)
@@ -510,7 +512,7 @@ function animate8(t){
  marker8.position.set(lot.x,ground8(lot.x,lot.z),lot.z)
  marker8.visible=!photo
  for(let a of shuttles)a.m.visible=dist8(a.x,a.z,r.x,-r.s)<240
- showTraffic9(t);renderTown9(t);draw28(t)
+ beginStreet61();showTraffic9(t);renderTown9(t);draw28(t);walkStreets61()
  if(t-(river8.last||0)>(state.eco?175:68)&&abs(r.s-220)<480){
  const v=river8.geometry.attributes.position
  for(let i=0;i<v.count;i++)v.setZ(i,.18*sin(v.getX(i)*.22+v.getY(i)*.44-t*.0025)+.086*cos(v.getY(i)*.81+t*.003)+.047*sin(v.getX(i)+t*.004))

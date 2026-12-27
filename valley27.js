@@ -10,7 +10,7 @@ function valleyMenu27(){
  for(const [a,b] of [[27,155],[7,15],[121,137],[85,94],[108,115],[155,161],[38,79],[36,120]])rows.push([stopName(first27+a)+' → '+stopName(first27+b),'go27('+a+','+b+')'])
  rows.push([L('Back','फर्कनुहोस्'),'hub10()'])
  rows.splice(1,0,[L('Ring Road crossings','चक्रपथका मार्ग'),'crossings29()'],[L('Airport transfers','विमानस्थल ट्याक्सी'),'airport28()'],[L('Valley bus lines','उपत्यका बस सेवा'),'busMenu28()'],[L('Landmark drives','सम्पदा यात्रा'),'sights28()'],[L('Map credits','नक्सा स्रोत'),'credits28()'])
- rows.unshift([L('Explore Open World Nepal','खुला नेपाल यात्रा'),'openWorldMenu46()'])
+ rows.unshift([L('Valley itineraries','उपत्यका भ्रमण'),'openWorldMenu46()'])
  rows.splice(1,0,[L('Map length','नक्साको दूरी')+' · '+scaleName31(),'scaleMenu30()'])
  if(typeof corridorMenu44==='function')rows.splice(2,0,[L('Named road corridors','मुख्य सडक मार्ग'),'corridorMenu44()'])
  grid(L('Kathmandu Valley','काठमाडौं उपत्यका'),(scaleName31()+' · ')+L('620 destinations · © OpenStreetMap contributors<br>Choose a drive. Starting here moves your free drive and keeps check-ins.','६२० गन्तव्य · © OpenStreetMap contributors<br>स्थान बदल्दा पुरानो दर्ता सुरक्षित रहन्छ।'),rows)
@@ -61,7 +61,7 @@ function preview27(path){
  }
  const groups=[[],[],[]]
  for(let j=oldRoads27;j<roads.length;j++){
-  const e=roads[j];if(s<=.08&&e.rank<2)continue
+  const e=roads[j];if(e.retired61||s<=.08&&e.rank<2)continue
   const a=junctions[e.a],b=junctions[e.b],ax=X(a[0]),az=Z(a[1]),bx=X(b[0]),bz=Z(b[1])
   if(Math.max(ax,bx)<-8||Math.min(ax,bx)>848||Math.max(az,bz)<-8||Math.min(az,bz)>302)continue
   groups[e.ring27?2:e.rank>=3?1:0].push([ax,az,bx,bz])

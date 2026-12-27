@@ -42,6 +42,7 @@ function nearest28(x,z,level=null){
  let best=Infinity,edge=null,along=0,bx=0,bz=0
  function scan(list){
  for(const e of list){
+ if(e.retired61)continue
  if(level!=null&&(e.deck29||0)!==level)continue
  nearestStats57.scans++
  const s=clamp((x-e.x)*e.dx+(z-e.z)*e.dz,0,e.l),u=e.x+s*e.dx,v=e.z+s*e.dz,d=(u-x)**2+(v-z)**2
@@ -64,12 +65,14 @@ for(let [i,[u,v,en,np,area,alias,node,bx,bz]] of nodes27.entries()){
  lots.push(l);bucket28(x,z).st.push(l)
 }
 const ringSet28=new Set(ring28.map((v,i)=>[v,ring28[(i+1)%ring28.length]].sort((a,b)=>a-b).join('/')))
-function link28(a,b,rank,street,bridge,deck29=0){
+function link28(a,b,rank,street,bridge,deck29=0,retired61=false){
  const [x,z]=junctions[a],[u,v]=junctions[b],l=Math.hypot(u-x,v-z)
  const ring27=rank===5||ringSet28.has([a-base27,b-base27].sort((a,b)=>a-b).join('/'))
  const w=ring27&&rank>1?8.4:[4.15,4.8,5.8,6.7,7.6,8.4][rank]
  const e={a,b,x,z,l,deck29,dx:(u-x)/l,dz:(v-z)/l,angle:Math.atan2(u-x,v-z),i:roads.length,ring27,narrow:w<5,ridge:false,mud:false,w,rank,street,bridge}
- roads.push(e);paths8[a].push([b,e]);paths8[b].push([a,e]);index28(e);bucket28((x+u)/2,(z+v)/2).es.push(e)
+ // Retain old edge indices for saves, but never index, render or route over the link.
+ roads.push(e);if(retired61){e.retired61=true;return}
+ paths8[a].push([b,e]);paths8[b].push([a,e]);index28(e);bucket28((x+u)/2,(z+v)/2).es.push(e)
 }
 for(let [a,b,w,s,r,level] of ways28)link28(a+base27,b+base27,w,s,r,level)
 {
@@ -78,7 +81,7 @@ for(let [a,b,w,s,r,level] of ways28)link28(a+base27,b+base27,w,s,r,level)
  for(let i=1;i<=12;i++){
  const b=i===12?lots[first27+105].id:junctions.length
  if(i<12){junctions.push([1000+(x-1000)*i/12,430+(z-430)*i/12]);paths8.push([])}
- link28(a,b,3,0,0);a=b
+ link28(a,b,3,0,0,0,true);a=b
  }
 }
 // 4.6: NH34 eastern approach beyond previous graph extent (OpenStreetMap-derived).
@@ -100,7 +103,7 @@ const eastRoute56=nh34East56[mapScale31],eastRoadStart56=roads.length,eastNodeSt
   yaw27:Math.atan2(X-u,Z-v),reach30:offset,num:lots.length-first27};
  lotAt28.set(a,lots.length);lots.push(l);bucket28(X,Z).st.push(l);
 }
-for(let i=base27;i<junctions.length;i++)bucket28(...junctions[i]).ps.push(i)
+for(let i=base27;i<junctions.length;i++)if(paths8[i].length)bucket28(...junctions[i]).ps.push(i)
 for(let [x,z,u,v,w] of river28)bucket28(east28+(x+u)/2,(z+v)/2).water.push([x+east28,z,u+east28,v,w])
 const officers28=new Set(),signal28=new Set()
 for(let j=base27;j<junctions.length;j++){
@@ -142,6 +145,7 @@ function path27(x,z,goal,ringOnly=false,prefer=null,style=0){
  const current=isWorld()&&abs(tr.x-x)+abs(tr.s+z)<.01&&atDeck29(x,z)
  const {cost,next,length}=cache27,{e,s}=nearest28(x,z,current?tr.deck29||0:null)
  let k=e.i===closed?(s<e.l*.5?e.a:e.b):cost[e.a]+s<=cost[e.b]+e.l-s?e.a:e.b
+ if(!Number.isFinite(cost[k]))return {seq:[],distance:Infinity}
  const distance=(k===e.a?s:e.l-s)+length[k],seq=[k]
  while(k!==goal&&next[k]>=0){k=next[k];seq.push(k)}
  return {seq,distance}
@@ -184,13 +188,14 @@ function cityMap28(c,X,Z,scale,big){
  const groups=[[],[],[],[],[]],full=big&&scale<.13
  const list=full?roads:local28(big?atlas19.x:tr.x,big?atlas19.z:-tr.s,Math.ceil(max(w,h)*.5/scale/200)+1)
  for(const e of list){
+ if(!localRoad61(tr,e))continue
  if(full&&scale<.046&&e.rank<2)continue
  let x=X(e.x),y=Z(e.z),pad=e.l*scale+3
  if(x< -pad||x>w+pad||y< -pad||y>h+pad)continue
  groups[e.i===tr.closed?4:e.ring27?3:e.rank<=1?0:e.rank<=3?1:2].push(e)
  }
  c.strokeStyle='#2883a5';c.lineWidth=clamp(scale*16,2,9);c.beginPath()
- if(big||tr.x>1160)for(let [x,z,u,v] of river28){
+ if(!regional61(tr))for(let [x,z,u,v] of river28){
  if(X(east28+x)<-120*scale||X(east28+x)>w+120*scale||Z(z)<-120*scale||Z(z)>h+120*scale)continue
  c.moveTo(X(east28+x),Z(z));c.lineTo(X(east28+u),Z(v))
  }

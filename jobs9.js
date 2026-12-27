@@ -73,15 +73,15 @@ function next9(){
  return c?c.order[c.index]:r.goal
 }
 function setPin9(i){
- if(!isWorld())return
+ if(!isWorld()||!localStop61(tr,i))return
  if(tr.contract)tr.waypoint=i===next9()?null:i
  if(i!==tr.goal){tr.ring27=0;if(!tr.contract&&typeof clearWorldPlan46==='function')clearWorldPlan46(tr)}tr.goal=i;save()
 }
 function destinations9(){
  let d='<input id="search9" maxlength="38" placeholder="'+L('Search by terminal name','नाम खोज्नुहोस्')+'" autocomplete="off">'
  if(tr.contract)d+='<br>'+L('Job stop · ','कामको बिसौनी · ')+stopName(next9())
- grid(L('Navigation','नक्सा'),d+pickerBar43('nav43'),[...(typeof worldEligible46==='function'&&worldEligible46(tr)?[[L('Open World itinerary','खुला संसार यात्रा सूची'),'openWorldMenu46()']]:[]),[L('Resume','जारी राख्नुहोस्'),'resume()']])
- bindPicker43('nav43',$('search9'),lots.map((l,i)=>[l,i]),([l],q)=>match27(l,q),([l,i])=>(tr.goal===i?'✓ ':'')+stopName(i)+(l.area?' · '+L(...districts27[l.area]):''),([l,i])=>{setPin9(i);resume()})
+ grid(L('Navigation','नक्सा'),d+pickerBar43('nav43'),[...(typeof worldEligible46==='function'&&worldEligible46(tr)?[[mapTitle61(tr)+L(' itinerary',' यात्रा सूची'),'openWorldMenu46()']]:[]),[L('Resume','जारी राख्नुहोस्'),'resume()']])
+ bindPicker43('nav43',$('search9'),lots.map((l,i)=>[l,i]).filter(([,i])=>localStop61(tr,i)),([l],q)=>match27(l,q),([l,i])=>(tr.goal===i?'✓ ':'')+stopName(i)+(l.area?' · '+L(...districts27[l.area]):''),([l,i])=>{setPin9(i);resume()})
 }
 function amenities9(){
  const i=terminal9()
@@ -98,7 +98,7 @@ function amenities9(){
 function tow9(){upright10();
  if(!isWorld())return
  tr.pump11=0;tr.baggage32=false;tr.right11=tr.rear11=false
- let l=lots.slice().sort((a,b)=>dist8(a.x,a.z,tr.x,-tr.s)-dist8(b.x,b.z,tr.x,-tr.s))[0]
+ let l=lots.filter((o,i)=>localStop61(tr,i)).sort((a,b)=>dist8(a.x,a.z,tr.x,-tr.s)-dist8(b.x,b.z,tr.x,-tr.s))[0]
  Object.assign(tr,{x:l.x,s:-l.z,yaw:l.yaw27??l.a*pi/2,v:0,yawRate:0,rev:false,steer:0,hand:false,hitch:0,engine:true,failed:false,door:false})
  if(tr.contract)tr.fines+=240
  tr.deck29=0;tr.tows32=(tr.tows32||0)+1;select29(tr,true)
@@ -137,7 +137,7 @@ function start9(){
  r.hitch??=0;r.shiftLoad??=0;r.fatigue??=0;r.waypoint??=null
  if(isWorld()){
  init15(r);r.free=!r.contract;if(typeof attachTerminal46==='function')attachTerminal46(r);r.failed??=false;r.trafficMsg='';r.toll=null
- if(!('closed' in r))r.closed=state.incidents?[2,9,29,35][Math.floor(Math.random()*4)]:-1
+ if(!('closed' in r))r.closed=regional61(r)&&state.incidents?[2,9,29,35][Math.floor(Math.random()*4)]:-1
  if(r.start19!=null&&r.closed===locate(r.x,-r.s).e.i)r.closed=-1
  if(r.contract?.tour!=null)r.closed=r.contract.tour===5?2:-1
  if(r.contract){r.daily=null;r.loaded=r.contract.index>0}

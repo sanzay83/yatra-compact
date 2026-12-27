@@ -107,6 +107,7 @@ function span29(c,e){
 }
 const strip30=new Map()
 for(const e of roads.slice(oldRoads27)){
+ if(e.retired61)continue
  for(let i=Math.floor((min(e.x,e.x+e.dx*e.l)-16)/32);i<=Math.floor((max(e.x,e.x+e.dx*e.l)+16)/32);i++)
  for(let j=Math.floor((min(e.z,e.z+e.dz*e.l)-16)/32);j<=Math.floor((max(e.z,e.z+e.dz*e.l)+16)/32);j++){
  const k=key28(i,j);if(!strip30.has(k))strip30.set(k,[]);strip30.get(k).push(e)

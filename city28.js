@@ -343,7 +343,7 @@ function clearCells28(){
  if(baseLights28)lights9.splice(0,lights9.length,...baseLights28)
 }
 function stream28(force=false){
- const x=tr.x,z=-tr.s,at=x>805,u=stamp28(x),v=stamp28(z),r=at?streamRadius42(range31()):0
+ const x=tr.x,z=-tr.s,at=!regional61(tr),u=stamp28(x),v=stamp28(z),r=at?streamRadius42(range31()):0
  evictWarm58(force||!r?0:warmCap58());
  const changed=force||u!==tileX28||v!==tileZ28||cityRange28!==r
  if(!changed&&!waiting28.length)return

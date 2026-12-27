@@ -19,7 +19,7 @@ with sync_playwright() as p:
  const data={version:$('menu').querySelector('small').textContent,level:e.volume,playing:!e.paused,street:!!loops46.street,passing:!!passing53,master:gain.gain.value,deck:deck13.volume,radio:channel13};
  state.recordedSound46=false;motor(10,true);audioFrame46(10,true);data.fallback=gain.gain.value;data.recordingStopped=e.paused;
  pause(); data.paused=!!loops46.engine.clip.paused;return data}""")
- assert '4.8.0' in r['version']
+ assert '4.9.0' in r['version']
  assert 0<r['level']<=.7*.38*.52*.5+1e-6 and not r['street'] and not r['passing'] and r['radio']==0 and abs(r['fallback']-.094*.5)<1e-8 and r['recordingStopped'] and r['paused'],r
  assert not errors,errors
  print(json.dumps(r),flush=True);b.close()

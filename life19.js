@@ -55,13 +55,16 @@ function person19(style){
 }
 function cattle19(dog){
  const g=new T.Group(),fur=dog?0xb5793a:0xe1d5bc,nose=0x453121
- part(rock,fur,0,.995,0,.732,.815,1.671)
+ const smooth=state.eco?rock:humanRound51
+ part(smooth,fur,0,.995,0,dog?.56:.732,dog?.648:.815,1.671)
+ if(!dog)for(const a of [-1,1])part(smooth,0x795039,a*.288,1.031,-.18,.172,.481,.56)
  part(rock,dog?fur:0x684835,0,1.145,.36,.752,.673,.727)
  line16(fur,[0,1.03,.523],[0,1.421,.906],.479)
  mesh16(g)
  let head=group16(g,0,1.42,.931)
- part(rock,fur,0,.023,.098,.532,.596,.667)
- part(rock,nose,0,-.109,.438,.402,.226,.313)
+ part(smooth,fur,0,.023,.098,.532,.596,.667)
+ part(smooth,nose,0,-.109,.438,.402,.226,.313)
+ part(cyl,dog?0x286b93:0xa62921,0,-.198,-.073,.51,.076,.418,0,0,.46)
  for(let a of [-1,1]){
   part(rock,0x161715,a*.172,.064,.306,.061,.061,.063)
   part(rock,fur,a*.28,.124,.078,.284,.107,.205,a*.48)
@@ -70,8 +73,9 @@ function cattle19(dog){
  mesh16(head)
  for(let side of [-1,1])for(let end of [-1,1]){
   const leg=group16(g,side*.204,.781,end*.489)
-  part(cyl,fur,0,-.349,0,.139,.739,.141)
-  part(rock,nose,0,-.721,.042,.147,.125,.189);mesh16(leg)
+  part(cyl,fur,0,-.211,0,.179,.455,.18,0,0,-end*.092)
+  part(cyl,fur,0,-.544,.017,.115,.397,.119,0,0,end*.127)
+  part(smooth,nose,0,-.721,.042,.147,.125,.189);mesh16(leg)
  }
  const tail=group16(g,0,1.185,-.662)
  line16(fur,[0,0,0],[0,dog?.541:-.723,-.305],.061);mesh16(tail)
@@ -125,17 +129,17 @@ function residents19(){
  }
 }
 function animatePeople19(t,m){
- const r=tr,time=t*.001
+ const r=tr,time=tr?.clock||0
  if(!isWorld())return
  let off=state.eco?22:state.quality===0?29:state.quality===1?48:78
  for(let [i,v] of people19.entries()){
   const {m:o,x,z,dist,yaw,kind}=v
   o.visible=(x-r.x)**2+(z+r.s)**2<off*off&&(!state.eco||i%3!==1)&&(kind!=='vendor'||businessOpen46(scheduleHour39(r),6,21))
   if(!o.visible)continue
-  let k=time*.162+6.77*i,way=dist*sin(k),X=x+way*sin(yaw),Z=z+way*cos(yaw)
-  let pace=kind==='walk'?.47*sin(7*time+i)*min(1,3*abs(cos(k))):0
+  let k=r.clock*(.123+.014*(i%3))+6.77*i,way=dist*sin(k),X=x+way*sin(yaw),Z=z+way*cos(yaw)
+  let pace=kind==='walk'?.47*sin(way*5.15+i)*min(1,4*abs(cos(k))):0
   o.position.set(X,ground8(X,Z)+(abs(X)<14&&Z>300&&Z<410?.179:.012)+.058*abs(pace),Z)
-  o.rotation.y=yaw+(dist&&cos(k)<0?pi:0)+.084*sin(k*4)
+  o.rotation.y=yaw+(dist?pi*smooth26((.18-cos(k))/.36):0)+.084*sin(k*4)
   o.children[1].rotation.x=pace;o.children[2].rotation.x=-pace
   o.children[3].rotation.x=kind==='vendor'?-.57-.29*sin(2.16*time+i):-pace*.76
   o.children[4].rotation.x=kind==='police'?-1.37+.51*sin(time*2):pace*.76

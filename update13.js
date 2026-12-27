@@ -83,7 +83,7 @@ const shapes13=[]
 function traffic13(a){
  let d=dist8(a.x,a.z,tr.x,-tr.s)
  a.m.visible=!!a.active&&d<(state.eco?128:state.quality?204:144)
- show24(a)
+ renderCar61(a,d)
 }
 function pack13(m){
  // Static terrain has no per-vertex edits. Keep positions at float precision.
